@@ -6,4 +6,5 @@ export const LAB_VIEWS: Partial<Record<LabId, LazyExoticComponent<ComponentType>
   'modular-arithmetic': lazy(() => import('./modular/ModularArithmeticLab')),
   hashing: lazy(() => import('./hashing/HashingLab')),
   'merkle-tree': lazy(() => import('./merkle/MerkleLab')),
+  'elliptic-curves': lazy(() => import('./elliptic/EllipticLab')),
 };

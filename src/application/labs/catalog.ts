@@ -36,7 +36,7 @@ export const LABS: readonly Lab[] = [
     mathTopic: 'çäkli meýdanlar, nokatlary goşmak, ECDSA',
     summary: 'Çäkli meýdandaky egri torus (donut) üstünde görkezilýär.',
     phase: 1,
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 'proof-of-work',

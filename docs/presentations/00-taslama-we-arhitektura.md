@@ -109,7 +109,7 @@ Issue #N ─▶ feat/N-at şahasy ─▶ Pull Request ─▶ CI ✅ ─▶ main 
 ## Meýilnama (roadmap)
 
 - **0-njy tapgyr:** arhitektura, CI/CD, production ✅
-- **1-nji tapgyr (MVP):** modul arifmetika ✅, SHA-256 ✅, Merkle ✅, elliptik egriler
+- **1-nji tapgyr (MVP):** modul arifmetika ✅, SHA-256 ✅, Merkle ✅, elliptik egriler ✅
 - **2-nji tapgyr:** PoW, 51% hüjüm, nol bilim subutnamasy, kwantdan soňky kriptografiýa
 - **3-nji tapgyr:** Android APK (Capacitor) + GitHub Release
 
