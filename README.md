@@ -36,23 +36,28 @@ Most blockchain demos only show "blocks linking together". They never explain th
 
 ## 🧪 Labs
 
-| #   | Lab                                                                                                | Mathematics                             | Status      |
-| --- | -------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------- |
-| 1   | [Modular arithmetic](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/modular-arithmetic) | mod n, modular exponentiation, inverses | ✅ **Live** |
-| 2   | [SHA-256 avalanche effect](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/hashing)      | bit operations, diffusion               | ✅ **Live** |
-| 3   | [Merkle tree](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/merkle-tree)               | binary trees, inclusion proofs          | ✅ **Live** |
-| 4   | Elliptic curves on a torus                                                                         | finite fields, ECDSA                    | 🗓 Planned   |
-| 5   | Proof-of-Work                                                                                      | probability                             | 🗓 Planned   |
-| 6   | Consensus / 51 % attack                                                                            | game theory                             | 🗓 Planned   |
-| 7   | Zero-knowledge proof                                                                               | interactive proofs                      | 🗓 Planned   |
-| 8   | Post-quantum cryptography                                                                          | lattices, LWE                           | 🗓 Planned   |
+| #   | Lab                                                                                                     | Mathematics                             | Status      |
+| --- | ------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------- |
+| 1   | [Modular arithmetic](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/modular-arithmetic)      | mod n, modular exponentiation, inverses | ✅ **Live** |
+| 2   | [SHA-256 avalanche effect](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/hashing)           | bit operations, diffusion               | ✅ **Live** |
+| 3   | [Merkle tree](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/merkle-tree)                    | binary trees, inclusion proofs          | ✅ **Live** |
+| 4   | [Elliptic curves on a torus](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/elliptic-curves) | finite fields, group law, ECDSA         | ✅ **Live** |
+| 5   | Proof-of-Work                                                                                           | probability                             | 🗓 Planned   |
+| 6   | Consensus / 51 % attack                                                                                 | game theory                             | 🗓 Planned   |
+| 7   | Zero-knowledge proof                                                                                    | interactive proofs                      | 🗓 Planned   |
+| 8   | Post-quantum cryptography                                                                               | lattices, LWE                           | 🗓 Planned   |
 
 **Lab 1** has three modes: reduction on a 3D clock and helix, modular exponentiation, and modular inverses drawn as arcs.
 **Lab 2** flips one input bit and shows how about half of SHA-256's 256 output bits change, on a 3D bit grid with a diffusion chart.
 **Lab 3** builds an RFC 6962 Merkle tree in 3D: edit a transaction and the path to the root lights up; click a leaf to verify its inclusion proof step by step.
+**Lab 4** maps 𝔽ₚ × 𝔽ₚ onto a torus (with an animated flat ↔ torus morph): add points along a line that wraps around the torus, walk k·G, and sign with toy ECDSA. The secp256k1 implementation is cross-checked against OpenSSL.
 
 <p align="center">
   <img src="docs/images/lab-02-avalanche.png" alt="Lab 2: SHA-256 avalanche effect on a 256-bit grid with a diffusion chart" width="860" />
+</p>
+
+<p align="center">
+  <img src="docs/images/lab-04-torus.png" alt="Lab 4: elliptic curve points on a torus; the line through P and Q wraps around it and meets −R" width="860" />
 </p>
 
 <p align="center">

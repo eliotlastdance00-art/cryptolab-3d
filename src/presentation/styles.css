@@ -492,3 +492,20 @@ main {
 .swatch.sib {
   background: #818cf8;
 }
+
+/* ── Elliptic curve lab ────────────────────────────────────── */
+.point-label {
+  font:
+    600 12px/1 Inter,
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  text-shadow:
+    0 0 4px #0b1020,
+    0 0 8px #0b1020;
+  position: relative;
+  left: 8px;
+  top: -14px;
+}

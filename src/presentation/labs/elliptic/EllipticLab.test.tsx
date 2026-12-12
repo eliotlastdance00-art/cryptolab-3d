@@ -1,0 +1,86 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import type { TorusSceneProps } from '../../scenes/TorusScene';
+import EllipticLab from './EllipticLab';
+
+let scene: TorusSceneProps | undefined;
+vi.mock('../../scenes/TorusScene', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../scenes/TorusScene')>();
+  return {
+    ...actual,
+    default: (props: TorusSceneProps) => {
+      scene = props;
+      return null;
+    },
+  };
+});
+
+const result = () => screen.getByTestId('result');
+const tab = (name: string) => fireEvent.click(screen.getByRole('tab', { name }));
+
+describe('EllipticLab', () => {
+  it('adds two points with the chord and draws the line', () => {
+    render(<EllipticLab />);
+    expect(result()).toHaveTextContent('(5, 1) + (6, 3) = (10, 6)');
+    expect(scene?.line).toEqual({ lambda: expect.any(Number), intercept: expect.any(Number) });
+    expect(scene?.roles.get('10,6')).toBe('R');
+    expect(scene?.labels?.map((l) => l.text)).toEqual(['−R', 'P', 'Q', 'R = P + Q']);
+  });
+
+  it('doubles a point with the tangent, and P + (−P) = 𝒪 with a vertical line', () => {
+    render(<EllipticLab />);
+    fireEvent.change(screen.getByLabelText('Q'), { target: { value: '4' } });
+    expect(result()).toHaveTextContent('(5, 1) + (5, 1) = (6, 3)');
+    expect(scene?.labels?.map((l) => l.text)).toContain('P = Q');
+    fireEvent.change(screen.getByLabelText('Q'), { target: { value: '5' } });
+    expect(result()).toHaveTextContent('= 𝒪');
+    expect(scene?.line).toEqual({ verticalX: 5 });
+  });
+
+  it('switches between flat and torus views', () => {
+    render(<EllipticLab />);
+    expect(scene?.view).toBe('torus');
+    fireEvent.click(screen.getByText('Tekiz 𝔽ₚ × 𝔽ₚ'));
+    expect(scene?.view).toBe('flat');
+    fireEvent.click(screen.getByText('Torus'));
+    expect(scene?.view).toBe('torus');
+  });
+
+  it('shows the point count and changes curve', () => {
+    render(<EllipticLab />);
+    tab('Nokatlar');
+    expect(result()).toHaveTextContent('19 nokat');
+    fireEvent.change(screen.getByLabelText('Egri'), { target: { value: 'mini-secp-97' } });
+    expect(result()).toHaveTextContent('79 nokat');
+    expect(scene?.points).toHaveLength(78);
+    expect(scene?.p).toBe(97);
+  });
+
+  it('walks k·G and reaches 𝒪 at the group order', () => {
+    render(<EllipticLab />);
+    tab('k·P');
+    expect(result()).toHaveTextContent('5·G =');
+    expect(scene?.orbit).toHaveLength(5);
+    fireEvent.change(screen.getByLabelText('k'), { target: { value: '19' } });
+    expect(result()).toHaveTextContent('19·G = 𝒪');
+  });
+
+  it('signs and verifies with toy ECDSA, rejecting a tampered message', () => {
+    render(<EllipticLab />);
+    tab('ECDSA');
+    expect(result()).toHaveTextContent('✓ dogry');
+    expect(scene?.labels?.map((l) => l.text)).toEqual(
+      expect.arrayContaining(['G', 'Q = d·G', 'R = k·G']),
+    );
+    fireEvent.change(screen.getByLabelText('Barlanýan habar'), {
+      target: { value: 'Aýna → Merdan: 50 BTC' },
+    });
+    expect(result()).toHaveTextContent('✗ nädogry');
+  });
+
+  it('validates the private key', () => {
+    render(<EllipticLab />);
+    tab('ECDSA');
+    fireEvent.change(screen.getByLabelText('Gizlin açar d'), { target: { value: '0' } });
+    expect(screen.getByRole('alert')).toHaveTextContent('Gizlin açar d');
+  });
+});
