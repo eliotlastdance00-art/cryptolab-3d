@@ -73,7 +73,8 @@ export interface Sha256Trace {
   readonly blocks: readonly BlockTrace[];
 }
 
-function compress(h: State, block: Uint8Array): BlockTrace {
+/** One compression; records every round only when `record` is set (mining needs speed). */
+function compress(h: State, block: Uint8Array, record: boolean): BlockTrace {
   const w = messageSchedule(block);
   let [a, b, c, d, e, f, g, hh] = h;
   const states: State[] = [h];
@@ -81,9 +82,9 @@ function compress(h: State, block: Uint8Array): BlockTrace {
     const t1 = (hh + bigSigma1(e) + ch(e, f, g) + at(K, t) + at(w, t)) >>> 0;
     const t2 = (bigSigma0(a) + maj(a, b, c)) >>> 0;
     [hh, g, f, e, d, c, b, a] = [g, f, e, (d + t1) >>> 0, c, b, a, (t1 + t2) >>> 0];
-    states.push([a, b, c, d, e, f, g, hh]);
+    if (record || t === ROUNDS - 1) states.push([a, b, c, d, e, f, g, hh]);
   }
-  const final = states[ROUNDS] ?? h;
+  const final = states[states.length - 1] ?? h;
   const output = h.map((x, i) => (x + at(final, i)) >>> 0) as unknown as State;
   return { schedule: w, states, output };
 }
@@ -95,19 +96,24 @@ export function stateToBytes(state: State): Uint8Array {
   return out;
 }
 
-/** Full SHA-256 with the working state recorded after every round of every block. */
-export function sha256Trace(message: Uint8Array): Sha256Trace {
+function run(message: Uint8Array, record: boolean): Sha256Trace {
   const padded = pad(message);
   let h = H0 as unknown as State;
   const blocks: BlockTrace[] = [];
   for (let offset = 0; offset < padded.length; offset += 64) {
-    const trace = compress(h, padded.subarray(offset, offset + 64));
-    blocks.push(trace);
+    const trace = compress(h, padded.subarray(offset, offset + 64), record);
+    if (record) blocks.push(trace);
     h = trace.output;
   }
   return { digest: stateToBytes(h), blocks };
 }
 
+/** Full SHA-256 with the working state recorded after every round of every block. */
+export function sha256Trace(message: Uint8Array): Sha256Trace {
+  return run(message, true);
+}
+
+/** SHA-256 without the trace: what mining calls millions of times. */
 export function sha256(message: Uint8Array): Uint8Array {
-  return sha256Trace(message).digest;
+  return run(message, false).digest;
 }

@@ -7,4 +7,5 @@ export const LAB_VIEWS: Partial<Record<LabId, LazyExoticComponent<ComponentType>
   hashing: lazy(() => import('./hashing/HashingLab')),
   'merkle-tree': lazy(() => import('./merkle/MerkleLab')),
   'elliptic-curves': lazy(() => import('./elliptic/EllipticLab')),
+  'proof-of-work': lazy(() => import('./pow/PowLab')),
 };
