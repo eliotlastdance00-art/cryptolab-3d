@@ -9,7 +9,7 @@ export const LABS: readonly Lab[] = [
     mathTopic: 'mod n, galyndylar, modul derejä götermek',
     summary: 'Sanlar sagat halkasynyň daşynda aýlanýar: kriptografiýanyň esasy.',
     phase: 1,
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 'hashing',

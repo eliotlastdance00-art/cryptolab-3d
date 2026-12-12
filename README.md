@@ -29,6 +29,8 @@ kwantdan soňky (lattice) kriptografiýa hem öwredilýär. Bu häzirki iň täz
 | 7   | Nol bilim subutnamasy        | interaktiw subutnama         | 2      |
 | 8   | Kwantdan soňky kriptografiýa | lattice, LWE                 | 2      |
 
+![Modul arifmetika: bitin sanlar spiral, galyndylar halka](docs/images/lab-01-reduce.png)
+
 ## Tehnologiýa
 
 React 19 · TypeScript (strict) · Three.js / React Three Fiber · Vite · Vitest · Playwright ·
