@@ -27,7 +27,7 @@ export const LABS: readonly Lab[] = [
     mathTopic: 'ikilik agaçlar, hash zynjyrlary',
     summary: 'Bir ýaprak üýtgese, köke çenli ýol gyzarýar.',
     phase: 1,
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 'elliptic-curves',

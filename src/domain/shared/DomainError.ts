@@ -9,3 +9,9 @@ export class DomainError extends Error {
 export function invariant(condition: unknown, message: string): asserts condition {
   if (!condition) throw new DomainError(message);
 }
+
+/** Narrows an indexed read that is in range by construction; throws if that assumption breaks. */
+export function defined<T>(value: T | undefined, what: string): T {
+  if (value === undefined) throw new DomainError(`${what} is missing`);
+  return value;
+}
