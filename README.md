@@ -1,71 +1,105 @@
-# CryptoLab 3D
+<p align="center">
+  <img src="docs/logo.svg" alt="CryptoLab 3D logo" width="120" />
+</p>
 
-[![CI](https://github.com/eliotlastdance00-art/cryptolab-3d/actions/workflows/ci.yml/badge.svg)](https://github.com/eliotlastdance00-art/cryptolab-3d/actions/workflows/ci.yml)
-[![Deploy](https://github.com/eliotlastdance00-art/cryptolab-3d/actions/workflows/deploy.yml/badge.svg)](https://github.com/eliotlastdance00-art/cryptolab-3d/actions/workflows/deploy.yml)
+<h1 align="center">CryptoLab 3D</h1>
 
-**Blokçeýniň aňyrsyndaky matematikany 3D-de öwredýän interaktiw laboratoriýa.**
-_An interactive 3D lab that teaches the mathematics behind blockchains, from modular arithmetic to post-quantum lattices._
+<p align="center">
+  <b>An interactive 3D lab that teaches the mathematics behind blockchains,</b><br/>
+  from modular arithmetic and SHA-256 to elliptic curves, zero-knowledge proofs and post-quantum lattices.
+</p>
 
-🔗 **Production:** https://eliotlastdance00-art.github.io/cryptolab-3d/ ·
-📊 **Prezentasiýalar:** https://eliotlastdance00-art.github.io/cryptolab-3d/slides/
+<p align="center">
+  <a href="https://github.com/eliotlastdance00-art/cryptolab-3d/actions/workflows/ci.yml"><img src="https://github.com/eliotlastdance00-art/cryptolab-3d/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/eliotlastdance00-art/cryptolab-3d/actions/workflows/deploy.yml"><img src="https://github.com/eliotlastdance00-art/cryptolab-3d/actions/workflows/deploy.yml/badge.svg" alt="Deploy" /></a>
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript strict" />
+  <img src="https://img.shields.io/badge/React%20Three%20Fiber-Three.js-000000?logo=threedotjs&logoColor=white" alt="React Three Fiber" />
+  <img src="https://img.shields.io/badge/tested%20with-Vitest%20%C2%B7%20Playwright-6E9F18?logo=vitest&logoColor=white" alt="Vitest and Playwright" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license" /></a>
+</p>
 
-## Näme üçin? (Why)
+<p align="center">
+  <a href="https://eliotlastdance00-art.github.io/cryptolab-3d/"><b>🚀 Live demo</b></a> •
+  <a href="https://eliotlastdance00-art.github.io/cryptolab-3d/slides/">📊 Slides</a> •
+  <a href="#-labs">Labs</a> •
+  <a href="#-architecture">Architecture</a> •
+  <a href="#-run-locally">Run locally</a>
+</p>
 
-Blokçeýn demolary köplenç diňe "bloklar birleşýär" diýip görkezýär. Hash, elliptik egri
-ýa-da gözenek ýaly matematikany düşündirmeýär. CryptoLab 3D her düşünjäni
-**elleşip görüp bolýan** 3D laboratoriýa öwürýär. Kwant kompýuterleriniň howpy we
-kwantdan soňky (lattice) kriptografiýa hem öwredilýär. Bu häzirki iň täze tema.
+<p align="center">
+  <img src="docs/images/lab-01-reduce.png" alt="Lab 1, modular arithmetic: integers wind around a helix and their remainders land on a clock ring" width="860" />
+</p>
 
-## Laboratoriýalar
+## 💡 Why
 
-| #   | Laboratoriýa                                                                                        | Matematika                                 | Tapgyr |
-| --- | --------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------ |
-| 1   | [Modul arifmetika](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/modular-arithmetic) ✅ | mod n, modul derejä götermek, ters element | 1      |
-| 2   | [SHA-256 lawina effekti](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/hashing) ✅      | bit amallary, diffuziýa                    | 1      |
-| 3   | Merkle agajy                                                                                        | ikilik agaç, hash                          | 1      |
-| 4   | Elliptik egriler (torus)                                                                            | çäkli meýdanlar, ECDSA                     | 1      |
-| 5   | Proof-of-Work                                                                                       | ähtimallyk                                 | 2      |
-| 6   | Konsensus / 51% hüjüm                                                                               | oýun teoriýasy                             | 2      |
-| 7   | Nol bilim subutnamasy                                                                               | interaktiw subutnama                       | 2      |
-| 8   | Kwantdan soňky kriptografiýa                                                                        | lattice, LWE                               | 2      |
+Most blockchain demos only show "blocks linking together". They never explain the mathematics underneath: hashes, elliptic curves or lattices. CryptoLab 3D turns each concept into a **hands-on 3D lab** you can rotate, drag and experiment with. It also covers the quantum threat and post-quantum (lattice) cryptography, one of today's newest topics.
 
-| Modul arifmetika                                                        | SHA-256 lawina effekti                                                     |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| ![Bitin sanlar spiral, galyndylar halka](docs/images/lab-01-reduce.png) | ![256 bit gözenegi we diffuziýa grafigi](docs/images/lab-02-avalanche.png) |
+## 🧪 Labs
 
-## Tehnologiýa
+| #   | Lab                                                                                                | Mathematics                             | Status      |
+| --- | -------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------- |
+| 1   | [Modular arithmetic](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/modular-arithmetic) | mod n, modular exponentiation, inverses | ✅ **Live** |
+| 2   | [SHA-256 avalanche effect](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/hashing)      | bit operations, diffusion               | ✅ **Live** |
+| 3   | Merkle tree                                                                                        | binary trees, hashing                   | 🗓 Planned   |
+| 4   | Elliptic curves on a torus                                                                         | finite fields, ECDSA                    | 🗓 Planned   |
+| 5   | Proof-of-Work                                                                                      | probability                             | 🗓 Planned   |
+| 6   | Consensus / 51 % attack                                                                            | game theory                             | 🗓 Planned   |
+| 7   | Zero-knowledge proof                                                                               | interactive proofs                      | 🗓 Planned   |
+| 8   | Post-quantum cryptography                                                                          | lattices, LWE                           | 🗓 Planned   |
 
-React 19 · TypeScript (strict) · Three.js / React Three Fiber · Vite · Vitest · Playwright ·
-GitHub Actions · GitHub Pages · _(meýilnama: Capacitor → Android APK)_
+**Lab 1** has three modes: reduction on a 3D clock and helix, modular exponentiation, and modular inverses drawn as arcs.
+**Lab 2** flips one input bit and shows how about half of SHA-256's 256 output bits change, on a 3D bit grid with a diffusion chart.
 
-## Arhitektura
+<p align="center">
+  <img src="docs/images/lab-02-avalanche.png" alt="Lab 2: SHA-256 avalanche effect on a 256-bit grid with a diffusion chart" width="860" />
+</p>
 
-Clean Architecture. Jikme-jiklikler: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+<p align="center">
+  <img src="docs/images/lab-01-power.png" alt="Lab 1: modular exponentiation" width="425" />
+  <img src="docs/images/lab-01-inverse.png" alt="Lab 1: modular inverses as arcs" width="425" />
+</p>
 
+## 🏗 Architecture
+
+Clean Architecture with dependencies pointing inwards. The maths in `domain` is pure TypeScript with no React or Three.js, so it is tested in milliseconds. **Architecture tests** fail the build if a layer imports something it should not.
+
+```mermaid
+flowchart LR
+    P[presentation<br/>React · R3F scenes · pages] --> A[application<br/>use cases · ports · lab catalog]
+    I[infrastructure<br/>localStorage progress] --> A
+    A --> D[domain<br/>pure math]
 ```
-presentation (React, 3D)  ─┐
-infrastructure (storage)  ─┼──▶ application (use cases, ports) ──▶ domain (pure math)
-```
 
-## Işletmek
+Key decisions are recorded as ADRs: [Clean Architecture](docs/adr/0001-clean-architecture.md) · [web first, Capacitor later](docs/adr/0002-web-first-capacitor.md) · [React Three Fiber](docs/adr/0003-react-three-fiber.md). Full write-up: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## 🛠 Tech stack
+
+React 19 · TypeScript (strict) · Three.js / React Three Fiber · Vite · Vitest · Playwright · Marp (slides) · GitHub Actions · GitHub Pages · _(planned: Capacitor → Android APK)_
+
+## 💻 Run locally
 
 ```bash
 npm ci
 npm run dev          # http://localhost:5173
-npm test             # unit + arhitektura testleri
-npm run test:e2e     # Playwright
-npm run slides:serve # prezentasiýalar
+npm test             # unit + architecture tests
+npm run test:e2e     # Playwright end-to-end tests
+npm run slides:serve # Marp presentations
 ```
 
-## Işiň tertibi
+## 🔄 Workflow and CI/CD
 
-1. Her iş bir **issue** bilen başlaýar.
-2. `feat/<issue>-<at>` şahasy açylýar.
-3. **Pull request** açylýar we CI geçmeli.
-4. `main` şahasyna birikdirilenden soň **production-a awtomatik** çykýar.
+Every change follows **issue → branch → pull request → CI → production**:
 
-Jikme-jiklikler: [CONTRIBUTING.md](CONTRIBUTING.md).
+1. Work starts from an **issue**, on a `feat/<issue>-<name>` branch.
+2. A **pull request** must pass both required checks: _Lint · Typecheck · Unit tests_ and _Build · E2E (Playwright)_.
+3. `main` is protected (squash merges, linear history). After merge, **GitHub Pages deploys automatically**, together with the slides.
 
-## Lisenziýa
+Details: [CONTRIBUTING.md](CONTRIBUTING.md). Each phase is presented with a Marp deck in [docs/presentations/](docs/presentations/) (in Turkmen).
 
-MIT
+## 📜 License
+
+[MIT](LICENSE)
+
+---
+
+<p align="center"><sub>Built by <a href="https://github.com/eliotlastdance00-art">Osman</a> · Need an interactive web app? <a href="https://www.fiverr.com/s/zAzbLoe">Hire me on Fiverr</a></sub></p>
