@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 128 128" role="img" aria-label="CryptoLab 3D logo">
+  <title>CryptoLab 3D logo</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0b1120"/></linearGradient>
+    <linearGradient id="ac" gradientUnits="userSpaceOnUse" x1="16" y1="16" x2="112" y2="112"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#5eead4" stop-opacity=".22"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect width="128" height="128" rx="28" fill="url(#glow)"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="26.5" fill="none" stroke="url(#ac)" stroke-opacity=".45" stroke-width="3"/>
+  <g fill="none" stroke="url(#ac)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 22l36 21v42l-36 21-36-21V43z"/>
+    <path d="M64 64L28 43M64 64l36-21M64 64v42" stroke-width="5"/>
+    <g fill="#0b1120" stroke-width="5"><circle cx="64" cy="22" r="6"/><circle cx="100" cy="43" r="6"/><circle cx="100" cy="85" r="6"/><circle cx="64" cy="106" r="6"/><circle cx="28" cy="85" r="6"/><circle cx="28" cy="43" r="6"/><circle cx="64" cy="64" r="6"/></g>
+  </g>
+</svg>
