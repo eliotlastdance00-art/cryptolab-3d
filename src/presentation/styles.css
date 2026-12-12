@@ -509,3 +509,43 @@ main {
   left: 8px;
   top: -14px;
 }
+
+/* ── Proof-of-Work lab ─────────────────────────────────────── */
+.chart-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.chart-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+.chart-legend i.line {
+  height: 2px;
+  width: 14px;
+  vertical-align: 3px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  font-size: 0.85rem;
+  margin: 6px 0;
+}
+.stats dt {
+  color: var(--muted);
+}
+.stats dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.zero-bits {
+  color: #86efac;
+}

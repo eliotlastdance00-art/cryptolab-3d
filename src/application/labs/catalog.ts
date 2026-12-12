@@ -45,7 +45,7 @@ export const LABS: readonly Lab[] = [
     mathTopic: 'ähtimallyk, geometrik paýlanyş',
     summary: 'Nonce gözläň we kynlygyň wagta täsirini görüň.',
     phase: 2,
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 'consensus',

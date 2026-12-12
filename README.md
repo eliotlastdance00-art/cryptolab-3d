@@ -42,7 +42,7 @@ Most blockchain demos only show "blocks linking together". They never explain th
 | 2   | [SHA-256 avalanche effect](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/hashing)           | bit operations, diffusion               | ✅ **Live** |
 | 3   | [Merkle tree](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/merkle-tree)                    | binary trees, inclusion proofs          | ✅ **Live** |
 | 4   | [Elliptic curves on a torus](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/elliptic-curves) | finite fields, group law, ECDSA         | ✅ **Live** |
-| 5   | Proof-of-Work                                                                                           | probability                             | 🗓 Planned   |
+| 5   | [Proof-of-Work](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/proof-of-work)                | probability, geometric distribution     | ✅ **Live** |
 | 6   | Consensus / 51 % attack                                                                                 | game theory                             | 🗓 Planned   |
 | 7   | Zero-knowledge proof                                                                                    | interactive proofs                      | 🗓 Planned   |
 | 8   | Post-quantum cryptography                                                                               | lattices, LWE                           | 🗓 Planned   |
@@ -51,6 +51,7 @@ Most blockchain demos only show "blocks linking together". They never explain th
 **Lab 2** flips one input bit and shows how about half of SHA-256's 256 output bits change, on a 3D bit grid with a diffusion chart.
 **Lab 3** builds an RFC 6962 Merkle tree in 3D: edit a transaction and the path to the root lights up; click a leaf to verify its inclusion proof step by step.
 **Lab 4** maps 𝔽ₚ × 𝔽ₚ onto a torus (with an animated flat ↔ torus morph): add points along a line that wraps around the torus, walk k·G, and sign with toy ECDSA. The secp256k1 implementation is cross-checked against OpenSSL.
+**Lab 5** mines blocks live in the browser: every attempt lands on a 3D hash pyramid by its leading zero bits; break a 4-block chain and re-mine it; run 300 mining trials and compare the histogram with the geometric distribution.
 
 <p align="center">
   <img src="docs/images/lab-02-avalanche.png" alt="Lab 2: SHA-256 avalanche effect on a 256-bit grid with a diffusion chart" width="860" />
@@ -58,6 +59,10 @@ Most blockchain demos only show "blocks linking together". They never explain th
 
 <p align="center">
   <img src="docs/images/lab-04-torus.png" alt="Lab 4: elliptic curve points on a torus; the line through P and Q wraps around it and meets −R" width="860" />
+</p>
+
+<p align="center">
+  <img src="docs/images/lab-05-mining.png" alt="Lab 5: proof-of-work hash pyramid; each attempt sits on a ring by its leading zero bits, the target ring glows at the top" width="860" />
 </p>
 
 <p align="center">
