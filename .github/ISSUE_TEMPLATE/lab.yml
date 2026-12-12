@@ -1,0 +1,16 @@
+name: Täze laboratoriýa
+description: Bir matematiki düşünje üçin 3D laboratoriýa
+labels: [lab]
+body:
+  - type: textarea
+    id: math
+    attributes: { label: Matematika, description: Haýsy düşünje we formulalar? }
+    validations: { required: true }
+  - type: textarea
+    id: visual
+    attributes: { label: 3D wizualizasiýa, description: Ulanyjy näme görýär we näme edip bilýär? }
+    validations: { required: true }
+  - type: textarea
+    id: done
+    attributes: { label: Kabul ediş şertleri }
+    validations: { required: true }

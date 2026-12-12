@@ -1,0 +1,8 @@
+name: Hata (bug)
+description: Bir zat nädogry işleýär
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: Näme boldy?, description: Ädimler, garaşylýan we hakyky netije }
+    validations: { required: true }
