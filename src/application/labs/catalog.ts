@@ -72,6 +72,6 @@ export const LABS: readonly Lab[] = [
     mathTopic: 'gözenekler (lattice), LWE, Shor algoritmi',
     summary: 'Kwant kompýuteri ECDSA-ny näme üçin döwýär, gözenekler näme üçin durnukly?',
     phase: 2,
-    status: 'planned',
+    status: 'available',
   },
 ];

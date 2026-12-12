@@ -7,3 +7,4 @@ export * from './pow';
 export * from './shared/random';
 export * from './consensus';
 export * from './zk';
+export * from './lattice';

@@ -45,7 +45,7 @@ Most blockchain demos only show "blocks linking together". They never explain th
 | 5   | [Proof-of-Work](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/proof-of-work)                | probability, geometric distribution     | ✅ **Live** |
 | 6   | [Consensus / 51% attack](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/consensus)           | random walks, gambler's ruin            | ✅ **Live** |
 | 7   | [Zero-knowledge proof](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/zero-knowledge)        | interactive proofs, Schnorr             | ✅ **Live** |
-| 8   | Post-quantum cryptography                                                                               | lattices, LWE                           | 🗓 Planned   |
+| 8   | [Post-quantum cryptography](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/post-quantum)     | lattices, LLL, LWE                      | ✅ **Live** |
 
 **Lab 1** has three modes: reduction on a 3D clock and helix, modular exponentiation, and modular inverses drawn as arcs.
 **Lab 2** flips one input bit and shows how about half of SHA-256's 256 output bits change, on a 3D bit grid with a diffusion chart.
@@ -54,6 +54,7 @@ Most blockchain demos only show "blocks linking together". They never explain th
 **Lab 5** mines blocks live in the browser: every attempt lands on a 3D hash pyramid by its leading zero bits; break a 4-block chain and re-mine it; run 300 mining trials and compare the histogram with the geometric distribution.
 **Lab 6** races an attacker's secret chain against the honest chain in 3D. It reproduces every table in §11 of the Bitcoin whitepaper and compares Nakamoto's Poisson estimate with the exact negative-binomial formula and a Monte Carlo run.
 **Lab 7** walks through Ali Baba's cave in 3D, with an honest prover and a cheater. Watch 1024 cheaters drop by half each round (soundness error 2⁻ⁿ), then run Schnorr identification: the simulator shows why it is zero-knowledge, and reusing a nonce leaks the secret.
+**Lab 8** shows that one 3D lattice can have a good basis and a bad one. Babai rounding succeeds with the good basis and fails with the bad one, and LLL repairs the bad basis. It then encrypts bits with toy Regev LWE, shows the decrypted value on a ℤ₉₇ clock, and shows Gaussian elimination recovering the key only when there is no noise.
 
 <p align="center">
   <img src="docs/images/lab-02-avalanche.png" alt="Lab 2: SHA-256 avalanche effect on a 256-bit grid with a diffusion chart" width="860" />
@@ -73,6 +74,10 @@ Most blockchain demos only show "blocks linking together". They never explain th
 
 <p align="center">
   <img src="docs/images/lab-07-cave.png" alt="Lab 7: Ali Baba's cave; the prover walks through the magic door to come out on the side the verifier asked for" width="860" />
+</p>
+
+<p align="center">
+  <img src="docs/images/lab-08-bad.png" alt="Lab 8: a bad basis of a 3D lattice; Babai rounding lands far from the target" width="860" />
 </p>
 
 <p align="center">
