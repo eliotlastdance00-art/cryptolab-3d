@@ -54,7 +54,7 @@ export const LABS: readonly Lab[] = [
     mathTopic: 'oýun teoriýasy, tötänleýin aýlanma',
     summary: 'Hüjümi özüňiz edip görüň: zynjyry näçe ähtimallyk bilen ýeňip bilersiňiz?',
     phase: 2,
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 'zero-knowledge',

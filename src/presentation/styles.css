@@ -549,3 +549,38 @@ main {
 .zero-bits {
   color: #86efac;
 }
+.chart-legend i.line.dashed {
+  height: 0;
+  background: none;
+  border-top: 2px dashed;
+}
+.swatch.honest {
+  background: #5eead4;
+}
+.swatch.attacker {
+  background: #fb923c;
+}
+.outcome-bad {
+  color: #fb923c;
+}
+.safety-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin: 10px 0;
+}
+.safety-table caption {
+  text-align: left;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.safety-table th,
+.safety-table td {
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.safety-table th:first-child,
+.safety-table td:first-child {
+  text-align: left;
+}
