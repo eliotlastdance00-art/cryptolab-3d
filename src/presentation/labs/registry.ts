@@ -10,4 +10,5 @@ export const LAB_VIEWS: Partial<Record<LabId, LazyExoticComponent<ComponentType>
   'proof-of-work': lazy(() => import('./pow/PowLab')),
   consensus: lazy(() => import('./consensus/ConsensusLab')),
   'zero-knowledge': lazy(() => import('./zk/ZkLab')),
+  'post-quantum': lazy(() => import('./lattice/LatticeLab')),
 };
