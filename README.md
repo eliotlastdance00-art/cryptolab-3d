@@ -104,7 +104,7 @@ Key decisions are recorded as ADRs: [Clean Architecture](docs/adr/0001-clean-arc
 
 ## 🛠 Tech stack
 
-React 19 · TypeScript (strict) · Three.js / React Three Fiber · Vite · Vitest · Playwright · Marp (slides) · GitHub Actions · GitHub Pages · _(planned: Capacitor → Android APK)_
+React 19 · TypeScript (strict) · Three.js / React Three Fiber · Vite · Vitest · Playwright · Marp (slides) · GitHub Actions · GitHub Pages · _(planned, Phase 4: Capacitor → Android APK)_
 
 ## 💻 Run locally
 
@@ -125,6 +125,8 @@ Every change follows **issue → branch → pull request → CI → production**
 3. `main` is protected (squash merges, linear history). After merge, **GitHub Pages deploys automatically**, together with the slides.
 
 Details: [CONTRIBUTING.md](CONTRIBUTING.md). Each phase is presented with a Marp deck in [docs/presentations/](docs/presentations/) (in Turkmen).
+
+**Next — Phase 3 (advanced web):** a research-backed plan to follow one coin from mining to confirmation (keys & addresses, HD wallets, transaction builder, real header mining, mempool) plus guided learning (step-through debuggers, predict-then-reveal, quizzes, Turkmen/English). See [docs/PHASE-3-PLAN.md](docs/PHASE-3-PLAN.md), the [research report](docs/research/phase-3-research.md) and the epic #31. The Android APK moves to Phase 4.
 
 ## 📜 License
 
