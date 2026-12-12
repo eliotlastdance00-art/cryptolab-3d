@@ -1,8 +1,9 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import type { ProgressRepository } from '@application/index';
+import type { HashVerifier, ProgressRepository } from '@application/index';
 
 export interface Dependencies {
   readonly progress: ProgressRepository;
+  readonly hashVerifier: HashVerifier;
 }
 
 const DependenciesContext = createContext<Dependencies | null>(null);

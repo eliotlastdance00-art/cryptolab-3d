@@ -18,18 +18,20 @@ kwantdan soňky (lattice) kriptografiýa hem öwredilýär. Bu häzirki iň täz
 
 ## Laboratoriýalar
 
-| #   | Laboratoriýa                 | Matematika                   | Tapgyr |
-| --- | ---------------------------- | ---------------------------- | ------ |
-| 1   | Modul arifmetika             | mod n, modul derejä götermek | 1      |
-| 2   | SHA-256 lawina effekti       | bit amallary                 | 1      |
-| 3   | Merkle agajy                 | ikilik agaç, hash            | 1      |
-| 4   | Elliptik egriler (torus)     | çäkli meýdanlar, ECDSA       | 1      |
-| 5   | Proof-of-Work                | ähtimallyk                   | 2      |
-| 6   | Konsensus / 51% hüjüm        | oýun teoriýasy               | 2      |
-| 7   | Nol bilim subutnamasy        | interaktiw subutnama         | 2      |
-| 8   | Kwantdan soňky kriptografiýa | lattice, LWE                 | 2      |
+| #   | Laboratoriýa                                                                                        | Matematika                                 | Tapgyr |
+| --- | --------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------ |
+| 1   | [Modul arifmetika](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/modular-arithmetic) ✅ | mod n, modul derejä götermek, ters element | 1      |
+| 2   | [SHA-256 lawina effekti](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/hashing) ✅      | bit amallary, diffuziýa                    | 1      |
+| 3   | Merkle agajy                                                                                        | ikilik agaç, hash                          | 1      |
+| 4   | Elliptik egriler (torus)                                                                            | çäkli meýdanlar, ECDSA                     | 1      |
+| 5   | Proof-of-Work                                                                                       | ähtimallyk                                 | 2      |
+| 6   | Konsensus / 51% hüjüm                                                                               | oýun teoriýasy                             | 2      |
+| 7   | Nol bilim subutnamasy                                                                               | interaktiw subutnama                       | 2      |
+| 8   | Kwantdan soňky kriptografiýa                                                                        | lattice, LWE                               | 2      |
 
-![Modul arifmetika: bitin sanlar spiral, galyndylar halka](docs/images/lab-01-reduce.png)
+| Modul arifmetika                                                        | SHA-256 lawina effekti                                                     |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| ![Bitin sanlar spiral, galyndylar halka](docs/images/lab-01-reduce.png) | ![256 bit gözenegi we diffuziýa grafigi](docs/images/lab-02-avalanche.png) |
 
 ## Tehnologiýa
 

@@ -27,6 +27,11 @@ export default tseslint.config(
     rules: { ...reactHooks.configs.recommended.rules },
   },
   {
+    // Tests index into known fixtures; non-null assertions keep them readable.
+    files: ['**/*.test.{ts,tsx}'],
+    rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
+  },
+  {
     files: ['src/domain/**'],
     rules: restrict(
       [...outer('application', 'infrastructure', 'presentation'), ...uiLibs],

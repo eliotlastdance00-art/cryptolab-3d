@@ -1,7 +1,8 @@
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, type RefObject } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Html, Line, OrbitControls, QuadraticBezierLine } from '@react-three/drei';
 import { Vector3, type Mesh } from 'three';
+import { SceneFrame } from './SceneFrame';
 
 export interface ClockSceneProps {
   readonly n: number;
@@ -85,7 +86,15 @@ function ActiveMarker({ target }: { target: V3 }) {
   );
 }
 
-function Clock({ n, active, path = [], pairs = [], dimmed = [], helixTo }: ClockSceneProps) {
+function Clock({
+  n,
+  active,
+  path = [],
+  pairs = [],
+  dimmed = [],
+  helixTo,
+  overlay,
+}: ClockSceneProps & { overlay: RefObject<HTMLDivElement> }) {
   const dimSet = useMemo(() => new Set(dimmed), [dimmed]);
   const pathSet = useMemo(() => new Set(path), [path]);
   const pathPoints = useMemo(() => path.map((v, i) => onClock(v, n, i * 0.18)), [path, n]);
@@ -110,7 +119,12 @@ function Clock({ n, active, path = [], pairs = [], dimmed = [], helixTo }: Clock
               <sphereGeometry args={[0.13, 16, 16]} />
               <meshStandardMaterial color={color} />
             </mesh>
-            <Html position={onClock(k, n, 0, R * 1.17)} center zIndexRange={[10, 0]}>
+            <Html
+              position={onClock(k, n, 0, R * 1.17)}
+              center
+              zIndexRange={[10, 0]}
+              portal={overlay}
+            >
               <span
                 className={`clock-label${k === active ? ' is-active' : ''}${dimSet.has(k) ? ' is-dim' : ''}`}
               >
@@ -159,11 +173,15 @@ function Clock({ n, active, path = [], pairs = [], dimmed = [], helixTo }: Clock
 
 export default function ClockScene(props: ClockSceneProps) {
   return (
-    <Canvas camera={{ position: [0, 6.5, 7.5], fov: 45 }} dpr={[1, 2]}>
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[5, 8, 4]} intensity={1.3} />
-      <Clock {...props} />
-      <OrbitControls enablePan={false} minDistance={5} maxDistance={18} target={[0, 0.6, 0]} />
-    </Canvas>
+    <SceneFrame>
+      {(overlay) => (
+        <Canvas camera={{ position: [0, 6.5, 7.5], fov: 45 }} dpr={[1, 2]}>
+          <ambientLight intensity={0.6} />
+          <directionalLight position={[5, 8, 4]} intensity={1.3} />
+          <Clock {...props} overlay={overlay} />
+          <OrbitControls enablePan={false} minDistance={5} maxDistance={18} target={[0, 0.6, 0]} />
+        </Canvas>
+      )}
+    </SceneFrame>
   );
 }

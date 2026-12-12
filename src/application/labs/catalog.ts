@@ -18,7 +18,7 @@ export const LABS: readonly Lab[] = [
     mathTopic: 'bit amallary, bir taraply funksiýalar',
     summary: 'Bir harp üýtgese, 256 bitiň ýarysy üýtgeýär. Muny 3D kubda görüň.',
     phase: 1,
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 'merkle-tree',

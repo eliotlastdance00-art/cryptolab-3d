@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { LabId, ProgressRepository } from '@application/index';
 import { DependenciesProvider } from '../app/dependencies';
+import { fakeDependencies } from '../app/testDependencies';
 import { LabPage } from './LabPage';
 
 vi.mock('../labs/registry', () => ({
@@ -10,7 +11,7 @@ vi.mock('../labs/registry', () => ({
 
 function renderAt(path: string, repo: ProgressRepository) {
   return render(
-    <DependenciesProvider value={{ progress: repo }}>
+    <DependenciesProvider value={fakeDependencies({ progress: repo })}>
       <MemoryRouter initialEntries={[path]}>
         <Routes>
           <Route path="/lab/:id" element={<LabPage />} />
