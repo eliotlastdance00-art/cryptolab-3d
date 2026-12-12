@@ -4,4 +4,5 @@ import type { LabId } from '@application/index';
 /** Maps a lab id to its (lazily loaded) interactive view. Add an entry when a lab ships. */
 export const LAB_VIEWS: Partial<Record<LabId, LazyExoticComponent<ComponentType>>> = {
   'modular-arithmetic': lazy(() => import('./modular/ModularArithmeticLab')),
+  hashing: lazy(() => import('./hashing/HashingLab')),
 };
