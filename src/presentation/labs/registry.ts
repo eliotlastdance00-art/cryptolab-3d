@@ -5,4 +5,5 @@ import type { LabId } from '@application/index';
 export const LAB_VIEWS: Partial<Record<LabId, LazyExoticComponent<ComponentType>>> = {
   'modular-arithmetic': lazy(() => import('./modular/ModularArithmeticLab')),
   hashing: lazy(() => import('./hashing/HashingLab')),
+  'merkle-tree': lazy(() => import('./merkle/MerkleLab')),
 };

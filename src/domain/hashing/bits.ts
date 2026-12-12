@@ -22,3 +22,18 @@ export function hammingDistance(a: Uint8Array, b: Uint8Array): number {
   for (let i = 0; i < a.length; i++) d += popcount8((a[i] ?? 0) ^ (b[i] ?? 0));
   return d;
 }
+
+export function concatBytes(...parts: (Uint8Array | readonly number[])[]): Uint8Array {
+  const total = parts.reduce((n, p) => n + p.length, 0);
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const p of parts) {
+    out.set(p, offset);
+    offset += p.length;
+  }
+  return out;
+}
+
+export function bytesEqual(a: Uint8Array, b: Uint8Array): boolean {
+  return a.length === b.length && a.every((x, i) => x === b[i]);
+}
