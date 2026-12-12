@@ -8,4 +8,5 @@ export const LAB_VIEWS: Partial<Record<LabId, LazyExoticComponent<ComponentType>
   'merkle-tree': lazy(() => import('./merkle/MerkleLab')),
   'elliptic-curves': lazy(() => import('./elliptic/EllipticLab')),
   'proof-of-work': lazy(() => import('./pow/PowLab')),
+  consensus: lazy(() => import('./consensus/ConsensusLab')),
 };
