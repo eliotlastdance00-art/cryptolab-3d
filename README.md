@@ -44,7 +44,7 @@ Most blockchain demos only show "blocks linking together". They never explain th
 | 4   | [Elliptic curves on a torus](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/elliptic-curves) | finite fields, group law, ECDSA         | ✅ **Live** |
 | 5   | [Proof-of-Work](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/proof-of-work)                | probability, geometric distribution     | ✅ **Live** |
 | 6   | [Consensus / 51% attack](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/consensus)           | random walks, gambler's ruin            | ✅ **Live** |
-| 7   | Zero-knowledge proof                                                                                    | interactive proofs                      | 🗓 Planned   |
+| 7   | [Zero-knowledge proof](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/zero-knowledge)        | interactive proofs, Schnorr             | ✅ **Live** |
 | 8   | Post-quantum cryptography                                                                               | lattices, LWE                           | 🗓 Planned   |
 
 **Lab 1** has three modes: reduction on a 3D clock and helix, modular exponentiation, and modular inverses drawn as arcs.
@@ -53,6 +53,7 @@ Most blockchain demos only show "blocks linking together". They never explain th
 **Lab 4** maps 𝔽ₚ × 𝔽ₚ onto a torus (with an animated flat ↔ torus morph): add points along a line that wraps around the torus, walk k·G, and sign with toy ECDSA. The secp256k1 implementation is cross-checked against OpenSSL.
 **Lab 5** mines blocks live in the browser: every attempt lands on a 3D hash pyramid by its leading zero bits; break a 4-block chain and re-mine it; run 300 mining trials and compare the histogram with the geometric distribution.
 **Lab 6** races an attacker's secret chain against the honest chain in 3D. It reproduces every table in §11 of the Bitcoin whitepaper and compares Nakamoto's Poisson estimate with the exact negative-binomial formula and a Monte Carlo run.
+**Lab 7** walks through Ali Baba's cave in 3D, with an honest prover and a cheater. Watch 1024 cheaters drop by half each round (soundness error 2⁻ⁿ), then run Schnorr identification: the simulator shows why it is zero-knowledge, and reusing a nonce leaks the secret.
 
 <p align="center">
   <img src="docs/images/lab-02-avalanche.png" alt="Lab 2: SHA-256 avalanche effect on a 256-bit grid with a diffusion chart" width="860" />
@@ -68,6 +69,10 @@ Most blockchain demos only show "blocks linking together". They never explain th
 
 <p align="center">
   <img src="docs/images/lab-06-race.png" alt="Lab 6: a double-spend race; the attacker's secret chain catches up with the honest chain after three confirmations" width="860" />
+</p>
+
+<p align="center">
+  <img src="docs/images/lab-07-cave.png" alt="Lab 7: Ali Baba's cave; the prover walks through the magic door to come out on the side the verifier asked for" width="860" />
 </p>
 
 <p align="center">

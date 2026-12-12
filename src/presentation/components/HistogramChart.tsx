@@ -3,7 +3,32 @@ import type { HistogramBin } from '@application/index';
 
 export interface HistogramChartProps {
   readonly bins: readonly HistogramBin[];
+  /** Text overrides; the defaults describe the proof-of-work experiment. */
+  readonly text?: Partial<HistogramText>;
 }
+
+export interface HistogramText {
+  readonly caption: string;
+  readonly ariaLabel: string;
+  readonly observed: string;
+  readonly expected: string;
+  readonly column: string;
+  readonly hint: string;
+  readonly binLabel: (b: HistogramBin) => string;
+  readonly readout: (b: HistogramBin, label: string) => string;
+}
+
+const DEFAULT_TEXT: HistogramText = {
+  caption: 'Tapylýança edilen synanyşyklaryň sany',
+  ariaLabel: 'Synanyşyklaryň histogrammasy we geometrik paýlanyş',
+  observed: 'synag',
+  expected: 'nazaryýet (geometrik)',
+  column: 'Synanyşyk',
+  hint: 'Sütüniň üstünde saklaň',
+  binLabel: (b) => (Number.isFinite(b.to) ? `${b.from}–${b.to}` : `${b.from}+`),
+  readout: (b, label) =>
+    `${label} synanyşyk: ${b.observed} gezek (garaşylýan ${b.expected.toFixed(1)})`,
+};
 
 const W = 340;
 const H = 170;
@@ -12,11 +37,10 @@ const PAD = { left: 30, right: 8, top: 12, bottom: 24 };
 const OBSERVED = '#20b2a0';
 const EXPECTED = '#d9822b';
 
-const rangeLabel = (b: HistogramBin) =>
-  Number.isFinite(b.to) ? `${b.from}–${b.to}` : `${b.from}+`;
-
 /** Observed attempt counts (bars) against the geometric distribution (line). */
-export function HistogramChart({ bins }: HistogramChartProps) {
+export function HistogramChart({ bins, text }: HistogramChartProps) {
+  const copy = { ...DEFAULT_TEXT, ...text };
+  const rangeLabel = copy.binLabel;
   const [hover, setHover] = useState<number | null>(null);
   const max = Math.max(1, ...bins.map((b) => Math.max(b.observed, b.expected)));
   const plotW = W - PAD.left - PAD.right;
@@ -33,20 +57,16 @@ export function HistogramChart({ bins }: HistogramChartProps) {
 
   return (
     <figure className="chart">
-      <figcaption>Tapylýança edilen synanyşyklaryň sany</figcaption>
+      <figcaption>{copy.caption}</figcaption>
       <div className="chart-legend">
         <span>
-          <i style={{ background: OBSERVED }} /> synag
+          <i style={{ background: OBSERVED }} /> {copy.observed}
         </span>
         <span>
-          <i className="line" style={{ background: EXPECTED }} /> nazaryýet (geometrik)
+          <i className="line" style={{ background: EXPECTED }} /> {copy.expected}
         </span>
       </div>
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        role="img"
-        aria-label="Synanyşyklaryň histogrammasy we geometrik paýlanyş"
-      >
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={copy.ariaLabel}>
         {[0, Math.round(max / 2), Math.round(max)].map((t) => (
           <g key={t}>
             <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} className="chart-grid" />
@@ -99,18 +119,16 @@ export function HistogramChart({ bins }: HistogramChartProps) {
         })}
       </svg>
       <p className="chart-readout" data-testid="histogram-readout">
-        {active
-          ? `${rangeLabel(active)} synanyşyk: ${active.observed} gezek (garaşylýan ${active.expected.toFixed(1)})`
-          : 'Sütüniň üstünde saklaň'}
+        {active ? copy.readout(active, rangeLabel(active)) : copy.hint}
       </p>
       <details className="chart-table">
         <summary>Tablisa</summary>
         <table>
           <thead>
             <tr>
-              <th>Synanyşyk</th>
-              <th>Synag</th>
-              <th>Nazaryýet</th>
+              <th>{copy.column}</th>
+              <th>{copy.observed}</th>
+              <th>{copy.expected}</th>
             </tr>
           </thead>
           <tbody>

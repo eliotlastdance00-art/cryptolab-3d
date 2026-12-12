@@ -63,7 +63,7 @@ export const LABS: readonly Lab[] = [
     mathTopic: 'interaktiw subutnamalar, ähtimallyk',
     summary: 'Gizlin zady aýtman, ony bilýändigiňizi subut ediň.',
     phase: 2,
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 'post-quantum',

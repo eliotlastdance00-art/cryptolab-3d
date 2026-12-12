@@ -11,3 +11,4 @@ export * from './shared/Result';
 export type * from './ports/ProgressRepository';
 export type * from './ports/HashVerifier';
 export * from './labs/consensus/exploreConsensus';
+export * from './labs/zk/exploreZk';

@@ -9,4 +9,5 @@ export const LAB_VIEWS: Partial<Record<LabId, LazyExoticComponent<ComponentType>
   'elliptic-curves': lazy(() => import('./elliptic/EllipticLab')),
   'proof-of-work': lazy(() => import('./pow/PowLab')),
   consensus: lazy(() => import('./consensus/ConsensusLab')),
+  'zero-knowledge': lazy(() => import('./zk/ZkLab')),
 };
