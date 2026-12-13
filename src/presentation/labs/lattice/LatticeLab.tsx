@@ -19,6 +19,7 @@ import {
   type LinearAttackView,
   type LweMessage,
 } from '@application/index';
+import { useSharedParams, useShareSnapshot } from '../../share/SharedState';
 import LatticeScene, { BASIS_COLORS } from '../../scenes/LatticeScene';
 import NoiseClockScene from '../../scenes/NoiseClockScene';
 
@@ -27,19 +28,21 @@ const fmtVec = (v: readonly number[]) =>
   `(${v.map((x) => (Number.isInteger(x) ? x : x.toFixed(1))).join(', ')})`;
 
 export default function LatticeLab() {
-  const [mode, setMode] = useState<Mode>('lattice');
-  const [seed, setSeed] = useState(1);
+  const shared = useSharedParams();
+  const [mode, setMode] = useState<Mode>(() => shared.get('mode', 'lattice') as Mode);
+  const [seed, setSeed] = useState(() => shared.get('seed', 1));
 
   const [basis, setBasis] = useState<Basis3>(GOOD_BASIS);
   const [cvp, setCvp] = useState<CvpView | null>(null);
   const view = viewBasis(basis);
   const points = useMemo(() => latticePoints(basis), [basis]);
 
-  const [noise, setNoise] = useState(2);
+  const [noise, setNoise] = useState(() => shared.get('noise', 2));
   const [bit, setBit] = useState<0 | 1>(1);
   const [message, setMessage] = useState<LweMessage | null>(null);
   const [experiment, setExperiment] = useState<{ trials: number; errors: number } | null>(null);
   const [attack, setAttack] = useState<LinearAttackView | null>(null);
+  useShareSnapshot({ mode, seed, noise });
   const setup = useMemo(() => lweSetup(noise, 7), [noise]);
 
   const applyBasis = (next: Basis3) => {

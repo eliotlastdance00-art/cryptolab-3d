@@ -13,6 +13,7 @@ import {
   type RaceSession,
   type SimulationView,
 } from '@application/index';
+import { useSharedParams, useShareSnapshot } from '../../share/SharedState';
 import { AttackChart } from '../../components/AttackChart';
 import { formatProbability } from '../../components/formatProbability';
 import RaceScene from '../../scenes/RaceScene';
@@ -29,14 +30,16 @@ function newSession(q: number, z: number, seed: number): RaceSession | undefined
 }
 
 export default function ConsensusLab() {
-  const [mode, setMode] = useState<Mode>('race');
-  const [q, setQ] = useState(0.3);
-  const [z, setZ] = useState(2);
-  const [seed, setSeed] = useState(1);
-  const [session, setSession] = useState(() => newSession(0.3, 2, 1));
+  const shared = useSharedParams();
+  const [mode, setMode] = useState<Mode>(() => shared.get('mode', 'race') as Mode);
+  const [q, setQ] = useState(() => shared.get('q', 0.3));
+  const [z, setZ] = useState(() => shared.get('z', 2));
+  const [seed, setSeed] = useState(() => shared.get('seed', 1));
+  const [session, setSession] = useState(() => newSession(q, z, seed));
   const [playing, setPlaying] = useState(false);
   const [tally, setTally] = useState({ attacker: 0, honest: 0 });
   const [simulation, setSimulation] = useState<SimulationView | null>(null);
+  useShareSnapshot({ mode, q, z, seed });
 
   const attack = exploreAttack(q, z);
   const curve = useMemo(() => attackCurve(q), [q]);

@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { HashVerifier } from '@application/index';
 import { DependenciesProvider } from '../../app/dependencies';
 import { fakeDependencies } from '../../app/testDependencies';
+import { SharedStateProvider } from '../../share/SharedState';
 import HashingLab from './HashingLab';
 
 vi.mock('../../scenes/BitGridScene', () => ({ default: () => null }));
@@ -79,5 +80,18 @@ describe('HashingLab', () => {
     expect(registers).toHaveTextContent('W61626380');
     const words = screen.getByTestId('block-words').querySelectorAll('.is-read');
     expect([...words].map((w) => w.textContent)).toEqual(['61626380']);
+  });
+
+  it('starts from a shared link: messages and round', () => {
+    render(
+      <DependenciesProvider value={fakeDependencies()}>
+        <SharedStateProvider lab="hashing" initial={{ params: { a: 'abc', b: 'abd' }, step: 1 }}>
+          <HashingLab />
+        </SharedStateProvider>
+      </DependenciesProvider>,
+    );
+    expect(screen.getByLabelText('Habar A')).toHaveValue('abc');
+    expect(screen.getByLabelText('Habar B')).toHaveValue('abd');
+    expect(screen.getByLabelText('Raund')).toHaveValue('1');
   });
 });

@@ -15,8 +15,8 @@ export const usePrefersReducedMotion = () =>
   useSyncExternalStore(subscribeReducedMotion, reducedMotionNow, () => false);
 
 export interface StepperOptions {
-  /** Where a fresh trace starts; defaults to the last step (show the result first). */
-  readonly initial?: 'first' | 'last';
+  /** Where a fresh trace starts: an index (e.g. from a shared link) or an end; defaults to 'last'. */
+  readonly initial?: 'first' | 'last' | number;
   /** Changing this (e.g. new input) restarts playback on the new trace. */
   readonly resetKey?: string;
 }
@@ -35,7 +35,9 @@ export interface Stepper {
 /** Drives a step trace of `total` steps: play/pause, step, seek, speed. */
 export function useStepper(total: number, options: StepperOptions = {}): Stepper {
   const { initial = 'last', resetKey = '' } = options;
-  const start = initial === 'first' ? 0 : total - 1;
+  const last = total - 1;
+  const start =
+    initial === 'first' ? 0 : initial === 'last' ? last : Math.max(0, Math.min(initial, last));
   const [state, dispatch] = useReducer(stepperReducer, {
     index: Math.max(0, start),
     playing: false,
@@ -43,7 +45,9 @@ export function useStepper(total: number, options: StepperOptions = {}): Stepper
     key: resetKey,
   });
   // A new trace: adjust state during render (no effect, no flash of stale state).
-  if (state.key !== resetKey) dispatch({ type: 'reset', key: resetKey, index: start });
+  // A numeric start (a shared link) applies to the first trace only; later traces show their result.
+  if (state.key !== resetKey)
+    dispatch({ type: 'reset', key: resetKey, index: typeof initial === 'number' ? last : start });
 
   const reducedMotion = usePrefersReducedMotion();
   const effectiveSpeed = reducedMotion ? Math.min(1, state.speed) : state.speed;

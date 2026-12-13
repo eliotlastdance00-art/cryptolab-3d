@@ -25,3 +25,6 @@ export {
 } from './labs/hashing/checkpoints';
 export { ELLIPTIC_CHALLENGE, type ScalarState } from './labs/elliptic/checkpoints';
 export * from './labs/pow/inspectHeader';
+export * from './share/shareState';
+export type { ShareValue } from './share/schema';
+export { SHARE_SCHEMAS } from './share/schemas';

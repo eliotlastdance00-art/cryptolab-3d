@@ -956,3 +956,29 @@ main {
     padding: 12px;
   }
 }
+
+/* ── Share link ───────────────────────────────────────────────────────── */
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+.share {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+.share-link {
+  width: min(320px, 80vw);
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font:
+    0.8rem ui-monospace,
+    monospace;
+}

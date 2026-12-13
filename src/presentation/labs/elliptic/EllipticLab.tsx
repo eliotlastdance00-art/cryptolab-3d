@@ -15,6 +15,7 @@ import TorusScene, {
   type TorusSceneProps,
   type XY,
 } from '../../scenes/TorusScene';
+import { useSharedParams, useShareSnapshot } from '../../share/SharedState';
 import { ChallengeCard } from '../../checkpoints/ChallengeCard';
 import { StepStatePanel } from '../../stepper/StepStatePanel';
 import { StepThrough } from '../../stepper/StepThrough';
@@ -61,17 +62,18 @@ function PointSelect(props: {
 }
 
 export default function EllipticLab() {
-  const [mode, setMode] = useState<Mode>('add');
-  const [presetId, setPresetId] = useState(CURVE_PRESETS[0]?.id ?? '');
-  const [view, setView] = useState<'flat' | 'torus'>('torus');
-  const [pIdx, setPIdx] = useState(4);
-  const [qIdx, setQIdx] = useState(6);
-  const [gIdx, setGIdx] = useState(0);
-  const [k, setK] = useState(5);
+  const shared = useSharedParams();
+  const [mode, setMode] = useState<Mode>(() => shared.get('mode', 'add') as Mode);
+  const [presetId, setPresetId] = useState(() => shared.get('preset', CURVE_PRESETS[0]?.id ?? ''));
+  const [view, setView] = useState(() => shared.get('view', 'torus') as 'flat' | 'torus');
+  const [pIdx, setPIdx] = useState(() => shared.get('p', 4));
+  const [qIdx, setQIdx] = useState(() => shared.get('q', 6));
+  const [gIdx, setGIdx] = useState(() => shared.get('g', 0));
+  const [k, setK] = useState(() => shared.get('k', 5));
   const [d, setD] = useState('7');
   const [nonce, setNonce] = useState('11');
-  const [message, setMessage] = useState('Aýna → Merdan: 5 BTC');
-  const [checked, setChecked] = useState('Aýna → Merdan: 5 BTC');
+  const [message, setMessage] = useState(() => shared.get('message', 'Aýna → Merdan: 5 BTC'));
+  const [checked, setChecked] = useState(() => shared.get('checked', 'Aýna → Merdan: 5 BTC'));
 
   const curve = useMemo(() => exploreCurve(presetId), [presetId]);
   const points = curve.ok ? curve.value.points : [];
@@ -85,7 +87,14 @@ export default function EllipticLab() {
   const scalar = exploreScalar(presetId, G, kk);
   const scalarTrace = scalar.ok ? scalar.value.trace : [];
   // Hooks run before any early return; a new curve, G or k restarts the walkthrough.
-  const stepper = useStepper(scalarTrace.length, { resetKey: `${presetId}:${G}:${kk}` });
+  const stepper = useStepper(scalarTrace.length, {
+    initial: shared.step ?? 'last',
+    resetKey: `${presetId}:${G}:${kk}`,
+  });
+  useShareSnapshot(
+    { mode, preset: presetId, view, p: pIdx, q: qIdx, g: gIdx, k, message, checked },
+    mode === 'scalar' ? stepper.index : undefined,
+  );
 
   if (!curve.ok) return <ErrorText message={curve.error} />;
   const { preset } = curve.value;

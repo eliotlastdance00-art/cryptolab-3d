@@ -17,6 +17,7 @@ import {
   type HistogramBin,
   type SchnorrTranscript,
 } from '@application/index';
+import { useSharedParams, useShareSnapshot } from '../../share/SharedState';
 import { formatProbability } from '../../components/formatProbability';
 import { HistogramChart } from '../../components/HistogramChart';
 import CaveScene from '../../scenes/CaveScene';
@@ -37,18 +38,20 @@ const CROWD_TEXT = {
 };
 
 export default function ZkLab() {
-  const [mode, setMode] = useState<Mode>('cave');
-  const [honest, setHonest] = useState(true);
-  const [seed, setSeed] = useState(1);
-  const [cave, setCave] = useState(() => startCave(true, 1));
+  const shared = useSharedParams();
+  const [mode, setMode] = useState<Mode>(() => shared.get('mode', 'cave') as Mode);
+  const [honest, setHonest] = useState(() => shared.get('honest', true));
+  const [seed, setSeed] = useState(() => shared.get('seed', 1));
+  const [cave, setCave] = useState(() => startCave(honest, seed));
   const [victorView, setVictorView] = useState(false);
   const [crowd, setCrowd] = useState<readonly HistogramBin[] | null>(null);
 
   const [secretText, setSecretText] = useState('123');
-  const [space, setSpace] = useState<ChallengeSpace>('bit');
+  const [space, setSpace] = useState(() => shared.get('space', 'bit') as ChallengeSpace);
   const [transcript, setTranscript] = useState<SchnorrTranscript | null>(null);
   const [tally, setTally] = useState({ passed: 0, total: 0 });
   const [extraction, setExtraction] = useState<ExtractionView | null>(null);
+  useShareSnapshot({ mode, honest, seed, space });
   const keys = schnorrKeys(Number(secretText));
 
   const summary = summarizeCave(cave);
