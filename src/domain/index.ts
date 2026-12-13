@@ -10,3 +10,4 @@ export * from './consensus';
 export * from './zk';
 export * from './lattice';
 export * from './bytes';
+export * from './script';
