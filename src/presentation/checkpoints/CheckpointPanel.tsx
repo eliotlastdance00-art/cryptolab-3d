@@ -7,13 +7,15 @@ import {
   type Checkpoint,
   type CheckpointView,
   type LabId,
+  type Message,
 } from '@application/index';
 import { useDependencies } from '../app/dependencies';
+import { useI18n, type Translator } from '../i18n';
 
-const show = (cp: Checkpoint, a: Answer): string => {
-  if (cp.kind === 'bool') return a ? 'Hawa' : 'Ýok';
+const show = ({ t, formatNumber }: Translator, cp: Checkpoint, a: Answer): string => {
+  if (cp.kind === 'bool') return t(a ? 'checkpoint.yes' : 'checkpoint.no');
   if (cp.kind === 'choice') return cp.choices.find((c) => c.id === a)?.label ?? String(a);
-  return typeof a === 'number' ? a.toLocaleString('en-US') : String(a);
+  return typeof a === 'number' ? formatNumber(a) : String(a);
 };
 
 /** Raw form value → typed answer; undefined until the learner has chosen. */
@@ -34,13 +36,14 @@ function AnswerInput({
   value: string;
   onChange: (v: string) => void;
 }) {
+  const { t } = useI18n();
   if (cp.kind === 'number')
     return (
       <input
         className="checkpoint-number"
         type="number"
         inputMode="numeric"
-        aria-label="Siziň çaklamaňyz"
+        aria-label={t('checkpoint.guessLabel')}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
@@ -48,8 +51,8 @@ function AnswerInput({
   const options =
     cp.kind === 'bool'
       ? [
-          { id: 'true', label: 'Hawa' },
-          { id: 'false', label: 'Ýok' },
+          { id: 'true', label: t('checkpoint.yes') },
+          { id: 'false', label: t('checkpoint.no') },
         ]
       : cp.choices;
   return (
@@ -78,6 +81,8 @@ function CheckpointItem({
   onAnswer: (a: Answer) => void;
 }) {
   const { checkpoint: cp, attempt } = view;
+  const i18n = useI18n();
+  const { t } = i18n;
   const [raw, setRaw] = useState('');
   const answer = parse(cp, raw);
 
@@ -99,7 +104,7 @@ function CheckpointItem({
             <>
               <AnswerInput cp={cp} value={raw} onChange={setRaw} />
               <button type="submit" className="complete" disabled={answer === undefined}>
-                Jogaby berkit
+                {t('checkpoint.lock')}
               </button>
             </>
           )}
@@ -109,9 +114,9 @@ function CheckpointItem({
         {attempt && attempt.answer !== null && (
           <div className="checkpoint-reveal">
             <p>
-              <strong>{attempt.correct ? '✓ Dogry' : '✗ Ýalňyş'}</strong> · siziň jogabyňyz:{' '}
-              {show(cp, attempt.answer)} · hasaplanan netije:{' '}
-              <strong>{show(cp, attempt.truth)}</strong>
+              <strong>{t(attempt.correct ? 'checkpoint.correct' : 'checkpoint.wrong')}</strong> ·{' '}
+              {t('checkpoint.yourAnswer')} {show(i18n, cp, attempt.answer)} ·{' '}
+              {t('checkpoint.truth')} <strong>{show(i18n, cp, attempt.truth)}</strong>
             </p>
             <p className="muted">{attempt.explanation}</p>
           </div>
@@ -128,7 +133,8 @@ function CheckpointItem({
 export function CheckpointPanel({ lab }: { lab: LabId }) {
   const { progress } = useDependencies();
   const [views, setViews] = useState(() => labCheckpoints(progress, lab));
-  const [error, setError] = useState<string>();
+  const { t, translate } = useI18n();
+  const [error, setError] = useState<Message>();
   const summary = summarizeCheckpoints(views);
 
   function answer(id: string, a: Answer) {
@@ -140,9 +146,9 @@ export function CheckpointPanel({ lab }: { lab: LabId }) {
   return (
     <section className="checkpoints" aria-labelledby="checkpoints-title">
       <header>
-        <h2 id="checkpoints-title">Öňünden çakla, soň barla</h2>
+        <h2 id="checkpoints-title">{t('checkpoint.title')}</h2>
         <p className="muted" data-testid="checkpoint-summary">
-          {summary.answered} / {summary.total} jogap berildi · {summary.correct} dogry
+          {t('checkpoint.summary', { ...summary })}
         </p>
       </header>
       <ol>
@@ -156,7 +162,7 @@ export function CheckpointPanel({ lab }: { lab: LabId }) {
       </ol>
       {error && (
         <p className="error" role="alert">
-          {error}
+          {translate(error)}
         </p>
       )}
     </section>

@@ -53,3 +53,4 @@ tag v* ─▶ (meýilnama) Android APK → GitHub Release
 - [0001 Clean Architecture](adr/0001-clean-architecture.md)
 - [0002 Web-first, Capacitor bilen APK](adr/0002-web-first-capacitor.md)
 - [0003 Three.js / React Three Fiber](adr/0003-react-three-fiber.md)
+- [0004 i18n: öz ýeňil hook-umyz](adr/0004-i18n-own-hook.md)

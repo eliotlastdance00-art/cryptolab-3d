@@ -1,9 +1,6 @@
-import type { Step, StepValue } from '@application/index';
+import type { MessageParams, Step, StepValue } from '@application/index';
+import type { Translator } from '../i18n';
 
-/**
- * Words for each step label key (Turkmen). The i18n work (#46) swaps this
- * table per language; domain traces stay language-free.
- */
 const value = (step: Step, key: string) => String(step.state[key] ?? '');
 
 /** A 32-bit word as 8 hex digits; other values unchanged. */
@@ -17,22 +14,31 @@ export const formatSha256Value = (name: string, v: StepValue): string =>
 const point = (step: Step) =>
   step.state.point === 'infinity' ? '𝒪' : `(${value(step, 'x')}, ${value(step, 'y')})`;
 
-const LABELS: Record<string, (step: Step) => string> = {
-  'sha256.init': (s) => `Blok ${value(s, 'block')}: başlangyç ýagdaý a…h`,
+/**
+ * Values each trace label needs. Domain traces stay language-free: the words
+ * live in the locale files under `step.<labelKey>`.
+ */
+const PARAMS: Record<string, (step: Step) => MessageParams> = {
+  'sha256.init': (s) => ({ block: value(s, 'block') }),
   'sha256.round': (s) => {
     const t = Number(s.state.t);
-    const word = (k: string) => hex32(k, s.state[k] ?? 0);
-    return `Raund ${t + 1} / 64: W[${t}] = ${word('W')}, K[${t}] = ${word('K')}`;
+    return {
+      round: t + 1,
+      t,
+      W: hex32('W', s.state.W ?? 0),
+      K: hex32('K', s.state.K ?? 0),
+    };
   },
-  'sha256.feedForward': (s) =>
-    `Blok ${value(s, 'block')}: başlangyç ýagdaý täzeden goşulýar (feed-forward)`,
-  'sha256.digest': (s) => `Netije: ${value(s, 'digest')}`,
-  'ec.start': () => 'Başlangyç: jemleýji = 𝒪 (0·G)',
-  'ec.double': (s) => `bit ${value(s, 'bit')}: iki esse → ${value(s, 'scalar')}·G = ${point(s)}`,
-  'ec.add': (s) => `bit 1: +G → ${value(s, 'scalar')}·G = ${point(s)}`,
+  'sha256.feedForward': (s) => ({ block: value(s, 'block') }),
+  'sha256.digest': (s) => ({ digest: value(s, 'digest') }),
+  'ec.start': () => ({}),
+  'ec.double': (s) => ({ bit: value(s, 'bit'), scalar: value(s, 'scalar'), point: point(s) }),
+  'ec.add': (s) => ({ scalar: value(s, 'scalar'), point: point(s) }),
 };
 
-export function stepLabel(step: Step | undefined): string {
+/** Words for a trace step in the current language; an unknown key shows as itself. */
+export function stepLabel(translate: Translator['translate'], step: Step | undefined): string {
   if (!step) return '';
-  return LABELS[step.labelKey]?.(step) ?? step.labelKey;
+  const params = PARAMS[step.labelKey];
+  return params ? translate({ key: `step.${step.labelKey}`, params: params(step) }) : step.labelKey;
 }

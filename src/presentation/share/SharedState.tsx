@@ -6,6 +6,7 @@ import {
   type SharedState,
   type ShareValue,
 } from '@application/index';
+import { useI18n } from '../i18n';
 
 type Snapshot = Pick<SharedState, 'params' | 'step'>;
 
@@ -71,13 +72,16 @@ export function shareUrl(state: SharedState, location: Pick<Location, 'origin' |
 /** Copies a link that reopens this lab in its current state. */
 export function ShareButton() {
   const { lab, snapshotRef } = useContext(Context);
+  const { language, t } = useI18n();
   const [link, setLink] = useState<string>();
   const [copied, setCopied] = useState(false);
   if (!lab) return null;
 
   async function share() {
     if (!lab) return;
-    const url = shareUrl({ lab, params: {}, ...snapshotRef.current }, window.location);
+    // The language travels with the link: the recipient sees what the sender saw.
+    const state = { lab, params: {}, ...snapshotRef.current, lang: language };
+    const url = shareUrl(state, window.location);
     setLink(url);
     try {
       await navigator.clipboard.writeText(url);
@@ -90,10 +94,10 @@ export function ShareButton() {
   return (
     <div className="share">
       <button className="complete" onClick={() => void share()}>
-        {copied ? '✓ Link göçürildi' : '🔗 Linki göçür'}
+        {t(copied ? 'share.copied' : 'share.copy')}
       </button>
       {link && !copied && (
-        <input className="share-link" readOnly value={link} aria-label="Paýlaşmak üçin link" />
+        <input className="share-link" readOnly value={link} aria-label={t('share.linkLabel')} />
       )}
     </div>
   );

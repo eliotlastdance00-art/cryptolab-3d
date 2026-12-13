@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { isChallengeMet, markChallengeMet, type Challenge, type LabId } from '@application/index';
 import { useDependencies } from '../app/dependencies';
+import { useI18n } from '../i18n';
 
 /** A live goal checked against the lab's own state; met once, remembered. */
 export function ChallengeCard<S>({
@@ -13,6 +14,7 @@ export function ChallengeCard<S>({
   state: S;
 }) {
   const { progress } = useDependencies();
+  const { t } = useI18n();
   const [met, setMet] = useState(() => isChallengeMet(progress, lab, challenge.id));
   const passing = challenge.check(state);
   // Once met, stays met (adjusting state during render, no extra effect pass).
@@ -25,10 +27,10 @@ export function ChallengeCard<S>({
   return (
     <div className={met ? 'challenge is-met' : 'challenge'} data-testid="challenge">
       <p>
-        <strong>🎯 Mesele:</strong> {challenge.goal}
+        <strong>{t('challenge.label')}</strong> {challenge.goal}
       </p>
       <p className="muted" aria-live="polite">
-        {met ? '✓ Ýerine ýetirildi!' : 'Laboratoriýada synanyşyň: netije awtomatik barlanýar.'}
+        {t(met ? 'challenge.met' : 'challenge.hint')}
       </p>
     </div>
   );

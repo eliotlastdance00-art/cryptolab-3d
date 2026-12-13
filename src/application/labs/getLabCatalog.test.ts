@@ -5,9 +5,6 @@ import { findLab, getLabCatalog } from './getLabCatalog';
 const lab = (over: Partial<Lab>): Lab => ({
   id: 'hashing',
   order: 1,
-  title: 't',
-  mathTopic: 'm',
-  summary: 's',
   phase: 1,
   status: 'planned',
   ...over,
@@ -36,7 +33,7 @@ describe('getLabCatalog', () => {
 
 describe('findLab', () => {
   it('finds a lab by id', () => {
-    expect(findLab('merkle-tree')?.title).toBe('Merkle agajy');
+    expect(findLab('merkle-tree')?.order).toBe(3);
   });
 
   it('returns undefined for an unknown id', () => {

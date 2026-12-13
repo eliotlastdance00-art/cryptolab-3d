@@ -1,9 +1,19 @@
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { completeLab, decodeShareState, findLab, SHARE_PARAM, type Lab } from '@application/index';
+import {
+  completeLab,
+  decodeShareState,
+  findLab,
+  message,
+  SHARE_PARAM,
+  type Lab,
+  type Language,
+  type Message,
+} from '@application/index';
 import { useDependencies } from '../app/dependencies';
 import { LAB_VIEWS } from '../labs/registry';
 import { CheckpointPanel } from '../checkpoints/CheckpointPanel';
+import { useI18n } from '../i18n';
 import { ShareButton, SharedStateProvider } from '../share/SharedState';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -20,32 +30,47 @@ export function LabPage() {
 /** Decodes a shared link once; a bad link falls back to defaults with a message. */
 function useSharedLink(lab: Lab, shared: string | null) {
   const [decoded] = useState(() => (shared ? decodeShareState(lab.id, shared) : null));
-  if (!decoded) return { initial: { params: {} }, notice: undefined };
-  if (!decoded.ok) return { initial: { params: {} }, notice: decoded.error };
+  const none = { initial: { params: {} }, notice: undefined, lang: undefined };
+  if (!decoded) return none;
+  if (!decoded.ok) return { ...none, notice: decoded.error };
   const { state, ignored } = decoded.value;
-  const notice = ignored.length
-    ? `Linkdäki käbir sazlamalar nädogrydy, adaty bahalar ulanyldy: ${ignored.join(', ')}.`
+  const notice: Message | undefined = ignored.length
+    ? message('share.ignored', { names: ignored.join(', ') })
     : undefined;
-  return { initial: state.step === undefined ? { params: state.params } : state, notice };
+  const initial = state.step === undefined ? { params: state.params } : state;
+  return { initial, notice, lang: state.lang };
+}
+
+/**
+ * A shared link opens in the language it was shared in; the learner can switch
+ * back. Runs once per link: LabArticle is keyed by it and setLanguage is stable.
+ */
+function useLinkLanguage(lang: Language | undefined) {
+  const { setLanguage } = useI18n();
+  useEffect(() => {
+    if (lang) setLanguage(lang);
+  }, [lang, setLanguage]);
 }
 
 function LabArticle({ lab, shared }: { lab: Lab; shared: string | null }) {
   const { progress } = useDependencies();
   const [done, setDone] = useState(() => progress.loadCompleted().has(lab.id));
-  const { initial, notice } = useSharedLink(lab, shared);
+  const { t, translate } = useI18n();
+  const { initial, notice, lang } = useSharedLink(lab, shared);
+  useLinkLanguage(lang);
 
   const View = lab.status === 'available' ? LAB_VIEWS[lab.id] : undefined;
 
   return (
     <SharedStateProvider lab={lab.id} initial={initial}>
       <article className={View ? 'lab-page is-wide' : 'lab-page'}>
-        <Link to="/">← Ähli laboratoriýalar</Link>
+        <Link to="/">{t('labPage.back')}</Link>
         <header className="lab-header">
           <div>
             <h1>
-              {String(lab.order).padStart(2, '0')}. {lab.title}
+              {String(lab.order).padStart(2, '0')}. {t(`lab.${lab.id}.title`)}
             </h1>
-            <p className="lab-topic">{lab.mathTopic}</p>
+            <p className="lab-topic">{t(`lab.${lab.id}.topic`)}</p>
           </div>
           {View && (
             <div className="lab-actions">
@@ -58,29 +83,27 @@ function LabArticle({ lab, shared }: { lab: Lab; shared: string | null }) {
                   setDone(true);
                 }}
               >
-                {done ? 'Tamamlandy ✓' : 'Tamamladym'}
+                {t(done ? 'labPage.completed' : 'labPage.complete')}
               </button>
             </div>
           )}
         </header>
         {notice && (
           <p className="notice" role="status">
-            {notice}
+            {translate(notice)}
           </p>
         )}
         {View ? (
           <>
-            <Suspense fallback={<p className="muted">3D sahna ýüklenýär…</p>}>
+            <Suspense fallback={<p className="muted">{t('labPage.loading')}</p>}>
               <View />
             </Suspense>
             <CheckpointPanel lab={lab.id} />
           </>
         ) : (
           <>
-            <p>{lab.summary}</p>
-            <p className="notice">
-              Bu laboratoriýa taýýarlanýar. Ösüşi GitHub-daky issue-lerde yzarlaň.
-            </p>
+            <p>{t(`lab.${lab.id}.summary`)}</p>
+            <p className="notice">{t('labPage.planned')}</p>
           </>
         )}
       </article>

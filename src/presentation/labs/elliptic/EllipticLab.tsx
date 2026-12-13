@@ -21,6 +21,7 @@ import { StepStatePanel } from '../../stepper/StepStatePanel';
 import { StepThrough } from '../../stepper/StepThrough';
 import { stepLabel } from '../../stepper/stepLabels';
 import { useStepper } from '../../stepper/useStepper';
+import { useI18n } from '../../i18n';
 
 type Mode = 'points' | 'add' | 'scalar' | 'ecdsa';
 
@@ -63,6 +64,7 @@ function PointSelect(props: {
 
 export default function EllipticLab() {
   const shared = useSharedParams();
+  const { translate } = useI18n();
   const [mode, setMode] = useState<Mode>(() => shared.get('mode', 'add') as Mode);
   const [presetId, setPresetId] = useState(() => shared.get('preset', CURVE_PRESETS[0]?.id ?? ''));
   const [view, setView] = useState(() => shared.get('view', 'torus') as 'flat' | 'torus');
@@ -266,8 +268,8 @@ export default function EllipticLab() {
                 <StepThrough
                   stepper={stepper}
                   scrubLabel="Ädim"
-                  caption={stepLabel(scalar.value.trace[stepper.index])}
-                  announcement={stepLabel(scalar.value.trace[stepper.index])}
+                  caption={stepLabel(translate, scalar.value.trace[stepper.index])}
+                  announcement={stepLabel(translate, scalar.value.trace[stepper.index])}
                 />
                 <StepStatePanel
                   step={scalar.value.trace[stepper.index]}
@@ -286,7 +288,7 @@ export default function EllipticLab() {
                             : undefined
                       }
                     >
-                      {stepLabel(st)}
+                      {stepLabel(translate, st)}
                     </li>
                   ))}
                 </ol>

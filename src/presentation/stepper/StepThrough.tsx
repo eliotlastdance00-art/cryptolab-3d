@@ -1,6 +1,7 @@
 import type { KeyboardEvent, ReactNode } from 'react';
 import { SPEEDS, type Speed } from './stepperReducer';
 import type { Stepper } from './useStepper';
+import { useI18n } from '../i18n';
 
 interface Props {
   readonly stepper: Stepper;
@@ -27,6 +28,7 @@ const KEYS: Record<string, (s: Stepper) => void> = {
  */
 export function StepThrough({ stepper, scrubLabel, caption, announcement }: Props) {
   const { index, total, playing, speed, reducedMotion, dispatch } = stepper;
+  const { t } = useI18n();
   const atStart = index === 0;
   const atEnd = index >= total - 1;
 
@@ -44,7 +46,7 @@ export function StepThrough({ stepper, scrubLabel, caption, announcement }: Prop
     <div
       className="step-through"
       role="group"
-      aria-label={`${scrubLabel}: ädim-ädim`}
+      aria-label={t('stepper.group', { label: scrubLabel })}
       tabIndex={0}
       onKeyDown={onKeyDown}
     >
@@ -59,11 +61,15 @@ export function StepThrough({ stepper, scrubLabel, caption, announcement }: Prop
         onChange={(e) => dispatch({ type: 'seek', index: Number(e.target.value), total })}
       />
       <div className="stepper">
-        <button aria-label="Başyna" disabled={atStart} onClick={() => dispatch({ type: 'first' })}>
+        <button
+          aria-label={t('stepper.first')}
+          disabled={atStart}
+          onClick={() => dispatch({ type: 'first' })}
+        >
           ⏮
         </button>
         <button
-          aria-label="Öňki ädim"
+          aria-label={t('stepper.prev')}
           disabled={atStart}
           onClick={() => dispatch({ type: 'prev' })}
         >
@@ -75,24 +81,24 @@ export function StepThrough({ stepper, scrubLabel, caption, announcement }: Prop
           disabled={total < 2}
           onClick={() => dispatch({ type: 'toggle', total })}
         >
-          {playing ? '❚❚ Sakla' : '▶ Oýnat'}
+          {t(playing ? 'stepper.pause' : 'stepper.play')}
         </button>
         <button
-          aria-label="Indiki ädim"
+          aria-label={t('stepper.next')}
           disabled={atEnd}
           onClick={() => dispatch({ type: 'next', total })}
         >
           ▶
         </button>
         <button
-          aria-label="Soňuna"
+          aria-label={t('stepper.last')}
           disabled={atEnd}
           onClick={() => dispatch({ type: 'last', total })}
         >
           ⏭
         </button>
         <label className="speed">
-          <span>Tizlik</span>
+          <span>{t('stepper.speed')}</span>
           <select
             value={speed}
             onChange={(e) => dispatch({ type: 'speed', speed: Number(e.target.value) as Speed })}
@@ -108,11 +114,7 @@ export function StepThrough({ stepper, scrubLabel, caption, announcement }: Prop
           {index + 1} / {total}
         </span>
       </div>
-      {reducedMotion && (
-        <p className="muted">
-          Az hereket sazlamasy: oýnatmak sekuntda bir ädim bilen çäklendirildi.
-        </p>
-      )}
+      {reducedMotion && <p className="muted">{t('stepper.reducedMotion')}</p>}
       {/* Announce only when paused: reading every frame of playback would be noise. */}
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {playing ? '' : announcement}
