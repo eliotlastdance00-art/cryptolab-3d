@@ -53,3 +53,15 @@ describe.each(LAYERS.filter((l) => l !== 'presentation'))('%s layer', (layer) =>
     },
   );
 });
+
+describe('domain purity', () => {
+  const domainFiles = files(join(SRC, 'domain')).filter((f) => !/\.test\.tsx?$/.test(f));
+
+  it.each(domainFiles.map((f) => [relative(SRC, f), f]))(
+    '%s imports nothing but relative domain modules',
+    (_name, file) => {
+      for (const spec of importsOf(file))
+        expect(spec, `${spec} is not relative`).toMatch(/^\.\.?\//);
+    },
+  );
+});

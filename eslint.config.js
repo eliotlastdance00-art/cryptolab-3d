@@ -32,11 +32,23 @@ export default tseslint.config(
     rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
   },
   {
+    // The domain is hand-written, trace-emitting maths: relative imports only,
+    // no packages at all (crypto libraries are reference oracles behind a port).
     files: ['src/domain/**'],
-    rules: restrict(
-      [...outer('application', 'infrastructure', 'presentation'), ...uiLibs],
-      'Domain must stay pure: no outer layers, no UI/3D libraries.',
-    ),
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^(?!\\.{1,2}/)',
+              message: 'Domain must stay pure: relative imports only, no packages or outer layers.',
+            },
+          ],
+        },
+      ],
+    },
   },
   {
     files: ['src/application/**'],
