@@ -1,4 +1,5 @@
 import type { HashVerifier } from '@application/index';
+import { FakeMiningEngine } from '../../../tests/fakes/fakeMining';
 import { MemoryPreferencesRepository } from '../../../tests/fakes/memoryPreferences';
 import { MemoryProgressRepository } from '../../../tests/fakes/memoryProgress';
 import type { Dependencies } from './dependencies';
@@ -10,6 +11,7 @@ export function fakeDependencies(over: Partial<Dependencies> = {}): Dependencies
     progress: new MemoryProgressRepository(),
     hashVerifier,
     preferences: new MemoryPreferencesRepository(),
+    mining: () => new FakeMiningEngine(),
     ...over,
   };
 }

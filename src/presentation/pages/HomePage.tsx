@@ -1,4 +1,5 @@
 import { lazy, Suspense, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { getLabCatalog, summarizeProgress } from '@application/index';
 import { useDependencies } from '../app/dependencies';
 import { LabCard } from '../components/LabCard';
@@ -19,6 +20,10 @@ export function HomePage() {
         <div className="hero-copy">
           <h1>{t('home.title')}</h1>
           <p>{t('home.intro')}</p>
+          <Link to="/story/genesis" className="story-cta">
+            <span className="story-cta-label">{t('home.story.cta')}</span>
+            <span className="story-cta-lead">{t('home.story.lead')}</span>
+          </Link>
           <p className="progress" data-testid="progress">
             {t('home.progress', {
               done: summary.completed,

@@ -1,0 +1,83 @@
+import { GENESIS, genesisMiningJob, type MiningJob } from '@application/index';
+import { CHUNK, runChunk, runScheduled, type ChunkExecutor, type ChunkResult } from './chunkRunner';
+import { InlineMiningEngine } from './WorkerMiningEngine';
+
+const near = (before: number, after: number): MiningJob => ({
+  headerHex: GENESIS.headerHex,
+  bits: GENESIS.bits,
+  start: GENESIS.nonce - before,
+  end: GENESIS.nonce + after,
+});
+
+describe('runChunk', () => {
+  it('finds the genesis nonce and its hash', () => {
+    const r = runChunk(near(10, 10), GENESIS.nonce - 10, 20);
+    expect(r.found).toEqual({ nonce: GENESIS.nonce, hash: GENESIS.hash });
+    expect(r.tried).toBe(11);
+    expect(r.bestZeroBits).toBe(43);
+  });
+});
+
+describe('runScheduled', () => {
+  /** Executes chunks out of order: higher chunks finish first, as a fast worker might. */
+  function shuffledExecutors(n: number): ChunkExecutor[] {
+    return Array.from(
+      { length: n },
+      (_, i) => (job, start, count) =>
+        new Promise<ChunkResult>((resolve) =>
+          setTimeout(() => resolve(runChunk(job, start, count)), (n - i) * 3),
+        ),
+    );
+  }
+
+  it('returns the lowest valid nonce even when lanes finish out of order', async () => {
+    // A fake executor that also reports a (pretend) higher find, to prove the minimum wins.
+    const job = near(2 * CHUNK + 5, CHUNK);
+    const lanes = shuffledExecutors(3);
+    const liar: ChunkExecutor = async (j, start, count) => ({
+      ...runChunk(j, start, count),
+      ...(start > GENESIS.nonce && { found: { nonce: start, hash: 'f'.repeat(64) } }),
+    });
+    const outcome = await runScheduled(job, [...lanes, liar], () => undefined).done;
+    expect(outcome.found).toEqual({ nonce: GENESIS.nonce, hash: GENESIS.hash });
+    expect(outcome.tried).toBeGreaterThan(2 * CHUNK);
+  });
+
+  it('reports progress with a measured hashrate and samples', async () => {
+    const seen: number[] = [];
+    let t = 0;
+    await runScheduled(
+      near(CHUNK, 1),
+      shuffledExecutors(1),
+      (p) => {
+        seen.push(p.tried);
+        expect(p.hashrate).toBeGreaterThan(0);
+      },
+      () => (t += 200),
+    ).done;
+    expect(seen.at(-1)).toBe(CHUNK + 1);
+  });
+
+  it('stops issuing chunks after cancel', async () => {
+    const run = runScheduled(near(5 * CHUNK, 1), shuffledExecutors(1), () => undefined);
+    run.cancel();
+    const outcome = await run.done;
+    expect(outcome.found).toBeUndefined();
+    expect(outcome.tried).toBeLessThanOrEqual(CHUNK);
+  });
+
+  it('ends without a find when the range has none', async () => {
+    const job = { ...near(0, 0), start: 0, end: 1000 };
+    expect(
+      (await runScheduled(job, shuffledExecutors(2), () => undefined).done).found,
+    ).toBeUndefined();
+  });
+});
+
+describe('InlineMiningEngine', () => {
+  it('witnesses the genesis hash from the smallest story reach', async () => {
+    const job = { ...genesisMiningJob(1_000_000), start: GENESIS.nonce - 3000 };
+    const outcome = await new InlineMiningEngine().start(job, () => undefined).done;
+    expect(outcome.found?.hash).toBe(GENESIS.hash);
+  });
+});

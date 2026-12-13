@@ -1,0 +1,26 @@
+import {
+  GENESIS,
+  type MiningEngine,
+  type MiningJob,
+  type MiningProgress,
+} from '@application/index';
+
+/** Finds the genesis nonce at once (if it is in range), after one progress report. */
+export class FakeMiningEngine implements MiningEngine {
+  readonly parallelism = 2;
+  readonly jobs: MiningJob[] = [];
+  start(job: MiningJob, onProgress: (p: MiningProgress) => void) {
+    this.jobs.push(job);
+    const tried = GENESIS.nonce - job.start + 1;
+    onProgress({ tried, hashrate: 1_000_000, bestZeroBits: 43, samples: [3, 12, 43] });
+    const inRange = job.start <= GENESIS.nonce && GENESIS.nonce < job.end;
+    return {
+      done: Promise.resolve({
+        ...(inRange && { found: { nonce: GENESIS.nonce, hash: GENESIS.hash } }),
+        tried,
+        elapsedMs: 1000,
+      }),
+      cancel: () => undefined,
+    };
+  }
+}
