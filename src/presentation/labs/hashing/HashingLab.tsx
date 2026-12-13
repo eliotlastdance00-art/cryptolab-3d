@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  HASHING_CHALLENGE,
   exploreAvalanche,
   ROUNDS,
   tweakOneCharacter,
@@ -7,6 +8,7 @@ import {
   type VerificationStatus,
 } from '@application/index';
 import { useDependencies } from '../../app/dependencies';
+import { ChallengeCard } from '../../checkpoints/ChallengeCard';
 import { DiffusionChart } from '../../components/DiffusionChart';
 import BitGridScene from '../../scenes/BitGridScene';
 import { StepStatePanel } from '../../stepper/StepStatePanel';
@@ -115,6 +117,11 @@ export default function HashingLab() {
         <p className="formula" data-testid="result">
           {v.distance} / 256 bit üýtgedi ({v.percent}%)
         </p>
+        <ChallengeCard
+          lab="hashing"
+          challenge={HASHING_CHALLENGE}
+          state={{ a, b, distance: v.distance }}
+        />
 
         <StepThrough
           stepper={stepper}

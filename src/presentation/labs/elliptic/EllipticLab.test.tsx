@@ -1,6 +1,14 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { TorusSceneProps } from '../../scenes/TorusScene';
-import EllipticLab from './EllipticLab';
+import { DependenciesProvider } from '../../app/dependencies';
+import { fakeDependencies } from '../../app/testDependencies';
+import EllipticLabView from './EllipticLab';
+
+const EllipticLab = () => (
+  <DependenciesProvider value={fakeDependencies()}>
+    <EllipticLabView />
+  </DependenciesProvider>
+);
 
 let scene: TorusSceneProps | undefined;
 vi.mock('../../scenes/TorusScene', async (importOriginal) => {
@@ -100,5 +108,15 @@ describe('EllipticLab', () => {
     tab('ECDSA');
     fireEvent.change(screen.getByLabelText('Gizlin açar d'), { target: { value: '0' } });
     expect(screen.getByRole('alert')).toHaveTextContent('Gizlin açar d');
+  });
+});
+
+describe('EllipticLab challenge', () => {
+  it('is met when k·G reaches 𝒪', () => {
+    render(<EllipticLab />);
+    tab('k·P');
+    expect(screen.getByTestId('challenge')).not.toHaveClass('is-met');
+    fireEvent.change(screen.getByLabelText('k'), { target: { value: '19' } });
+    expect(screen.getByTestId('challenge')).toHaveClass('is-met');
   });
 });

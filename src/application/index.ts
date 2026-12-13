@@ -15,3 +15,12 @@ export * from './labs/zk/exploreZk';
 export * from './labs/lattice/exploreLattice';
 export type * from './ports/ReferenceCrypto';
 export type { IndexRange, Step, StepValue } from '@domain/shared/trace';
+export * from './checkpoints/Checkpoint';
+export * from './checkpoints/attempts';
+export { checkpointsFor } from './checkpoints/catalog';
+export {
+  HASHING_CHALLENGE,
+  differsByOneCharacter,
+  type AvalancheState,
+} from './labs/hashing/checkpoints';
+export { ELLIPTIC_CHALLENGE, type ScalarState } from './labs/elliptic/checkpoints';

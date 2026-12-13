@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   CURVE_PRESETS,
+  ELLIPTIC_CHALLENGE,
   exploreAddition,
   exploreCurve,
   exploreScalar,
@@ -14,6 +15,7 @@ import TorusScene, {
   type TorusSceneProps,
   type XY,
 } from '../../scenes/TorusScene';
+import { ChallengeCard } from '../../checkpoints/ChallengeCard';
 import { StepStatePanel } from '../../stepper/StepStatePanel';
 import { StepThrough } from '../../stepper/StepThrough';
 import { stepLabel } from '../../stepper/stepLabels';
@@ -243,6 +245,11 @@ export default function EllipticLab() {
                 <p className="formula" data-testid="result">
                   {kk}·G = {formatPoint(scalar.value.result)}
                 </p>
+                <ChallengeCard
+                  lab="elliptic-curves"
+                  challenge={ELLIPTIC_CHALLENGE}
+                  state={{ k: kk, result: scalar.value.result }}
+                />
                 <p className="muted">
                   k ikilikde: <code>{scalar.value.binary}</code>. "Iki esse we goş" (double-and-add)
                   usuly:
