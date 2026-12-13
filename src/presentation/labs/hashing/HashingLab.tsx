@@ -9,9 +9,23 @@ import {
 import { useDependencies } from '../../app/dependencies';
 import { DiffusionChart } from '../../components/DiffusionChart';
 import BitGridScene from '../../scenes/BitGridScene';
+import { StepStatePanel } from '../../stepper/StepStatePanel';
+import { StepThrough } from '../../stepper/StepThrough';
+import { formatSha256Value, stepLabel } from '../../stepper/stepLabels';
+import { useStepper } from '../../stepper/useStepper';
 
 /** Slider position after the 64 rounds: the final digest (with feed-forward). */
 const FINAL = ROUNDS + 1;
+const WORD_BYTES = 4;
+
+/** Indices of the block's 16 words that the current step reads. */
+function readWords(highlight: readonly { start: number; end: number }[], blockOffset: number) {
+  const words = new Set<number>();
+  for (const { start, end } of highlight)
+    for (let byte = start; byte < end; byte += WORD_BYTES)
+      words.add(Math.floor((byte - blockOffset) / WORD_BYTES));
+  return words;
+}
 
 function HexDiff({ hex, other }: { hex: string; other: string }) {
   return (
@@ -35,8 +49,8 @@ export default function HashingLab() {
   const { hashVerifier } = useDependencies();
   const [a, setA] = useState('Salam, blokçeýn!');
   const [b, setB] = useState('Salam, blokçeýn?');
-  const [round, setRound] = useState(FINAL);
-  const [playing, setPlaying] = useState(false);
+  const stepper = useStepper(FINAL + 1);
+  const round = stepper.index;
   const [verified, setVerified] = useState<{ digest: string; status: VerificationStatus } | null>(
     null,
   );
@@ -55,20 +69,6 @@ export default function HashingLab() {
     };
   }, [hashVerifier, a, digestA]);
 
-  useEffect(() => {
-    if (!playing) return;
-    const id = setInterval(() => {
-      setRound((r) => {
-        if (r >= FINAL) {
-          setPlaying(false);
-          return r;
-        }
-        return r + 1;
-      });
-    }, 120);
-    return () => clearInterval(id);
-  }, [playing]);
-
   if (!view.ok)
     return (
       <p className="error" role="alert">
@@ -82,6 +82,8 @@ export default function HashingLab() {
   const changed = bits.map((bit, i) => bit !== other[i]);
   const differing = changed.filter(Boolean).length;
   const status = verified?.digest === v.digestA ? verified.status : undefined;
+  const step = v.walkthroughA[round];
+  const read = readWords(step?.highlight ?? [], v.blockOffsetA);
 
   return (
     <div className="lab-layout">
@@ -114,39 +116,41 @@ export default function HashingLab() {
           {v.distance} / 256 bit üýtgedi ({v.percent}%)
         </p>
 
-        <label className="field">
-          <span>
-            {round < FINAL ? (
+        <StepThrough
+          stepper={stepper}
+          scrubLabel="Raund"
+          caption={
+            round < FINAL ? (
               <>
-                Raund <strong>{round}</strong> / {ROUNDS}: işçi ýagdaý a…h
+                Raund <strong>{round}</strong> / {ROUNDS}: işçi ýagdaý a…h · {differing} bit
+                tapawutly
               </>
             ) : (
-              <strong>Netije: hash (digest)</strong>
-            )}
-          </span>
-          <input
-            type="range"
-            min={0}
-            max={FINAL}
-            value={round}
-            aria-label="Raund"
-            onChange={(e) => {
-              setPlaying(false);
-              setRound(Number(e.target.value));
-            }}
+              <>
+                <strong>Netije: hash (digest)</strong> · {differing} bit tapawutly
+              </>
+            )
+          }
+          announcement={stepLabel(step)}
+        />
+        <details className="why" open>
+          <summary>A habaryň registrleri (soňky blok)</summary>
+          <StepStatePanel
+            step={step}
+            previous={v.walkthroughA[round - 1]}
+            hide={['block', 't']}
+            format={formatSha256Value}
+            label="SHA-256 registrleri"
           />
-        </label>
-        <div className="stepper">
-          <button
-            onClick={() => {
-              if (round >= FINAL) setRound(0);
-              setPlaying((p) => !p);
-            }}
-          >
-            {playing ? '❚❚ Sakla' : '▶ Raundlary oýnat'}
-          </button>
-          <span className="muted">{differing} bit tapawutly</span>
-        </div>
+          <p className="muted">Bu ädimde okalýan habar sözleri W[0…15]:</p>
+          <div className="words" data-testid="block-words">
+            {v.blockWordsA.map((w, i) => (
+              <span key={i} className={read.has(i) ? 'is-read' : undefined}>
+                {w}
+              </span>
+            ))}
+          </div>
+        </details>
 
         {v.comparableRounds ? (
           <DiffusionChart

@@ -7,7 +7,7 @@ import {
   pointOrder,
   publicKey,
   scalarMultiply,
-  scalarMultiplyTrace,
+  scalarMultiplySteps,
   sign,
   verify,
   type Curve,
@@ -16,6 +16,7 @@ import {
 } from '@domain/elliptic';
 import { sha256, toHex } from '@domain/hashing';
 import { mod } from '@domain/modular';
+import type { Step } from '@domain/shared/trace';
 import { fail, ok, type Result } from '../../shared/Result';
 
 export interface CurvePreset {
@@ -171,8 +172,16 @@ export interface ScalarView {
   readonly orbit: readonly PlainPoint[];
   readonly order: number;
   readonly binary: string;
-  readonly steps: readonly string[];
+  /** Double-and-add trace (see scalarMultiplySteps). */
+  readonly trace: readonly Step[];
+  /** The accumulator after each trace step, as plain numbers for the scene. */
+  readonly tracePoints: readonly PlainPoint[];
 }
+
+const stepPoint = (step: Step): PlainPoint =>
+  typeof step.state.x === 'bigint' && typeof step.state.y === 'bigint'
+    ? { x: Number(step.state.x), y: Number(step.state.y) }
+    : null;
 
 export const MAX_SCALAR = 1000;
 
@@ -190,15 +199,7 @@ export function exploreScalar(presetId: string, gIndex: number, k: number): Resu
     orbit.push(plain(acc));
     acc = addTrace(ctx.curve, acc, G).result;
   }
-  const { result, steps } = scalarMultiplyTrace(ctx.curve, BigInt(k), G);
-  let scalar = 0;
-  const lines = steps.map((s) => {
-    scalar *= 2;
-    const dbl = `${scalar}·G = ${formatPoint(plain(s.afterDouble))}`;
-    if (!s.bit) return `bit 0: iki esse → ${dbl}`;
-    scalar += 1;
-    return `bit 1: iki esse, +G → ${scalar}·G = ${formatPoint(plain(s.afterAdd))}`;
-  });
+  const { result, trace } = scalarMultiplySteps(ctx.curve, BigInt(k), G);
   return ok({
     G: plain(G),
     k,
@@ -206,7 +207,8 @@ export function exploreScalar(presetId: string, gIndex: number, k: number): Resu
     orbit,
     order: Number(pointOrder(ctx.curve, G)),
     binary: k.toString(2),
-    steps: lines,
+    trace,
+    tracePoints: trace.map(stepPoint),
   });
 }
 

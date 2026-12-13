@@ -14,3 +14,4 @@ export * from './labs/consensus/exploreConsensus';
 export * from './labs/zk/exploreZk';
 export * from './labs/lattice/exploreLattice';
 export type * from './ports/ReferenceCrypto';
+export type { IndexRange, Step, StepValue } from '@domain/shared/trace';

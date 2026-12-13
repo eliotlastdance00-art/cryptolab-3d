@@ -37,6 +37,16 @@ describe('exploreAvalanche', () => {
     expect(v.comparableRounds).toBe(false);
   });
 
+  it('exposes a step-through walkthrough of A aligned with the rounds', () => {
+    const v = value(exploreAvalanche('abc', 'abd'));
+    expect(v.walkthroughA).toHaveLength(v.rounds.length + 1);
+    expect(v.walkthroughA[0]!.labelKey).toBe('sha256.init');
+    expect(v.walkthroughA[ROUNDS + 1]!.labelKey).toBe('sha256.feedForward');
+    expect(v.blockWordsA[0]).toBe('61626380');
+    expect(v.blockWordsA[15]).toBe('00000018');
+    expect(value(exploreAvalanche('a'.repeat(60), 'b')).blockOffsetA).toBe(64);
+  });
+
   it('rejects overly long messages', () => {
     const r = exploreAvalanche('x'.repeat(MAX_MESSAGE_LENGTH + 1), '');
     expect(r.ok).toBe(false);

@@ -5,6 +5,7 @@ export * from './merkle';
 export * from './elliptic';
 export * from './pow';
 export * from './shared/random';
+export * from './shared/trace';
 export * from './consensus';
 export * from './zk';
 export * from './lattice';

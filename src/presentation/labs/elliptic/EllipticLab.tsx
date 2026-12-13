@@ -14,6 +14,10 @@ import TorusScene, {
   type TorusSceneProps,
   type XY,
 } from '../../scenes/TorusScene';
+import { StepStatePanel } from '../../stepper/StepStatePanel';
+import { StepThrough } from '../../stepper/StepThrough';
+import { stepLabel } from '../../stepper/stepLabels';
+import { useStepper } from '../../stepper/useStepper';
 
 type Mode = 'points' | 'add' | 'scalar' | 'ecdsa';
 
@@ -68,16 +72,23 @@ export default function EllipticLab() {
   const [checked, setChecked] = useState('Aýna → Merdan: 5 BTC');
 
   const curve = useMemo(() => exploreCurve(presetId), [presetId]);
-  if (!curve.ok) return <ErrorText message={curve.error} />;
-  const { points, preset, order } = curve.value;
+  const points = curve.ok ? curve.value.points : [];
+  const order = curve.ok ? curve.value.order : 1;
   const clamp = (i: number) => Math.min(i, points.length - 1);
   const P = clamp(pIdx);
   const Q = clamp(qIdx);
   const G = clamp(gIdx);
   const kk = Math.min(k, order);
 
-  const addition = exploreAddition(presetId, P, Q);
   const scalar = exploreScalar(presetId, G, kk);
+  const scalarTrace = scalar.ok ? scalar.value.trace : [];
+  // Hooks run before any early return; a new curve, G or k restarts the walkthrough.
+  const stepper = useStepper(scalarTrace.length, { resetKey: `${presetId}:${G}:${kk}` });
+
+  if (!curve.ok) return <ErrorText message={curve.error} />;
+  const { preset } = curve.value;
+
+  const addition = exploreAddition(presetId, P, Q);
   const ecdsa = toyEcdsa(presetId, toInt(d), message, toInt(nonce), checked);
 
   const roles = new Map<string, PointRole>();
@@ -109,7 +120,8 @@ export default function EllipticLab() {
     const s = scalar.value;
     s.orbit.forEach((pt) => mark(pt, 'orbit'));
     mark(s.G, 'G', 'G');
-    mark(s.result, 'current', `${s.k}·G`);
+    const step = s.trace[stepper.index];
+    mark(s.tracePoints[stepper.index], 'current', `${String(step?.state.scalar ?? s.k)}·G`);
     scene = { ...scene, orbit: s.orbit };
   }
   if (mode === 'ecdsa' && ecdsa.ok) {
@@ -235,9 +247,31 @@ export default function EllipticLab() {
                   k ikilikde: <code>{scalar.value.binary}</code>. "Iki esse we goş" (double-and-add)
                   usuly:
                 </p>
-                <ol className="steps">
-                  {scalar.value.steps.map((s) => (
-                    <li key={s}>{s}</li>
+                <StepThrough
+                  stepper={stepper}
+                  scrubLabel="Ädim"
+                  caption={stepLabel(scalar.value.trace[stepper.index])}
+                  announcement={stepLabel(scalar.value.trace[stepper.index])}
+                />
+                <StepStatePanel
+                  step={scalar.value.trace[stepper.index]}
+                  previous={scalar.value.trace[stepper.index - 1]}
+                  label="Jemleýji nokat"
+                />
+                <ol className="steps" data-testid="scalar-steps">
+                  {scalar.value.trace.map((st, i) => (
+                    <li
+                      key={st.id}
+                      className={
+                        i === stepper.index
+                          ? 'is-current'
+                          : i < stepper.index
+                            ? 'is-done'
+                            : undefined
+                      }
+                    >
+                      {stepLabel(st)}
+                    </li>
                   ))}
                 </ol>
                 <p>

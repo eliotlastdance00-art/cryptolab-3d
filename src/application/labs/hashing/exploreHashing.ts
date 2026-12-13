@@ -1,12 +1,14 @@
 import {
   hammingDistance,
   ROUNDS,
+  sha256StepsOf,
   sha256Trace,
   stateToBytes,
   toBits,
   toHex,
   type Sha256Trace,
 } from '@domain/hashing';
+import type { Step } from '@domain/shared/trace';
 import type { HashVerifier } from '../../ports/HashVerifier';
 import { fail, ok, type Result } from '../../shared/Result';
 
@@ -39,7 +41,19 @@ export interface AvalancheView {
   readonly rounds: readonly RoundSnapshot[];
   /** Whether round-by-round comparison is meaningful (same number of blocks). */
   readonly comparableRounds: boolean;
+  /**
+   * Step-through trace of A's last block, aligned with `rounds`:
+   * index 0 = chaining value, 1…64 = rounds, 65 = feed-forward (the digest words).
+   */
+  readonly walkthroughA: readonly Step[];
+  /** A's last padded block as sixteen 32-bit words (hex). */
+  readonly blockWordsA: readonly string[];
+  /** Byte offset of that block inside the padded message (step highlights are absolute). */
+  readonly blockOffsetA: number;
 }
+
+const WORD_BYTES = 4;
+const BLOCK_BYTES = 64;
 
 function lastBlock(trace: Sha256Trace) {
   const block = trace.blocks.at(-1);
@@ -75,6 +89,13 @@ export function exploreAvalanche(a: string, b: string): Result<AvalancheView> {
     };
   });
 
+  const lastIndex = ta.blocks.length - 1;
+  const blockOffsetA = lastIndex * BLOCK_BYTES;
+  const block = ta.padded.subarray(blockOffsetA, blockOffsetA + BLOCK_BYTES);
+  const blockWordsA = Array.from({ length: BLOCK_BYTES / WORD_BYTES }, (_, i) =>
+    toHex(block.subarray(i * WORD_BYTES, (i + 1) * WORD_BYTES)),
+  );
+
   const distance = hammingDistance(ta.digest, tb.digest);
   return ok({
     digestA: toHex(ta.digest),
@@ -87,6 +108,9 @@ export function exploreAvalanche(a: string, b: string): Result<AvalancheView> {
     blocksB: tb.blocks.length,
     rounds,
     comparableRounds,
+    walkthroughA: sha256StepsOf(ta).filter((st) => st.state.block === lastIndex),
+    blockWordsA,
+    blockOffsetA,
   });
 }
 

@@ -16,4 +16,13 @@ test('SHA-256 lab: avalanche, rounds and WebCrypto cross-check', async ({ page }
 
   await page.getByLabel('Raund', { exact: true }).fill('0');
   await expect(page.getByTestId('chart-readout')).toContainText('Raund 0: 0 / 256');
+
+  // Step-through engine: keyboard on the control group, registers follow.
+  const steps = page.getByRole('group', { name: 'Raund: ädim-ädim' });
+  await steps.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByTestId('chart-readout')).toContainText('Raund 1:');
+  await expect(page.getByLabel('SHA-256 registrleri')).toContainText('5d6aebcd');
+  await page.keyboard.press('End');
+  await expect(page.getByText('66 / 66')).toBeVisible();
 });

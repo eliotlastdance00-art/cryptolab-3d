@@ -22,6 +22,9 @@ const H0 = [
 
 export const ROUNDS = 64;
 
+/** K[t], the round constant added in round t (0…63). */
+export const roundConstant = (t: number): number => K[t] ?? 0;
+
 /** Eight 32-bit working variables a…h. */
 export type State = readonly [number, number, number, number, number, number, number, number];
 
@@ -70,6 +73,8 @@ export interface BlockTrace {
 
 export interface Sha256Trace {
   readonly digest: Uint8Array;
+  /** The padded message the blocks were cut from. */
+  readonly padded: Uint8Array;
   readonly blocks: readonly BlockTrace[];
 }
 
@@ -105,7 +110,7 @@ function run(message: Uint8Array, record: boolean): Sha256Trace {
     if (record) blocks.push(trace);
     h = trace.output;
   }
-  return { digest: stateToBytes(h), blocks };
+  return { digest: stateToBytes(h), padded, blocks };
 }
 
 /** Full SHA-256 with the working state recorded after every round of every block. */
