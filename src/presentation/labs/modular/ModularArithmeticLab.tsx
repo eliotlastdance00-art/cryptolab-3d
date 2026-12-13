@@ -7,6 +7,7 @@ import {
   explorePower,
   exploreReduction,
 } from '@application/index';
+import { useSharedParams, useShareSnapshot } from '../../share/SharedState';
 import ClockScene, { type ClockSceneProps } from '../../scenes/ClockScene';
 
 type Mode = 'reduce' | 'power' | 'inverse';
@@ -41,13 +42,15 @@ function ErrorText({ message }: { message: string }) {
 }
 
 export default function ModularArithmeticLab() {
-  const [mode, setMode] = useState<Mode>('reduce');
-  const [n, setN] = useState(12);
-  const [a, setA] = useState('17');
-  const [base, setBase] = useState('3');
-  const [exp, setExp] = useState('13');
-  const [step, setStep] = useState(0);
-  const [picked, setPicked] = useState(5);
+  const shared = useSharedParams();
+  const [mode, setMode] = useState<Mode>(() => shared.get('mode', 'reduce') as Mode);
+  const [n, setN] = useState(() => shared.get('n', 12));
+  const [a, setA] = useState(() => shared.get('a', '17'));
+  const [base, setBase] = useState(() => shared.get('base', '3'));
+  const [exp, setExp] = useState(() => shared.get('exp', '13'));
+  const [step, setStep] = useState(() => shared.step ?? 0);
+  const [picked, setPicked] = useState(() => shared.get('picked', 5));
+  useShareSnapshot({ mode, n, a, base, exp, picked }, step);
 
   const reduction = exploreReduction(toInt(a), n);
   const power = explorePower(toInt(base), toInt(exp), n);

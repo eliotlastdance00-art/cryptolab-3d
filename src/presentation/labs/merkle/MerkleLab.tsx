@@ -8,15 +8,20 @@ import {
   MIN_TRANSACTIONS,
   proveInclusion,
 } from '@application/index';
+import { useSharedParams, useShareSnapshot } from '../../share/SharedState';
 import TreeScene, { type NodeRole } from '../../scenes/TreeScene';
 
 type Mode = 'tamper' | 'proof';
 
 export default function MerkleLab() {
-  const [mode, setMode] = useState<Mode>('tamper');
-  const [published, setPublished] = useState<readonly string[]>(DEFAULT_TRANSACTIONS);
-  const [txs, setTxs] = useState<readonly string[]>(DEFAULT_TRANSACTIONS);
-  const [selected, setSelected] = useState(2);
+  const shared = useSharedParams();
+  const [mode, setMode] = useState<Mode>(() => shared.get('mode', 'tamper') as Mode);
+  const [published, setPublished] = useState<readonly string[]>(() =>
+    shared.get('published', DEFAULT_TRANSACTIONS),
+  );
+  const [txs, setTxs] = useState<readonly string[]>(() => shared.get('txs', DEFAULT_TRANSACTIONS));
+  const [selected, setSelected] = useState(() => shared.get('selected', 2));
+  useShareSnapshot({ mode, published, txs, selected });
 
   const tree = useMemo(() => exploreMerkle(txs), [txs]);
   const publishedRoot = useMemo(() => {

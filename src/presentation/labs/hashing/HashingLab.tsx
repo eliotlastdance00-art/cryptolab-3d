@@ -7,6 +7,7 @@ import {
   verifyAgainstPlatform,
   type VerificationStatus,
 } from '@application/index';
+import { useSharedParams, useShareSnapshot } from '../../share/SharedState';
 import { useDependencies } from '../../app/dependencies';
 import { ChallengeCard } from '../../checkpoints/ChallengeCard';
 import { DiffusionChart } from '../../components/DiffusionChart';
@@ -48,11 +49,13 @@ const VERIFY_TEXT: Record<VerificationStatus, string> = {
 };
 
 export default function HashingLab() {
+  const shared = useSharedParams();
   const { hashVerifier } = useDependencies();
-  const [a, setA] = useState('Salam, blokçeýn!');
-  const [b, setB] = useState('Salam, blokçeýn?');
-  const stepper = useStepper(FINAL + 1);
+  const [a, setA] = useState(() => shared.get('a', 'Salam, blokçeýn!'));
+  const [b, setB] = useState(() => shared.get('b', 'Salam, blokçeýn?'));
+  const stepper = useStepper(FINAL + 1, { initial: shared.step ?? 'last' });
   const round = stepper.index;
+  useShareSnapshot({ a, b }, round);
   const [verified, setVerified] = useState<{ digest: string; status: VerificationStatus } | null>(
     null,
   );

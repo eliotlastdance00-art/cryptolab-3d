@@ -19,6 +19,7 @@ import {
   type ExperimentView,
   type MiningState,
 } from '@application/index';
+import { useSharedParams, useShareSnapshot } from '../../share/SharedState';
 import { ByteInspector } from '../../components/ByteInspector';
 import { HistogramChart } from '../../components/HistogramChart';
 import ChainScene from '../../scenes/ChainScene';
@@ -85,13 +86,15 @@ function useMining(initial: MiningState | undefined) {
 }
 
 export default function PowLab() {
-  const [mode, setMode] = useState<Mode>('mine');
-  const [data, setData] = useState('Aýna → Merdan: 5 BTC');
-  const [bits, setBits] = useState(16);
-  const initial = useMemo(() => {
-    const r = startMining('Aýna → Merdan: 5 BTC', 16);
+  const shared = useSharedParams();
+  const [mode, setMode] = useState<Mode>(() => shared.get('mode', 'mine') as Mode);
+  const [data, setData] = useState(() => shared.get('data', 'Aýna → Merdan: 5 BTC'));
+  const [bits, setBits] = useState(() => shared.get('bits', 16));
+  // The first mining run starts from the initial (possibly shared) data and difficulty.
+  const [initial] = useState(() => {
+    const r = startMining(data, bits);
     return r.ok ? r.value : undefined;
-  }, []);
+  });
   const mining = useMining(initial);
   const difficulty = exploreDifficulty(bits);
 
@@ -99,7 +102,7 @@ export default function PowLab() {
   const [selected, setSelected] = useState(1);
   const validated = useMemo(() => validateChain(chain), [chain]);
 
-  const [expBits, setExpBits] = useState(6);
+  const [expBits, setExpBits] = useState(() => shared.get('expBits', 6));
   const [experiment, setExperiment] = useState<ExperimentView | null>(null);
   const [seed, setSeed] = useState(0);
 
@@ -108,8 +111,11 @@ export default function PowLab() {
     mining.reset(r.ok ? r.value : undefined);
   };
 
-  const [headerHex, setHeaderHex] = useState(HEADER_PRESETS[0]?.hex ?? '');
+  const [headerHex, setHeaderHex] = useState(() =>
+    shared.get('header', HEADER_PRESETS[0]?.hex ?? ''),
+  );
   const [field, setField] = useState<string | null>(null);
+  useShareSnapshot({ mode, data, bits, expBits, header: headerHex });
   const header = useMemo(() => inspectHeader(headerHex), [headerHex]);
 
   const s = mining.state;

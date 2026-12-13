@@ -1,17 +1,32 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
-import type { ProgressRepository } from '@application/index';
+import { decodeShareState, encodeShareState, type ProgressRepository } from '@application/index';
 import { MemoryProgressRepository } from '../../../tests/fakes/memoryProgress';
 import { DependenciesProvider } from '../app/dependencies';
 import { fakeDependencies } from '../app/testDependencies';
 import { LabPage } from './LabPage';
 
-vi.mock('../labs/registry', () => ({
-  LAB_VIEWS: {
-    'modular-arithmetic': () => <p>lab view</p>,
-    'merkle-tree': () => <Link to="/lab/modular-arithmetic">to modular</Link>,
-  },
-}));
+vi.mock('../labs/registry', async () => {
+  const { useSharedParams, useShareSnapshot } = await import('../share/SharedState');
+  /** A lab that shares one text parameter and a step, like the real labs do. */
+  function SharingLab() {
+    const shared = useSharedParams();
+    const a = shared.get('a', 'default');
+    useShareSnapshot({ a: `${a}!` }, 3);
+    return (
+      <p>
+        lab a={a} step={shared.step ?? '-'}
+      </p>
+    );
+  }
+  return {
+    LAB_VIEWS: {
+      hashing: SharingLab,
+      'modular-arithmetic': () => <p>lab view</p>,
+      'merkle-tree': () => <Link to="/lab/modular-arithmetic">to modular</Link>,
+    },
+  };
+});
 
 function renderAt(path: string, repo: ProgressRepository) {
   return render(
@@ -48,8 +63,53 @@ describe('LabPage', () => {
     expect(screen.getByTestId('checkpoint-summary')).toHaveTextContent('0 / 3');
   });
 
-  it('shows a notice for a planned lab', () => {
+  it('opens a lab in the state of a shared link', () => {
+    const s = encodeShareState({ lab: 'hashing', params: { a: 'abc' }, step: 1 });
+    renderAt(`/lab/hashing?s=${s}`, memoryRepo());
+    expect(screen.getByText('lab a=abc step=1')).toBeInTheDocument();
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+
+  it('falls back to defaults with a message for a broken or old link', () => {
+    renderAt('/lab/hashing?s=%%%', memoryRepo());
+    expect(screen.getByText('lab a=default step=-')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('okap bolmady');
+  });
+
+  it('names parameters it had to drop', () => {
+    const s = encodeShareState({ lab: 'hashing', params: { a: 'ok', d: 'secret' } });
+    renderAt(`/lab/hashing?s=${s}`, memoryRepo());
+    expect(screen.getByText('lab a=ok step=-')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('adaty bahalar ulanyldy: d.');
+  });
+
+  it('copies a link that reproduces the current state', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
     renderAt('/lab/hashing', memoryRepo());
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: '🔗 Linki göçür' })));
+    const url = new URL(writeText.mock.calls[0]![0] as string);
+    const encoded = url.hash.split('?s=')[1]!;
+    expect(url.hash).toMatch(/^#\/lab\/hashing\?s=/);
+    expect(decodeShareState('hashing', encoded)).toMatchObject({
+      ok: true,
+      value: { state: { params: { a: 'default!' }, step: 3 } },
+    });
+    expect(screen.getByRole('button', { name: '✓ Link göçürildi' })).toBeInTheDocument();
+  });
+
+  it('shows the link to copy by hand when the clipboard is blocked', async () => {
+    Object.assign(navigator, {
+      clipboard: { writeText: vi.fn().mockRejectedValue(new Error('no')) },
+    });
+    renderAt('/lab/hashing', memoryRepo());
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: '🔗 Linki göçür' })));
+    const input = screen.getByLabelText('Paýlaşmak üçin link') as HTMLInputElement;
+    expect(input.value).toContain('#/lab/hashing?s=');
+  });
+
+  it('shows a notice for a planned lab', () => {
+    renderAt('/lab/post-quantum', memoryRepo());
     expect(screen.getByText(/taýýarlanýar/)).toBeInTheDocument();
     expect(screen.queryByRole('button')).toBeNull();
   });
