@@ -190,6 +190,7 @@ main {
   margin-top: 12px;
 }
 .lab-panel {
+  min-width: 0;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -211,6 +212,7 @@ main {
 }
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 .tab,
@@ -322,7 +324,8 @@ main {
 }
 @media (max-width: 860px) {
   .lab-layout {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): a column may shrink below its content's min width (320 px screens). */
+    grid-template-columns: minmax(0, 1fr);
   }
   .lab-canvas {
     position: static;
@@ -438,6 +441,9 @@ main {
   position: relative;
   width: 100%;
   height: 100%;
+  /* 3D labels near the edge must not widen the page (320 px screens). */
+  overflow: hidden;
+  border-radius: inherit;
 }
 
 /* ── Merkle lab ────────────────────────────────────────────── */
@@ -808,4 +814,145 @@ main {
 .challenge.is-met {
   border-style: solid;
   border-color: var(--accent);
+}
+
+/* ── Byte inspector ───────────────────────────────────────────────────── */
+/* --field (the colour) is set inline from scenes/fieldColors.ts; patterns live here. */
+.field-0 {
+  --pattern: none;
+}
+.field-1 {
+  --pattern: repeating-linear-gradient(45deg, transparent 0 4px, rgb(0 0 0 / 0.28) 4px 6px);
+}
+.field-2 {
+  --pattern: repeating-linear-gradient(135deg, transparent 0 4px, rgb(0 0 0 / 0.28) 4px 6px);
+}
+.field-3 {
+  --pattern: radial-gradient(rgb(0 0 0 / 0.3) 1px, transparent 1.5px) 0 0 / 5px 5px;
+}
+.field-4 {
+  --pattern: repeating-linear-gradient(0deg, transparent 0 4px, rgb(0 0 0 / 0.28) 4px 6px);
+}
+.field-5 {
+  --pattern: repeating-linear-gradient(90deg, transparent 0 4px, rgb(0 0 0 / 0.28) 4px 6px);
+}
+.byte-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.byte-toolbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.byte-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+}
+.byte-field {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 3px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--field);
+  border-bottom-width: 3px;
+  color: var(--text);
+  cursor: default;
+  max-width: 100%;
+}
+.byte-field sup {
+  color: var(--field);
+  font-weight: 700;
+  margin-right: 2px;
+}
+.byte-field.is-active,
+.byte-field:focus-visible {
+  background: color-mix(in srgb, var(--field) 30%, transparent);
+  outline: 2px solid var(--field);
+  outline-offset: 1px;
+}
+.byte-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.byte-legend li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  min-width: 0;
+}
+.byte-legend li.is-active {
+  border-color: var(--field);
+  background: var(--bg);
+}
+.byte-legend li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.byte-legend .hex {
+  overflow-wrap: anywhere;
+}
+.field-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #0b1020;
+  background: var(--pattern), var(--field);
+}
+.field-meaning {
+  font-size: 0.85rem;
+}
+.header-tag {
+  font:
+    700 0.75rem/1 ui-monospace,
+    monospace;
+  color: #0b1020;
+  background: #e6e9f2;
+  border-radius: 4px;
+  padding: 2px 4px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.header-tag.is-active {
+  background: #5eead4;
+}
+
+.hex-input {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  width: 100%;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 400px) {
+  .lab-panel {
+    padding: 12px;
+  }
 }

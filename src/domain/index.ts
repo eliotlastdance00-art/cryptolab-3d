@@ -9,3 +9,4 @@ export * from './shared/trace';
 export * from './consensus';
 export * from './zk';
 export * from './lattice';
+export * from './bytes';

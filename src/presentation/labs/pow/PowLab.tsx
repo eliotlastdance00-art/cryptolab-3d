@@ -6,6 +6,8 @@ import {
   DEFAULT_CHAIN_DATA,
   editBlock,
   exploreDifficulty,
+  HEADER_PRESETS,
+  inspectHeader,
   MAX_EXPERIMENT_BITS,
   MAX_MINING_BITS,
   MIN_BITS,
@@ -17,11 +19,13 @@ import {
   type ExperimentView,
   type MiningState,
 } from '@application/index';
+import { ByteInspector } from '../../components/ByteInspector';
 import { HistogramChart } from '../../components/HistogramChart';
 import ChainScene from '../../scenes/ChainScene';
 import HashPyramidScene from '../../scenes/HashPyramidScene';
+import HeaderScene from '../../scenes/HeaderScene';
 
-type Mode = 'mine' | 'chain' | 'stats';
+type Mode = 'mine' | 'chain' | 'stats' | 'header';
 const FRAME_BUDGET_MS = 12;
 
 const fmt = (n: number) => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ');
@@ -104,6 +108,10 @@ export default function PowLab() {
     mining.reset(r.ok ? r.value : undefined);
   };
 
+  const [headerHex, setHeaderHex] = useState(HEADER_PRESETS[0]?.hex ?? '');
+  const [field, setField] = useState<string | null>(null);
+  const header = useMemo(() => inspectHeader(headerHex), [headerHex]);
+
   const s = mining.state;
   const rate = mining.elapsed > 0 && s ? (s.attempts / mining.elapsed) * 1000 : 0;
   const block = validated[selected];
@@ -117,6 +125,7 @@ export default function PowLab() {
               ['mine', 'Mining'],
               ['chain', 'Zynjyr'],
               ['stats', 'Ähtimallyk'],
+              ['header', 'Sözbaşy'],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -306,6 +315,59 @@ export default function PowLab() {
           </section>
         )}
 
+        {mode === 'header' && (
+          <section>
+            <label className="field">
+              <span>Hakyky blok</span>
+              <select
+                value={HEADER_PRESETS.find((p) => p.hex === headerHex)?.id ?? ''}
+                onChange={(e) =>
+                  setHeaderHex(HEADER_PRESETS.find((p) => p.id === e.target.value)?.hex ?? '')
+                }
+              >
+                <option value="" disabled>
+                  (üýtgedilen)
+                </option>
+                {HEADER_PRESETS.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              <span>80 baýt (hex), üýtgedip görüň</span>
+              <textarea
+                className="hex-input"
+                rows={4}
+                spellCheck={false}
+                value={headerHex}
+                onChange={(e) => setHeaderHex(e.target.value)}
+              />
+            </label>
+            {header.ok ? (
+              <>
+                <p className="formula" data-testid="result">
+                  {header.value.valid ? '✓ hash ≤ target' : '✗ hash > target'}
+                </p>
+                <p className="muted">
+                  SHA-256(SHA-256(sözbaşy)) = <code className="hex">{header.value.hash}</code>
+                </p>
+                <ByteInspector
+                  fields={header.value.fields}
+                  active={field}
+                  onActive={setField}
+                  label="Blok sözbaşysynyň baýtlary"
+                />
+              </>
+            ) : (
+              <p className="error" role="alert">
+                {header.error}
+              </p>
+            )}
+          </section>
+        )}
+
         <details className="why">
           <summary>Blokçeýnde näme üçin gerek?</summary>
           <p>
@@ -318,7 +380,13 @@ export default function PowLab() {
       </aside>
 
       <div className="lab-canvas" aria-label="Proof-of-Work 3D sahnasy">
-        {mode === 'chain' ? (
+        {mode === 'header' ? (
+          <HeaderScene
+            fields={header.ok ? header.value.fields : []}
+            active={field}
+            onActive={setField}
+          />
+        ) : mode === 'chain' ? (
           <ChainScene blocks={validated} selected={selected} onSelect={setSelected} />
         ) : (
           <HashPyramidScene
