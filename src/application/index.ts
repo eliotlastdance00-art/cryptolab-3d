@@ -24,3 +24,4 @@ export {
   type AvalancheState,
 } from './labs/hashing/checkpoints';
 export { ELLIPTIC_CHALLENGE, type ScalarState } from './labs/elliptic/checkpoints';
+export * from './labs/pow/inspectHeader';
