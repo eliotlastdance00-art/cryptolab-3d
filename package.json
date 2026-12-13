@@ -21,8 +21,13 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
+    "@noble/curves": "^2.5.0",
+    "@noble/hashes": "^2.5.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@scure/base": "^2.5.1",
+    "@scure/bip32": "^2.5.0",
+    "@scure/bip39": "^2.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",

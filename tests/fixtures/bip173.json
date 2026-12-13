@@ -1,0 +1,135 @@
+{
+  "source": "https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki#test-vectors",
+  "verified": "spec",
+  "vectors": [
+    {
+      "kind": "validChecksum",
+      "string": "A12UEL5L"
+    },
+    {
+      "kind": "validChecksum",
+      "string": "a12uel5l"
+    },
+    {
+      "kind": "validChecksum",
+      "string": "an83characterlonghumanreadablepartthatcontainsthenumber1andtheexcludedcharactersbio1tt5tgs"
+    },
+    {
+      "kind": "validChecksum",
+      "string": "abcdef1qpzry9x8gf2tvdw0s3jn54khce6mua7lmqqqxw"
+    },
+    {
+      "kind": "validChecksum",
+      "string": "11qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqc8247j"
+    },
+    {
+      "kind": "validChecksum",
+      "string": "split1checkupstagehandshakeupstreamerranterredcaperred2y9e3w"
+    },
+    {
+      "kind": "invalidChecksum",
+      "string": "an84characterslonghumanreadablepartthatcontainsthenumber1andtheexcludedcharactersbio1569pvx",
+      "reason": "overall max length exceeded"
+    },
+    {
+      "kind": "invalidChecksum",
+      "string": "pzry9x0s0muk",
+      "reason": "No separator character"
+    },
+    {
+      "kind": "invalidChecksum",
+      "string": "1pzry9x0s0muk",
+      "reason": "Empty HRP"
+    },
+    {
+      "kind": "invalidChecksum",
+      "string": "x1b4n0q5v",
+      "reason": "Invalid data character"
+    },
+    {
+      "kind": "invalidChecksum",
+      "string": "li1dgmt3",
+      "reason": "Too short checksum"
+    },
+    {
+      "kind": "invalidChecksum",
+      "string": "A1G7SGD8",
+      "reason": "checksum calculated with uppercase form of HRP"
+    },
+    {
+      "kind": "invalidChecksum",
+      "string": "10a06t8",
+      "reason": "empty HRP"
+    },
+    {
+      "kind": "invalidChecksum",
+      "string": "1qzzfhee",
+      "reason": "empty HRP"
+    },
+    {
+      "kind": "validAddress",
+      "string": "BC1QW508D6QEJXTDG4Y5R3ZARVARY0C5XW7KV8F3T4",
+      "scriptPubKey": "0014751e76e8199196d454941c45d1b3a323f1433bd6"
+    },
+    {
+      "kind": "invalidAddress",
+      "string": "tc1qw508d6qejxtdg4y5r3zarvary0c5xw7kg3g4ty",
+      "reason": "Invalid human-readable part"
+    },
+    {
+      "kind": "invalidAddress",
+      "string": "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t5",
+      "reason": "Invalid checksum"
+    },
+    {
+      "kind": "invalidAddress",
+      "string": "BC13W508D6QEJXTDG4Y5R3ZARVARY0C5XW7KN40WF2",
+      "reason": "Invalid witness version"
+    },
+    {
+      "kind": "invalidAddress",
+      "string": "bc1rw5uspcuh",
+      "reason": "Invalid program length"
+    },
+    {
+      "kind": "invalidAddress",
+      "string": "bc10w508d6qejxtdg4y5r3zarvary0c5xw7kw508d6qejxtdg4y5r3zarvary0c5xw7kw5rljs90",
+      "reason": "Invalid program length"
+    },
+    {
+      "kind": "invalidAddress",
+      "string": "BC1QR508D6QEJXTDG4Y5R3ZARVARYV98GJ9P",
+      "reason": "Invalid program length for witness version 0 (per BIP141)"
+    },
+    {
+      "kind": "invalidAddress",
+      "string": "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sL5k7",
+      "reason": "Mixed case"
+    },
+    {
+      "kind": "invalidAddress",
+      "string": "bc1zw508d6qejxtdg4y5r3zarvaryvqyzf3du",
+      "reason": "zero padding of more than 4 bits"
+    },
+    {
+      "kind": "invalidAddress",
+      "string": "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3pjxtptv",
+      "reason": "Non-zero padding in 8-to-5 conversion"
+    },
+    {
+      "kind": "invalidAddress",
+      "string": "bc1gmk9yu",
+      "reason": "Empty data section"
+    },
+    {
+      "kind": "validAddress",
+      "string": "tb1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3q0sl5k7",
+      "scriptPubKey": "00201863143c14c5166804bd19203356da136c985678cd4d27a1b8c6329604903262"
+    },
+    {
+      "kind": "validAddress",
+      "string": "tb1qqqqqp399et2xygdj5xreqhjjvcmzhxw4aywxecjdzew6hylgvsesrxh6hy",
+      "scriptPubKey": "0020000000c4a5cad46221b2a187905e5266362b99d5e91c6ce24d165dab93e86433"
+    }
+  ]
+}
