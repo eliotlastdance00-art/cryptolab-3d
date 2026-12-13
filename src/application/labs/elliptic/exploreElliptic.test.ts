@@ -73,11 +73,16 @@ describe('exploreScalar', () => {
 
   it('labels each double-and-add step', () => {
     const v = value(exploreScalar(PAAR, 0, 5));
-    expect(v.steps).toEqual([
-      expect.stringMatching(/^bit 1: iki esse, \+G → 1·G = /),
-      expect.stringMatching(/^bit 0: iki esse → 2·G = /),
-      expect.stringMatching(/^bit 1: iki esse, \+G → 5·G = /),
+    expect(v.trace.map((st) => st.labelKey)).toEqual([
+      'ec.start',
+      'ec.double',
+      'ec.add',
+      'ec.double',
+      'ec.double',
+      'ec.add',
     ]);
+    expect(v.tracePoints[0]).toBeNull();
+    expect(v.tracePoints.at(-1)).toEqual(v.result);
     expect(formatPoint(v.result)).toBe(formatPoint(v.orbit[4] ?? null));
   });
 

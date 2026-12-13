@@ -51,8 +51,8 @@ describe('HashingLab', () => {
   it('plays through the rounds', () => {
     vi.useFakeTimers();
     renderLab();
-    fireEvent.click(screen.getByText('▶ Raundlary oýnat'));
-    act(() => vi.advanceTimersByTime(120 * 3));
+    fireEvent.click(screen.getByText('▶ Oýnat'));
+    act(() => vi.advanceTimersByTime(125 * 3)); // default speed: 8 steps per second
     expect(screen.getByTestId('chart-readout')).toHaveTextContent('Raund 3:');
     fireEvent.click(screen.getByText('❚❚ Sakla'));
     vi.useRealTimers();
@@ -68,5 +68,16 @@ describe('HashingLab', () => {
     renderLab();
     fireEvent.change(screen.getByLabelText('Habar A'), { target: { value: 'x'.repeat(201) } });
     expect(screen.getByRole('alert')).toHaveTextContent('200');
+  });
+
+  it('shows the registers and the message words read by the current round', () => {
+    renderLab();
+    fireEvent.change(screen.getByLabelText('Habar A'), { target: { value: 'abc' } });
+    fireEvent.change(screen.getByLabelText('Raund'), { target: { value: '1' } });
+    const registers = screen.getByLabelText('SHA-256 registrleri');
+    expect(registers).toHaveTextContent('a5d6aebcd');
+    expect(registers).toHaveTextContent('W61626380');
+    const words = screen.getByTestId('block-words').querySelectorAll('.is-read');
+    expect([...words].map((w) => w.textContent)).toEqual(['61626380']);
   });
 });

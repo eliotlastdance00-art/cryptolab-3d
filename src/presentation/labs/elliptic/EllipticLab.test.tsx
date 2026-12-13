@@ -64,6 +64,24 @@ describe('EllipticLab', () => {
     expect(result()).toHaveTextContent('19·G = 𝒪');
   });
 
+  it('steps through double-and-add, moving the current point on the curve', () => {
+    render(<EllipticLab />);
+    tab('k·P');
+    const current = () => scene?.labels?.find((l) => l.role === 'current')?.text;
+    expect(current()).toBe('5·G'); // starts on the result
+    fireEvent.click(screen.getByLabelText('Başyna'));
+    expect(current()).toBeUndefined(); // the accumulator starts at 𝒪
+    fireEvent.click(screen.getByLabelText('Indiki ädim'));
+    fireEvent.click(screen.getByLabelText('Indiki ädim'));
+    expect(current()).toBe('1·G');
+    expect(screen.getByTestId('scalar-steps').querySelector('.is-current')).toHaveTextContent(
+      'bit 1: +G → 1·G',
+    );
+    expect(screen.getByLabelText('Jemleýji nokat')).toHaveTextContent('scalar1');
+    fireEvent.change(screen.getByLabelText('k'), { target: { value: '6' } });
+    expect(current()).toBe('6·G'); // a new k restarts on its result
+  });
+
   it('signs and verifies with toy ECDSA, rejecting a tampered message', () => {
     render(<EllipticLab />);
     tab('ECDSA');
