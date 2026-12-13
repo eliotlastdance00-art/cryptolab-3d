@@ -1,24 +1,14 @@
-import type { ProgressRepository } from '../ports/ProgressRepository';
+import { MemoryProgressRepository } from '../../../tests/fakes/memoryProgress';
 import type { LabId } from './Lab';
 import { LABS } from './catalog';
 import { completeLab, summarizeProgress } from './progress';
 
-class FakeRepo implements ProgressRepository {
-  saved: ReadonlySet<LabId> = new Set();
-  loadCompleted() {
-    return this.saved;
-  }
-  saveCompleted(c: ReadonlySet<LabId>) {
-    this.saved = c;
-  }
-}
-
 describe('completeLab', () => {
   it('persists the completed lab and is idempotent', () => {
-    const repo = new FakeRepo();
+    const repo = new MemoryProgressRepository();
     completeLab(repo, 'hashing');
     completeLab(repo, 'hashing');
-    expect([...repo.saved]).toEqual(['hashing']);
+    expect([...repo.completed]).toEqual(['hashing']);
   });
 });
 

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import type { LabId, ProgressRepository } from '@application/index';
+import type { ProgressRepository } from '@application/index';
+import { MemoryProgressRepository } from '../../../tests/fakes/memoryProgress';
 import { DependenciesProvider } from '../app/dependencies';
 import { fakeDependencies } from '../app/testDependencies';
 import { LabPage } from './LabPage';
@@ -21,14 +22,7 @@ function renderAt(path: string, repo: ProgressRepository) {
   );
 }
 
-function memoryRepo(): ProgressRepository & { saved: Set<LabId> } {
-  const saved = new Set<LabId>();
-  return {
-    saved,
-    loadCompleted: () => saved,
-    saveCompleted: (s) => s.forEach((x) => saved.add(x)),
-  };
-}
+const memoryRepo = () => new MemoryProgressRepository();
 
 describe('LabPage', () => {
   it('renders an available lab and lets the learner complete it', () => {
@@ -36,8 +30,9 @@ describe('LabPage', () => {
     renderAt('/lab/modular-arithmetic', repo);
     expect(screen.getByText('lab view')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Tamamladym' }));
-    expect(repo.saved.has('modular-arithmetic')).toBe(true);
+    expect(repo.completed.has('modular-arithmetic')).toBe(true);
     expect(screen.getByRole('button', { name: 'Tamamlandy ✓' })).toBeDisabled();
+    expect(screen.getByRole('heading', { name: 'Öňünden çakla, soň barla' })).toBeInTheDocument();
   });
 
   it('shows a notice for a planned lab', () => {

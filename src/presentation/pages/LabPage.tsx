@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { completeLab, findLab } from '@application/index';
 import { useDependencies } from '../app/dependencies';
 import { LAB_VIEWS } from '../labs/registry';
+import { CheckpointPanel } from '../checkpoints/CheckpointPanel';
 import { NotFoundPage } from './NotFoundPage';
 
 export function LabPage() {
@@ -38,9 +39,12 @@ export function LabPage() {
         )}
       </header>
       {View ? (
-        <Suspense fallback={<p className="muted">3D sahna ýüklenýär…</p>}>
-          <View />
-        </Suspense>
+        <>
+          <Suspense fallback={<p className="muted">3D sahna ýüklenýär…</p>}>
+            <View />
+          </Suspense>
+          <CheckpointPanel lab={lab.id} />
+        </>
       ) : (
         <>
           <p>{lab.summary}</p>
