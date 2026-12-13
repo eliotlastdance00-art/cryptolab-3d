@@ -134,15 +134,51 @@ export function messageArguments(template: string): ReadonlySet<string> {
   return names;
 }
 
+interface NumberFormatter {
+  format(n: number): string;
+}
+
 interface LocaleFormats {
-  readonly number: Intl.NumberFormat;
+  readonly number: NumberFormatter;
   readonly plural: Intl.PluralRules;
 }
+
+/**
+ * Separators from CLDR for locales a browser may ship without (Chromium has no
+ * `tk` number data and silently falls back to en-US; Node's full ICU has it).
+ */
+const FALLBACK_SEPARATORS: Readonly<Record<string, { group: string; decimal: string }>> = {
+  tk: { group: '\u00a0', decimal: ',' },
+};
+
+const baseLanguage = (locale: string) => locale.toLowerCase().split('-')[0] ?? '';
+
+function numberFormatter(locale: string): NumberFormatter {
+  const native = new Intl.NumberFormat(locale);
+  const separators = FALLBACK_SEPARATORS[baseLanguage(locale)];
+  if (!separators || baseLanguage(native.resolvedOptions().locale) === baseLanguage(locale))
+    return native;
+  const en = new Intl.NumberFormat('en-US');
+  return {
+    format: (n) =>
+      en
+        .formatToParts(n)
+        .map((p) =>
+          p.type === 'group'
+            ? separators.group
+            : p.type === 'decimal'
+              ? separators.decimal
+              : p.value,
+        )
+        .join(''),
+  };
+}
+
 const formats = new Map<string, LocaleFormats>();
 export function localeFormats(locale: string): LocaleFormats {
   let f = formats.get(locale);
   if (!f) {
-    f = { number: new Intl.NumberFormat(locale), plural: new Intl.PluralRules(locale) };
+    f = { number: numberFormatter(locale), plural: new Intl.PluralRules(locale) };
     formats.set(locale, f);
   }
   return f;

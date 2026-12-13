@@ -16,6 +16,26 @@ describe('formatMessage', () => {
     expect(tk).not.toBe(en);
   });
 
+  it('uses CLDR Turkmen separators when the runtime has no tk number data (Chromium)', async () => {
+    vi.resetModules();
+    const real = Intl.NumberFormat;
+    // Simulate a browser without tk data: it resolves tk to en-US.
+    const spy = vi.spyOn(Intl, 'NumberFormat').mockImplementation(function (
+      locale?: Intl.LocalesArgument,
+    ) {
+      return new real(locale === 'tk' ? 'en-US' : locale);
+    } as unknown as typeof Intl.NumberFormat);
+    try {
+      const fresh = await import('./format');
+      expect(fresh.formatMessage('tk', '{n, number}', { n: 1234567.5 })).toBe(
+        '1\u00a0234\u00a0567,5',
+      );
+      expect(fresh.formatMessage('en', '{n, number}', { n: 1234567.5 })).toBe('1,234,567.5');
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
   it('picks plural branches, exact matches first, and fills #', () => {
     const tpl = '{n, plural, =0 {none} one {# step} other {# steps}}';
     expect(formatMessage('en', tpl, { n: 0 })).toBe('none');
