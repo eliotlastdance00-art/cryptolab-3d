@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import type { InspectedField } from '@application/index';
 import { fieldColor } from '../scenes/fieldColors';
+import { useI18n } from '../i18n';
 
 const fieldStyle = (i: number) => ({ '--field': fieldColor(i) }) as CSSProperties;
 
@@ -22,6 +23,7 @@ const bytesOf = (hex: string) => hex.match(/../g) ?? [];
  * in internal (wire) order or in the reversed order explorers display.
  */
 export function ByteInspector({ fields, active, onActive, label }: Props) {
+  const { t } = useI18n();
   const [order, setOrder] = useState<ByteOrder>('internal');
   const [copied, setCopied] = useState(false);
   const shown = (f: InspectedField) => (order === 'display' ? f.displayHex : f.hex);
@@ -46,11 +48,11 @@ export function ByteInspector({ fields, active, onActive, label }: Props) {
   return (
     <section className="byte-inspector" aria-label={label}>
       <div className="byte-toolbar">
-        <div className="tabs" role="group" aria-label="Baýtlaryň tertibi">
+        <div className="tabs" role="group" aria-label={t('bytes.order')}>
           {(
             [
-              ['internal', 'Içki tertip'],
-              ['display', 'Explorer tertibi'],
+              ['internal', t('bytes.internal')],
+              ['display', t('bytes.display')],
             ] as const
           ).map(([id, text]) => (
             <button
@@ -64,7 +66,7 @@ export function ByteInspector({ fields, active, onActive, label }: Props) {
           ))}
         </div>
         <button className="tab" onClick={() => void copy()}>
-          {copied ? '✓ Göçürildi' : 'Hex göçür'}
+          {t(copied ? 'bytes.copied' : 'bytes.copy')}
         </button>
       </div>
 
@@ -102,8 +104,8 @@ export function ByteInspector({ fields, active, onActive, label }: Props) {
             <div>
               <strong>{f.label}</strong>{' '}
               <span className="muted">
-                baýt {f.start}–{f.end - 1} ({f.end - f.start} baýt)
-                {f.reversed && order === 'display' ? ' · tersine öwrüldi' : ''}
+                {t('bytes.range', { from: f.start, to: f.end - 1, count: f.end - f.start })}
+                {f.reversed && order === 'display' && ` · ${t('bytes.reversed')}`}
               </span>
               <code className="hex">{shown(f)}</code>
               <span className="field-meaning">{f.meaning}</span>

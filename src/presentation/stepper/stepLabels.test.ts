@@ -1,5 +1,8 @@
 import type { Step } from '@application/index';
-import { formatSha256Value, stepLabel } from './stepLabels';
+import { translatorFor } from '../i18n';
+import { formatSha256Value, stepLabel as label } from './stepLabels';
+
+const stepLabel = (s: Step | undefined) => label(translatorFor('tk').translate, s);
 
 const step = (labelKey: string, state: Step['state']): Step => ({
   id: labelKey,
@@ -32,6 +35,12 @@ describe('stepLabel', () => {
     expect(formatSha256Value('a', 0xabc)).toBe('00000abc');
     expect(formatSha256Value('t', 12)).toBe('12');
     expect(formatSha256Value('digest', 'ff')).toBe('ff');
+  });
+
+  it('speaks English when asked', () => {
+    expect(label(translatorFor('en').translate, step('sha256.digest', { digest: 'ab' }))).toBe(
+      'Result: ab',
+    );
   });
 
   it('falls back to the key, and to nothing without a step', () => {

@@ -91,7 +91,7 @@ describe('attempts', () => {
     expect(first).toMatchObject({ ok: true, value: { correct: false, truth: false } });
     expect(answerCheckpoint(repo, 'merkle-tree', 'tamper-root', false)).toEqual({
       ok: false,
-      error: 'Jogap eýýäm berkidildi.',
+      error: { key: 'checkpoint.error.locked' },
     });
     const views = labCheckpoints(repo, 'merkle-tree');
     expect(views[0]?.attempt).toMatchObject({ answer: true, correct: false, truth: false });

@@ -1,5 +1,7 @@
 import type { LabId } from '../labs/Lab';
-import { fail, ok, type Result } from '../shared/Result';
+import { isLanguage, type Language } from '../shared/Language';
+import { message } from '../shared/Message';
+import { fail, ok, type MessageResult } from '../shared/Result';
 import { conforms, type ShareValue } from './schema';
 import { SHARE_SCHEMAS } from './schemas';
 
@@ -12,7 +14,6 @@ export const SHARE_PARAM = 's';
 /** Upper bound on the encoded length: keeps links pasteable and parsing cheap. */
 export const MAX_SHARE_LENGTH = 4000;
 
-export type Language = 'tk' | 'en';
 export type Level = 'beginner' | 'expert';
 
 export interface SharedState {
@@ -51,18 +52,17 @@ const isRecord = (x: unknown): x is Record<string, unknown> =>
   typeof x === 'object' && x !== null && !Array.isArray(x);
 
 /** Use case: validate a shared link for `lab`. Bad parameters are dropped, not trusted. */
-export function decodeShareState(lab: LabId, encoded: string): Result<DecodedShare> {
-  if (encoded.length > MAX_SHARE_LENGTH) return fail('Link gaty uzyn.');
+export function decodeShareState(lab: LabId, encoded: string): MessageResult<DecodedShare> {
+  if (encoded.length > MAX_SHARE_LENGTH) return fail(message('share.error.tooLong'));
   let raw: unknown;
   try {
     raw = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(fromBase64Url(encoded)));
   } catch {
-    return fail('Linkdäki ýagdaýy okap bolmady: adaty sazlamalar ulanylýar.');
+    return fail(message('share.error.unreadable'));
   }
-  if (!isRecord(raw)) return fail('Linkdäki ýagdaý nädogry.');
-  if (raw.v !== SHARE_VERSION)
-    return fail('Bu link köne ýa-da näbelli wersiýada: adaty sazlamalar ulanylýar.');
-  if (raw.lab !== lab) return fail('Bu link başga laboratoriýa üçin.');
+  if (!isRecord(raw)) return fail(message('share.error.invalid'));
+  if (raw.v !== SHARE_VERSION) return fail(message('share.error.version'));
+  if (raw.lab !== lab) return fail(message('share.error.otherLab'));
 
   const schema = SHARE_SCHEMAS[lab];
   const params: Record<string, ShareValue> = {};
@@ -75,7 +75,7 @@ export function decodeShareState(lab: LabId, encoded: string): Result<DecodedSha
 
   const step =
     Number.isInteger(raw.step) && (raw.step as number) >= 0 ? (raw.step as number) : undefined;
-  const lang = raw.lang === 'tk' || raw.lang === 'en' ? raw.lang : undefined;
+  const lang = isLanguage(raw.lang) ? raw.lang : undefined;
   const level = raw.level === 'beginner' || raw.level === 'expert' ? raw.level : undefined;
   return ok({
     state: {

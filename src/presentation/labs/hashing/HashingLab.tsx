@@ -16,6 +16,7 @@ import { StepStatePanel } from '../../stepper/StepStatePanel';
 import { StepThrough } from '../../stepper/StepThrough';
 import { formatSha256Value, stepLabel } from '../../stepper/stepLabels';
 import { useStepper } from '../../stepper/useStepper';
+import { useI18n } from '../../i18n';
 
 /** Slider position after the 64 rounds: the final digest (with feed-forward). */
 const FINAL = ROUNDS + 1;
@@ -51,6 +52,7 @@ const VERIFY_TEXT: Record<VerificationStatus, string> = {
 export default function HashingLab() {
   const shared = useSharedParams();
   const { hashVerifier } = useDependencies();
+  const { translate } = useI18n();
   const [a, setA] = useState(() => shared.get('a', 'Salam, blokçeýn!'));
   const [b, setB] = useState(() => shared.get('b', 'Salam, blokçeýn?'));
   const stepper = useStepper(FINAL + 1, { initial: shared.step ?? 'last' });
@@ -141,7 +143,7 @@ export default function HashingLab() {
               </>
             )
           }
-          announcement={stepLabel(step)}
+          announcement={stepLabel(translate, step)}
         />
         <details className="why" open>
           <summary>A habaryň registrleri (soňky blok)</summary>

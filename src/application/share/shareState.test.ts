@@ -63,7 +63,10 @@ describe('share state', () => {
       lang: 'fr',
       level: 'god',
     });
-    expect(decodeShareState('hashing', encoded)).toEqual({ ok: false, error: 'Link gaty uzyn.' });
+    expect(decodeShareState('hashing', encoded)).toEqual({
+      ok: false,
+      error: { key: 'share.error.tooLong' },
+    });
     const shorter = raw({
       v: 1,
       lab: 'hashing',
@@ -94,7 +97,7 @@ describe('share state', () => {
   it('refuses other versions, other labs and non-objects with a message', () => {
     expect(decodeShareState('hashing', raw({ v: 2, lab: 'hashing' }))).toEqual({
       ok: false,
-      error: 'Bu link köne ýa-da näbelli wersiýada: adaty sazlamalar ulanylýar.',
+      error: { key: 'share.error.version' },
     });
     expect(decodeShareState('hashing', raw({ v: 1, lab: 'consensus' })).ok).toBe(false);
     expect(decodeShareState('hashing', raw([1, 2])).ok).toBe(false);

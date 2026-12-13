@@ -1,6 +1,8 @@
 import { Link, Outlet } from 'react-router-dom';
+import { LanguageSwitcher, useI18n } from '../i18n';
 
 export function Layout() {
+  const { t } = useI18n();
   return (
     <div className="shell">
       <header className="topbar">
@@ -10,14 +12,17 @@ export function Layout() {
           </span>
           CryptoLab <strong>3D</strong>
         </Link>
-        <a className="topbar-link" href="https://github.com/eliotlastdance00-art/cryptolab-3d">
-          GitHub
-        </a>
+        <div className="topbar-actions">
+          <LanguageSwitcher />
+          <a className="topbar-link" href="https://github.com/eliotlastdance00-art/cryptolab-3d">
+            GitHub
+          </a>
+        </div>
       </header>
       <main>
         <Outlet />
       </main>
-      <footer className="footer">Blokçeýniň matematikasy, göz bilen.</footer>
+      <footer className="footer">{t('app.tagline')}</footer>
     </div>
   );
 }

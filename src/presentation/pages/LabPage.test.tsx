@@ -1,9 +1,11 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import { decodeShareState, encodeShareState, type ProgressRepository } from '@application/index';
+import { MemoryPreferencesRepository } from '../../../tests/fakes/memoryPreferences';
 import { MemoryProgressRepository } from '../../../tests/fakes/memoryProgress';
 import { DependenciesProvider } from '../app/dependencies';
 import { fakeDependencies } from '../app/testDependencies';
+import { I18nProvider } from '../i18n';
 import { LabPage } from './LabPage';
 
 vi.mock('../labs/registry', async () => {
@@ -28,14 +30,20 @@ vi.mock('../labs/registry', async () => {
   };
 });
 
-function renderAt(path: string, repo: ProgressRepository) {
+function renderAt(
+  path: string,
+  repo: ProgressRepository,
+  preferences = new MemoryPreferencesRepository(),
+) {
   return render(
-    <DependenciesProvider value={fakeDependencies({ progress: repo })}>
-      <MemoryRouter initialEntries={[path]}>
-        <Routes>
-          <Route path="/lab/:id" element={<LabPage />} />
-        </Routes>
-      </MemoryRouter>
+    <DependenciesProvider value={fakeDependencies({ progress: repo, preferences })}>
+      <I18nProvider preferences={preferences}>
+        <MemoryRouter initialEntries={[path]}>
+          <Routes>
+            <Route path="/lab/:id" element={<LabPage />} />
+          </Routes>
+        </MemoryRouter>
+      </I18nProvider>
     </DependenciesProvider>,
   );
 }
@@ -70,6 +78,23 @@ describe('LabPage', () => {
     expect(screen.queryByRole('status')).toBeNull();
   });
 
+  it('opens a shared link in the language it was shared in', () => {
+    const preferences = new MemoryPreferencesRepository();
+    const s = encodeShareState({ lab: 'hashing', params: {}, lang: 'en' });
+    renderAt(`/lab/hashing?s=${s}`, memoryRepo(), preferences);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      '02. SHA-256 and the avalanche effect',
+    );
+    expect(screen.getByRole('button', { name: 'Mark as done' })).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe('en');
+    expect(preferences.language).toBe('en');
+  });
+
+  it('shows link errors in the current language', () => {
+    renderAt('/lab/hashing?s=%%%', memoryRepo(), new MemoryPreferencesRepository('en'));
+    expect(screen.getByRole('status')).toHaveTextContent('Could not read the state in the link');
+  });
+
   it('falls back to defaults with a message for a broken or old link', () => {
     renderAt('/lab/hashing?s=%%%', memoryRepo());
     expect(screen.getByText('lab a=default step=-')).toBeInTheDocument();
@@ -93,7 +118,7 @@ describe('LabPage', () => {
     expect(url.hash).toMatch(/^#\/lab\/hashing\?s=/);
     expect(decodeShareState('hashing', encoded)).toMatchObject({
       ok: true,
-      value: { state: { params: { a: 'default!' }, step: 3 } },
+      value: { state: { params: { a: 'default!' }, step: 3, lang: 'tk' } },
     });
     expect(screen.getByRole('button', { name: '✓ Link göçürildi' })).toBeInTheDocument();
   });

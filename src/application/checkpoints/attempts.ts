@@ -1,6 +1,7 @@
 import type { LabId } from '../labs/Lab';
 import type { Attempt, ProgressRepository } from '../ports/ProgressRepository';
-import { fail, ok, type Result } from '../shared/Result';
+import { message } from '../shared/Message';
+import { fail, ok, type MessageResult } from '../shared/Result';
 import { checkpointsFor } from './catalog';
 import { grade, type Answer, type Challenge, type Checkpoint, type Graded } from './Checkpoint';
 
@@ -44,13 +45,13 @@ export function answerCheckpoint(
   lab: LabId,
   checkpointId: string,
   answer: Answer,
-): Result<Graded> {
+): MessageResult<Graded> {
   const checkpoint = checkpointsFor(lab).find((c) => c.id === checkpointId);
-  if (!checkpoint) return fail('Sorag tapylmady.');
+  if (!checkpoint) return fail(message('checkpoint.error.notFound'));
   const key = attemptKey(lab, 'checkpoint', checkpointId);
-  if (repo.loadAttempts().has(key)) return fail('Jogap eýýäm berkidildi.');
+  if (repo.loadAttempts().has(key)) return fail(message('checkpoint.error.locked'));
   const graded = grade(checkpoint, answer);
-  if (!graded) return fail('Jogaby dogry görnüşde giriziň.');
+  if (!graded) return fail(message('checkpoint.error.badAnswer'));
   repo.saveAttempt(key, { answer, correct: graded.correct });
   return ok(graded);
 }
