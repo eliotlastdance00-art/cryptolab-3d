@@ -26,6 +26,8 @@ export interface IntegerClaim {
   readonly holds: (n: bigint) => boolean;
   /** The most cases one search may check, so it stays quick. */
   readonly maxCases: number;
+  /** The largest case a learner may try by hand: some checks grow slow, or cannot be drawn. */
+  readonly maxCase: bigint;
 }
 
 /**
@@ -46,7 +48,8 @@ export function testClaim(claim: IntegerClaim, upTo: bigint): MessageResult<Evid
 
 /** Use case: does one case of the learner's choosing break the claim? */
 export function breaksClaim(claim: IntegerClaim, n: bigint): MessageResult<boolean> {
-  if (n < claim.from) return fail(message('claim.error.outside', { from: claim.from }));
+  const { from, maxCase } = claim;
+  if (n < from || n > maxCase) return fail(message('claim.error.range', { from, to: maxCase }));
   return ok(!claim.holds(n));
 }
 

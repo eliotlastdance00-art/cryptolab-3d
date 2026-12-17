@@ -17,6 +17,7 @@ const claim = (over: Partial<IntegerClaim>): IntegerClaim => ({
   from: 0n,
   holds: () => true,
   maxCases: 1000,
+  maxCase: 5000n,
   ...over,
 });
 const EULER = claim({ holds: (n) => isPrime(eulerPolynomial(n)) });
@@ -63,11 +64,10 @@ describe('breaksClaim', () => {
     expect(breaksClaim(EULER, 39n)).toEqual({ ok: true, value: false });
   });
 
-  it('refuses a number the claim does not speak about', () => {
-    expect(breaksClaim(DOUBLING, 0n)).toEqual({
-      ok: false,
-      error: message('claim.error.outside', { from: 1n }),
-    });
+  it('refuses a number outside the claim, or too large to check quickly', () => {
+    const error = message('claim.error.range', { from: 1n, to: 5000n });
+    expect(breaksClaim(DOUBLING, 0n)).toEqual({ ok: false, error });
+    expect(breaksClaim(DOUBLING, 5001n)).toEqual({ ok: false, error });
   });
 });
 

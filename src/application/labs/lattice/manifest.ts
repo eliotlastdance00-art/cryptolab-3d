@@ -6,7 +6,6 @@ import { MAX_NOISE } from './exploreLattice';
 export const LATTICE_LAB = defineLab({
   id: 'post-quantum',
   order: 8,
-  phase: 2,
   status: 'available',
   section: 'cryptography',
   difficulty: 'deep',

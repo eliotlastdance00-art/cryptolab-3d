@@ -15,8 +15,6 @@ style: |
   a { color: #5eead4; }
 ---
 
-# 15. Iki dil: türkmen we iňlis
-
 # 18. Tassyklama we garşy mysal
 
 ## «Barlandy» bilen «subut edildi» bir zat däl (#71)

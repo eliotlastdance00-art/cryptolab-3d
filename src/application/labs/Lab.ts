@@ -3,12 +3,18 @@ import type { ShareSchema } from '../share/schema';
 
 export type LabStatus = 'available' | 'planned';
 
-/** Delivery phase: 1 = MVP, 2 = advanced labs. */
-export type Phase = 1 | 2;
-
-/** What a lab is about. How hard it is is a separate tag, never a section. */
-export type Section =
-  'logic' | 'numbers' | 'shapes' | 'change' | 'counting' | 'chance' | 'vectors' | 'cryptography';
+/** What a lab is about, in page order. How hard it is is a separate tag, never a section. */
+export const SECTIONS = [
+  'logic',
+  'numbers',
+  'shapes',
+  'change',
+  'counting',
+  'chance',
+  'vectors',
+  'cryptography',
+] as const;
+export type Section = (typeof SECTIONS)[number];
 
 /** A lab's place inside its section: where to start, the main idea, the far end. */
 export type Difficulty = 'intro' | 'core' | 'deep';
@@ -21,8 +27,8 @@ export type Difficulty = 'intro' | 'core' | 'deep';
 export interface LabManifest<Id extends string = string> {
   /** Part of the route, shared links and saved progress: never change it once shipped. */
   readonly id: Id;
+  /** Its place within the section, from 1. */
   readonly order: number;
-  readonly phase: Phase;
   readonly status: LabStatus;
   readonly section: Section;
   readonly difficulty: Difficulty;

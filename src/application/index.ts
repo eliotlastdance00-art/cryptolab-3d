@@ -11,6 +11,8 @@ export * from './shared/Result';
 export * from './shared/Message';
 export type * from './shared/Source';
 export * from './claims/Claim';
+export * from './labs/hunter/claims';
+export * from './labs/hunter/hunt';
 export * from './shared/Language';
 export type * from './ports/PreferencesRepository';
 export type * from './ports/ProgressRepository';

@@ -36,6 +36,16 @@ Most blockchain demos only show "blocks linking together". They never explain th
 
 ## 🧪 Labs
 
+### Logic and proof
+
+| Lab                                                                                                      | Mathematics                       | Status      |
+| -------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------- |
+| [Counterexample hunter](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/counterexample-hunter) | conjecture, counterexample, proof | ✅ **Live** |
+
+Five claims that look true. Predict, try to break them, let the computer search, then decide: proved, or only checked? One of them survives every number below 12,055,735,790,331,359,447,442,538,767.
+
+### Cryptography
+
 | #   | Lab                                                                                                     | Mathematics                             | Status      |
 | --- | ------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------- |
 | 1   | [Modular arithmetic](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/modular-arithmetic)      | mod n, modular exponentiation, inverses | ✅ **Live** |

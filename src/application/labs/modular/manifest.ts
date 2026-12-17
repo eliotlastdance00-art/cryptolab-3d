@@ -6,7 +6,6 @@ import { CLOCK_MAX, CLOCK_MIN } from './exploreModular';
 export const MODULAR_LAB = defineLab({
   id: 'modular-arithmetic',
   order: 1,
-  phase: 1,
   status: 'available',
   section: 'cryptography',
   difficulty: 'intro',

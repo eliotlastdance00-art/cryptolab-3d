@@ -6,7 +6,6 @@ import { MAX_EXPERIMENT_BITS, MAX_MINING_BITS, MIN_BITS } from './explorePow';
 export const POW_LAB = defineLab({
   id: 'proof-of-work',
   order: 5,
-  phase: 2,
   status: 'available',
   section: 'cryptography',
   difficulty: 'core',

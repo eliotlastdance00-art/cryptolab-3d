@@ -6,7 +6,6 @@ import { MAX_RACE_CONFIRMATIONS, MAX_SHARE, MIN_SHARE } from './exploreConsensus
 export const CONSENSUS_LAB = defineLab({
   id: 'consensus',
   order: 6,
-  phase: 2,
   status: 'available',
   section: 'cryptography',
   difficulty: 'core',
