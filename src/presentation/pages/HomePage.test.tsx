@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { LABS } from '@application/index';
 import { MemoryProgressRepository } from '../../../tests/fakes/memoryProgress';
 import { DependenciesProvider } from '../app/dependencies';
 import { fakeDependencies } from '../app/testDependencies';
@@ -18,8 +19,8 @@ describe('HomePage', () => {
         </MemoryRouter>
       </DependenciesProvider>,
     );
-    expect(screen.getAllByTestId('lab-card')).toHaveLength(8);
-    expect(screen.getByTestId('progress')).toHaveTextContent('1/8');
+    expect(screen.getAllByTestId('lab-card')).toHaveLength(LABS.length);
+    expect(screen.getByTestId('progress')).toHaveTextContent(`1/${LABS.length}`);
     expect(screen.getByText('Tamamlandy')).toBeInTheDocument();
   });
 });

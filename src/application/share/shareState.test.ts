@@ -1,7 +1,5 @@
 import { LABS } from '../labs/catalog';
-import type { LabId } from '../labs/Lab';
 import { conforms, type ParamSpec, type ShareValue } from './schema';
-import { SHARE_SCHEMAS } from './schemas';
 import { decodeShareState, encodeShareState, MAX_SHARE_LENGTH, SHARE_VERSION } from './shareState';
 
 /** A valid, non-trivial value for every kind of parameter. */
@@ -29,12 +27,12 @@ const raw = (payload: unknown) =>
     .replace(/=+$/, '');
 
 describe('share state', () => {
-  it.each(LABS.map((l) => [l.id]))('%s: every parameter round-trips through a link', (lab) => {
+  it.each(LABS)('$id: every parameter round-trips through a link', ({ id: lab, share }) => {
     const params = Object.fromEntries(
-      Object.entries(SHARE_SCHEMAS[lab as LabId]).map(([name, spec]) => [name, sample(spec)]),
+      Object.entries(share).map(([name, spec]) => [name, sample(spec)]),
     );
     const state = {
-      lab: lab as LabId,
+      lab,
       params,
       step: 7,
       lang: 'en' as const,
@@ -42,14 +40,14 @@ describe('share state', () => {
     };
     const encoded = encodeShareState(state);
     expect(encoded).toMatch(/^[A-Za-z0-9_-]+$/); // URL-safe, no padding
-    expect(decodeShareState(lab as LabId, encoded)).toEqual({
+    expect(decodeShareState(lab, encoded)).toEqual({
       ok: true,
       value: { state, ignored: [] },
     });
   });
 
   it('never shares private keys, nonces or secrets', () => {
-    const names = Object.values(SHARE_SCHEMAS).flatMap((s) => Object.keys(s));
+    const names = LABS.flatMap((l) => Object.keys(l.share));
     for (const secret of ['d', 'nonce', 'secret', 'secretText', 'privateKey'])
       expect(names).not.toContain(secret);
   });

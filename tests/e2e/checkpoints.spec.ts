@@ -15,3 +15,12 @@ test('checkpoints: predict, lock, reveal, and persist across reloads', async ({ 
   await expect(panel.getByTestId('checkpoint-summary')).toHaveText('1 / 2 jogap berildi · 1 dogry');
   await expect(target.getByRole('button', { name: 'Jogaby berkit' })).toHaveCount(0);
 });
+
+test('checkpoints follow the interface language', async ({ page }) => {
+  await page.goto('/#/lab/post-quantum');
+  await page.getByRole('button', { name: /English/ }).click();
+  const basis = page.locator('.checkpoint').filter({ hasText: 'The same lattice has two bases' });
+  await basis.getByLabel('A short, nearly perpendicular basis').check();
+  await basis.getByRole('button', { name: 'Lock in answer' }).click();
+  await expect(basis.getByText(/Hadamard ratio 1\.00/)).toBeVisible();
+});

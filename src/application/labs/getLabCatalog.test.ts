@@ -1,11 +1,9 @@
-import type { Lab } from './Lab';
-import { LABS } from './catalog';
+import { labById, LABS, type Lab } from './catalog';
 import { findLab, getLabCatalog } from './getLabCatalog';
 
 const lab = (over: Partial<Lab>): Lab => ({
-  id: 'hashing',
+  ...labById('hashing'),
   order: 1,
-  phase: 1,
   status: 'planned',
   ...over,
 });
@@ -23,6 +21,13 @@ describe('getLabCatalog', () => {
     ]);
     expect(byPhase.get(1)).toHaveLength(1);
     expect(byPhase.get(2)?.[0]?.id).toBe('consensus');
+  });
+
+  it('gives every lab a well-formed MSC2020 code and unique question ids', () => {
+    for (const { id, msc, checkpoints } of LABS) {
+      expect(msc, id).toMatch(/^\d{2}[A-Z]\d{2}$/);
+      expect(new Set(checkpoints.map((c) => c.id)).size, id).toBe(checkpoints.length);
+    }
   });
 
   it('has a unique id and order for every lab in the real catalog', () => {

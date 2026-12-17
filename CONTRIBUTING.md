@@ -19,6 +19,11 @@
 ## Täze laboratoriýa goşmak
 
 1. `src/domain/<topic>/`: matematika + testler.
-2. `src/application/labs/`: use case, `catalog.ts`-de `status: 'available'`.
-3. `src/presentation/scenes/` we `pages/`: 3D sahna.
-4. `docs/presentations/NN-<topic>.md`: prezentasiýa (Marp).
+2. `src/application/labs/<topic>/`: use case, `checkpoints.ts` we `manifest.ts` (`defineLab`).
+3. `src/application/labs/catalog.ts`: sanawa **bir setir**. Umumy kodda başga üýtgeşme gerek däl.
+4. `src/presentation/labs/<topic>/`: görnüş we `view.ts` (`defineView`). Ol öz-özünden tapylýar.
+5. `tk.json` we `en.json`: `lab.<id>.*` we `checkpoint.<id>.*` sözleri. Ýetmeseler, CI ýykylýar.
+6. `docs/presentations/NN-<topic>.md`: prezentasiýa (Marp).
+
+Täze lab öz use case-ini `@application/labs/<topic>/…` ýolundan göni alyp biler. Labyň `id`-si
+ýoluň, paýlaşylan linkiň we ýatda saklanan ösüşiň bölegi: goýberilenden soň üýtgedilmeýär.

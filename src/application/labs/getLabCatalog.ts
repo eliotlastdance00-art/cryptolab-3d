@@ -1,5 +1,5 @@
-import type { Lab, LabId, Phase } from './Lab';
-import { LABS } from './catalog';
+import { LABS, type Lab } from './catalog';
+import type { Phase } from './Lab';
 
 export interface LabCatalog {
   readonly labs: readonly Lab[];
@@ -19,5 +19,5 @@ export function getLabCatalog(source: readonly Lab[] = LABS): LabCatalog {
 }
 
 export function findLab(id: string, source: readonly Lab[] = LABS): Lab | undefined {
-  return source.find((lab) => lab.id === (id as LabId));
+  return source.find((lab) => lab.id === id);
 }

@@ -14,7 +14,7 @@ export function ChallengeCard<S>({
   state: S;
 }) {
   const { progress } = useDependencies();
-  const { t } = useI18n();
+  const { t, translate } = useI18n();
   const [met, setMet] = useState(() => isChallengeMet(progress, lab, challenge.id));
   const passing = challenge.check(state);
   // Once met, stays met (adjusting state during render, no extra effect pass).
@@ -27,7 +27,7 @@ export function ChallengeCard<S>({
   return (
     <div className={met ? 'challenge is-met' : 'challenge'} data-testid="challenge">
       <p>
-        <strong>{t('challenge.label')}</strong> {challenge.goal}
+        <strong>{t('challenge.label')}</strong> {translate(challenge.goal)}
       </p>
       <p className="muted" aria-live="polite">
         {t(met ? 'challenge.met' : 'challenge.hint')}

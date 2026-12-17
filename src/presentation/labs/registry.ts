@@ -1,14 +1,9 @@
-import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 import type { LabId } from '@application/index';
+import type { LabView } from './defineView';
 
-/** Maps a lab id to its (lazily loaded) interactive view. Add an entry when a lab ships. */
-export const LAB_VIEWS: Partial<Record<LabId, LazyExoticComponent<ComponentType>>> = {
-  'modular-arithmetic': lazy(() => import('./modular/ModularArithmeticLab')),
-  hashing: lazy(() => import('./hashing/HashingLab')),
-  'merkle-tree': lazy(() => import('./merkle/MerkleLab')),
-  'elliptic-curves': lazy(() => import('./elliptic/EllipticLab')),
-  'proof-of-work': lazy(() => import('./pow/PowLab')),
-  consensus: lazy(() => import('./consensus/ConsensusLab')),
-  'zero-knowledge': lazy(() => import('./zk/ZkLab')),
-  'post-quantum': lazy(() => import('./lattice/LatticeLab')),
-};
+/** Every lab folder's `view.ts`, found at build time: a new lab needs no line here. */
+const FILES = import.meta.glob<LabView>('./*/view.ts', { eager: true, import: 'default' });
+
+export const LAB_VIEWS: Readonly<Partial<Record<LabId, LabView['component']>>> = Object.fromEntries(
+  Object.values(FILES).map((view) => [view.id, view.component]),
+);
