@@ -19,13 +19,29 @@ describe('runChunk', () => {
 });
 
 describe('runScheduled', () => {
+  /**
+   * Knows where the genesis nonce is instead of hashing to it: these tests are
+   * about which chunks run and which find wins. Real hashing is tested above
+   * and in InlineMiningEngine; some 200,000 hashes here timed out on slow CI runs.
+   */
+  function pretendChunk(start: number, count: number): ChunkResult {
+    const hit = GENESIS.nonce >= start && GENESIS.nonce < start + count;
+    return {
+      start,
+      tried: hit ? GENESIS.nonce - start + 1 : count,
+      ...(hit && { found: { nonce: GENESIS.nonce, hash: GENESIS.hash } }),
+      bestZeroBits: hit ? 43 : 0,
+      samples: [],
+    };
+  }
+
   /** Executes chunks out of order: higher chunks finish first, as a fast worker might. */
   function shuffledExecutors(n: number): ChunkExecutor[] {
     return Array.from(
       { length: n },
-      (_, i) => (job, start, count) =>
+      (_, i) => (_job, start, count) =>
         new Promise<ChunkResult>((resolve) =>
-          setTimeout(() => resolve(runChunk(job, start, count)), (n - i) * 3),
+          setTimeout(() => resolve(pretendChunk(start, count)), (n - i) * 3),
         ),
     );
   }
@@ -34,13 +50,24 @@ describe('runScheduled', () => {
     // A fake executor that also reports a (pretend) higher find, to prove the minimum wins.
     const job = near(2 * CHUNK + 5, CHUNK);
     const lanes = shuffledExecutors(3);
-    const liar: ChunkExecutor = async (j, start, count) => ({
-      ...runChunk(j, start, count),
+    const liar: ChunkExecutor = async (_job, start, count) => ({
+      ...pretendChunk(start, count),
       ...(start > GENESIS.nonce && { found: { nonce: start, hash: 'f'.repeat(64) } }),
     });
     const outcome = await runScheduled(job, [...lanes, liar], () => undefined).done;
     expect(outcome.found).toEqual({ nonce: GENESIS.nonce, hash: GENESIS.hash });
     expect(outcome.tried).toBeGreaterThan(2 * CHUNK);
+  });
+
+  it('keeps the lowest nonce when a higher find arrives later', async () => {
+    // The first lane answers at once; the second reports a (pretend) higher find after it.
+    const prompt: ChunkExecutor = async (_job, start, count) => pretendChunk(start, count);
+    const late: ChunkExecutor = async (_job, start, count) => {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      return { ...pretendChunk(start, count), found: { nonce: start, hash: 'f'.repeat(64) } };
+    };
+    const outcome = await runScheduled(near(5, CHUNK), [prompt, late], () => undefined).done;
+    expect(outcome.found?.nonce).toBe(GENESIS.nonce);
   });
 
   it('reports progress with a measured hashrate and samples', async () => {

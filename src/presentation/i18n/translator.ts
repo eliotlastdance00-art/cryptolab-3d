@@ -9,7 +9,7 @@ export interface Translator {
   /** A key built at run time (a use-case Message, a trace label); unknown keys show as-is. */
   readonly translate: (message: Message) => string;
   /** A number in the language's format (grouping, decimal mark). */
-  readonly formatNumber: (n: number) => string;
+  readonly formatNumber: (n: number | bigint) => string;
 }
 
 function createTranslator(language: Language): Translator {

@@ -9,6 +9,8 @@ export * from './labs/elliptic/exploreElliptic';
 export * from './labs/pow/explorePow';
 export * from './shared/Result';
 export * from './shared/Message';
+export type * from './shared/Source';
+export * from './claims/Claim';
 export * from './shared/Language';
 export type * from './ports/PreferencesRepository';
 export type * from './ports/ProgressRepository';

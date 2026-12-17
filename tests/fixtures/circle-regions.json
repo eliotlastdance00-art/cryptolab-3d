@@ -1,0 +1,57 @@
+{
+  "source": "https://oeis.org/A000127",
+  "verified": "computed",
+  "note": "spec rows: OEIS. computed rows: SymPy 1.14.0, scripts/make_claim_fixtures.py",
+  "vectors": [
+    {
+      "points": 1,
+      "regions": 1,
+      "verified": "spec"
+    },
+    {
+      "points": 2,
+      "regions": 2,
+      "verified": "spec"
+    },
+    {
+      "points": 3,
+      "regions": 4,
+      "verified": "spec"
+    },
+    {
+      "points": 4,
+      "regions": 8,
+      "verified": "spec"
+    },
+    {
+      "points": 5,
+      "regions": 16,
+      "verified": "spec"
+    },
+    {
+      "points": 6,
+      "regions": 31,
+      "verified": "spec"
+    },
+    {
+      "points": 7,
+      "regions": 57,
+      "verified": "spec"
+    },
+    {
+      "points": 8,
+      "regions": 99,
+      "verified": "spec"
+    },
+    {
+      "points": 9,
+      "regions": 163,
+      "verified": "spec"
+    },
+    {
+      "points": 10,
+      "regions": 256,
+      "verified": "spec"
+    }
+  ]
+}
