@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import type ChainSceneType from '../../scenes/ChainScene';
 import type HashPyramidSceneType from '../../scenes/HashPyramidScene';
 import type HeaderSceneType from '../../scenes/HeaderScene';
@@ -39,6 +40,7 @@ function renderLab(compute = new FakeComputeEngine()) {
     <DependenciesProvider value={fakeDependencies({ compute: () => compute })}>
       <PowLab />
     </DependenciesProvider>,
+    { wrapper: MemoryRouter },
   );
   return compute;
 }
@@ -141,6 +143,7 @@ describe('PowLab', () => {
       <DependenciesProvider value={fakeDependencies({ compute: () => compute })}>
         <PowLab />
       </DependenciesProvider>,
+      { wrapper: MemoryRouter },
     );
     fireEvent.click(screen.getByRole('tab', { name: 'Ähtimallyk' }));
     fireEvent.click(screen.getByText('300 blok mine et'));

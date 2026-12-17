@@ -24,7 +24,7 @@ export type Difficulty = 'intro' | 'core' | 'deep';
  * Its words live in the locale files under `lab.<id>.*`, so a manifest stays
  * language-free; its view is found by id in the presentation layer.
  */
-export interface LabManifest<Id extends string = string> {
+export interface LabManifest<Id extends string = string, Need extends string = string> {
   /** Part of the route, shared links and saved progress: never change it once shipped. */
   readonly id: Id;
   /** Its place within the section, from 1. */
@@ -32,6 +32,8 @@ export interface LabManifest<Id extends string = string> {
   readonly status: LabStatus;
   readonly section: Section;
   readonly difficulty: Difficulty;
+  /** Labs whose ideas this one uses. Advice for the learner: nothing is locked. */
+  readonly needs: readonly Need[];
   /** Mathematics Subject Classification 2020 code (msc2020.org). */
   readonly msc: string;
   readonly checkpoints: readonly Checkpoint[];
@@ -42,6 +44,7 @@ export interface LabManifest<Id extends string = string> {
   readonly share: ShareSchema;
 }
 
-/** Checks a manifest and keeps its id as a literal type, so `LabId` is exact. */
-export const defineLab = <const Id extends string>(manifest: LabManifest<Id>): LabManifest<Id> =>
-  manifest;
+/** Checks a manifest and keeps its ids as literal types, so `LabId` is exact. */
+export const defineLab = <const Id extends string, const Need extends string = never>(
+  manifest: LabManifest<Id, Need>,
+): LabManifest<Id, Need> => manifest;

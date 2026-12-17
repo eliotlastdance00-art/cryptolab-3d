@@ -9,6 +9,7 @@ export const LATTICE_LAB = defineLab({
   status: 'available',
   section: 'cryptography',
   difficulty: 'deep',
+  needs: ['modular-arithmetic'],
   msc: '11H06', // Lattices and convex bodies (number-theoretic aspects)
   checkpoints: LATTICE_CHECKPOINTS,
   share: {

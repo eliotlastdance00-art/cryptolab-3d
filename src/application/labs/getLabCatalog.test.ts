@@ -45,7 +45,7 @@ describe('getLabCatalog', () => {
 
 describe('findLab', () => {
   it('finds a lab by id', () => {
-    expect(findLab('merkle-tree')?.order).toBe(3);
+    expect(findLab('merkle-tree')?.id).toBe('merkle-tree');
   });
 
   it('returns undefined for an unknown id', () => {

@@ -29,7 +29,7 @@ katalogy, link shemalary we görnüşleriň sanawy. Soraglaryň sözleri kodda d
 - `import.meta.glob` Vite-a bagly we `view.ts` ýitse kompilýator duýmaýar. Muny `registry.test.ts` tutýar.
 - Seredilen başga ýol: görnüşleri `Record<LabId, …>` sanawynda elde ýazmak. Kompilýator doly barlaýar,
   ýöne her lab üçin ikinji umumy faýl üýtgedilýär.
-- Bölüm we kynlyk entek ekranda görkezilmeýär: ikinji bölüm açylanda gerek bolar.
+- Bölüm we kynlyk ilki ekranda görkezilmeýärdi. Indi ikisi hem görkezilýär (#73, ADR 0007).
 
 ## Çeşme
 

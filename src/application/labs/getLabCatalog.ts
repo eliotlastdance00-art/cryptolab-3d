@@ -1,11 +1,17 @@
 import { LABS, type Lab } from './catalog';
 import { SECTIONS, type Section } from './Lab';
 
+/** A section read as a short course: its labs are the lessons, in learning order. */
+export interface Course {
+  readonly id: Section;
+  readonly labs: readonly Lab[];
+}
+
 export interface LabCatalog {
   /** Every lab, in page order. */
   readonly labs: readonly Lab[];
   /** Sections that have labs, in page order; an empty section is not shown. */
-  readonly sections: readonly { readonly id: Section; readonly labs: readonly Lab[] }[];
+  readonly sections: readonly Course[];
 }
 
 /** Use case: list the labs by section, each section in learning order. */

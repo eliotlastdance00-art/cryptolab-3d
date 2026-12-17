@@ -125,6 +125,17 @@ main {
   color: var(--muted);
   margin: 0 0 14px;
 }
+.lab-section > .section-goal {
+  color: var(--text);
+  max-width: 70ch;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.lab-section > .section-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
 .lab-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -157,6 +168,15 @@ main {
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.5;
+}
+.lab-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.lab-difficulty {
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 .lab-order {
   color: var(--accent-2);
@@ -220,6 +240,46 @@ main {
   justify-content: space-between;
   align-items: flex-start;
   gap: 16px;
+}
+.lesson-needs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.lesson-needs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lesson-done {
+  margin-left: 6px;
+  color: #bbf7d0;
+}
+.lesson-next {
+  margin-top: 24px;
+  line-height: 1.5;
+}
+.lesson-next h2 {
+  font-size: 1.1rem;
+  margin: 0 0 4px;
+}
+.lesson-next p {
+  max-width: 70ch;
+}
+.lesson-next-link {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  text-decoration: none;
+}
+.lesson-next-link:hover {
+  background: var(--panel);
 }
 .lab-layout {
   display: grid;

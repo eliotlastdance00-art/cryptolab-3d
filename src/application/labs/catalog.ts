@@ -20,16 +20,17 @@ const REGISTRY = [
   MODULAR_LAB,
   HASHING_LAB,
   MERKLE_LAB,
-  ELLIPTIC_LAB,
   POW_LAB,
   CONSENSUS_LAB,
+  ELLIPTIC_LAB,
   ZK_LAB,
   LATTICE_LAB,
 ] as const;
 
 export type LabId = (typeof REGISTRY)[number]['id'];
-export type Lab = LabManifest<LabId>;
+export type Lab = LabManifest<LabId, LabId>;
 
+/** A lab that needs an unknown lab does not compile here. */
 export const LABS: readonly Lab[] = REGISTRY;
 
 const BY_ID = Object.fromEntries(LABS.map((lab) => [lab.id, lab])) as Readonly<Record<LabId, Lab>>;

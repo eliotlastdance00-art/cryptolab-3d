@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import { decodeShareState, encodeShareState, type ProgressRepository } from '@application/index';
 import { MemoryPreferencesRepository } from '../../../tests/fakes/memoryPreferences';
@@ -69,6 +69,39 @@ describe('LabPage', () => {
     fireEvent.click(screen.getByText('to modular'));
     expect(screen.getByRole('button', { name: 'Tamamladym' })).toBeEnabled();
     expect(screen.getByTestId('checkpoint-summary')).toHaveTextContent('0 / 3');
+  });
+
+  it('shows what a lab builds on, with a tick for what is done', () => {
+    renderAt('/lab/elliptic-curves', new MemoryProgressRepository(['hashing']));
+    const needs = within(screen.getByRole('list', { name: 'Öňünden gerek:' }));
+    const [modular, hashing] = needs.getAllByRole('listitem');
+    expect(modular).toHaveTextContent(/^Modul arifmetika$/);
+    expect(hashing).toHaveTextContent('Tamamlandy ✓');
+    expect(within(modular!).getByRole('link')).toHaveAttribute('href', '/lab/modular-arithmetic');
+  });
+
+  it('leads to the next lesson, and says nothing about needs when there are none', () => {
+    renderAt('/lab/modular-arithmetic', memoryRepo());
+    expect(screen.queryByText('Öňünden gerek:')).toBeNull();
+    fireEvent.click(screen.getByRole('link', { name: /^Indiki sapak: SHA-256/ }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('02. SHA-256');
+  });
+
+  it('closes a section with its goal, what is left in it, and the other sections', () => {
+    renderAt('/lab/post-quantum', new MemoryProgressRepository(['modular-arithmetic']));
+    const end = within(screen.getByRole('navigation', { name: 'Bu bölümiň soňky sapagy' }));
+    expect(end.getByText(/^Bölümi gutaranyňyzda/)).toBeInTheDocument();
+    expect(end.getByRole('link', { name: /^Bu bölümde galan sapak: SHA-256/ })).toBeInTheDocument();
+    const others = within(end.getByRole('list', { name: 'Beýleki bölümler:' }));
+    expect(others.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
+      '/lab/counterexample-hunter',
+      '/lab/why-pi-is-constant',
+    ]);
+  });
+
+  it('has nothing left in a section whose only other labs are done', () => {
+    renderAt('/lab/counterexample-hunter', memoryRepo());
+    expect(screen.queryByRole('link', { name: /galan sapak/ })).toBeNull();
   });
 
   it('opens a lab in the state of a shared link', () => {

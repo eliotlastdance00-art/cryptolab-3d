@@ -9,6 +9,7 @@ export const MERKLE_LAB = defineLab({
   status: 'available',
   section: 'cryptography',
   difficulty: 'core',
+  needs: ['hashing'],
   msc: '68P05', // Data structures
   checkpoints: MERKLE_CHECKPOINTS,
   share: {

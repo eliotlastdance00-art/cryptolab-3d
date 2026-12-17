@@ -2,6 +2,7 @@ export * from './labs/Lab';
 export * from './labs/catalog';
 export * from './labs/getLabCatalog';
 export * from './labs/progress';
+export * from './labs/lessons';
 export * from './labs/modular/exploreModular';
 export * from './labs/hashing/exploreHashing';
 export * from './labs/merkle/exploreMerkle';

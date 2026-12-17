@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import type { LatticeSceneProps } from '../../scenes/LatticeScene';
 import type { NoiseClockSceneProps } from '../../scenes/NoiseClockScene';
 import LatticeLab from './LatticeLab';
@@ -21,7 +22,7 @@ vi.mock('../../scenes/NoiseClockScene', () => ({
 
 describe('LatticeLab: lattice', () => {
   it('switches bases without changing the lattice, and LLL repairs a bad one', () => {
-    render(<LatticeLab />);
+    render(<LatticeLab />, { wrapper: MemoryRouter });
     const pointCount = lattice?.points.length;
     expect(screen.getByTestId('det')).toHaveTextContent('30');
     const good = Number(screen.getByTestId('hadamard').textContent);
@@ -39,7 +40,7 @@ describe('LatticeLab: lattice', () => {
   });
 
   it('Babai succeeds with the good basis and re-solves the target on basis change', () => {
-    render(<LatticeLab />);
+    render(<LatticeLab />, { wrapper: MemoryRouter });
     fireEvent.click(screen.getByText('Täze nyşana: iň ýakyn nokady tap'));
     expect(screen.getByTestId('result')).toHaveTextContent('✓ Babai iň ýakyn nokady tapdy');
     expect(lattice?.cvp?.correct).toBe(true);
@@ -58,7 +59,7 @@ describe('LatticeLab: lattice', () => {
 
 describe('LatticeLab: LWE', () => {
   it('encrypts and decrypts a bit, drawing d on the clock', () => {
-    render(<LatticeLab />);
+    render(<LatticeLab />, { wrapper: MemoryRouter });
     fireEvent.click(screen.getByRole('tab', { name: 'LWE' }));
     expect(clock?.d).toBeUndefined();
     fireEvent.click(screen.getByText('bit 0'));
@@ -73,7 +74,7 @@ describe('LatticeLab: LWE', () => {
   });
 
   it('no noise falls to the attack; heavy noise breaks decryption', () => {
-    render(<LatticeLab />);
+    render(<LatticeLab />, { wrapper: MemoryRouter });
     fireEvent.click(screen.getByRole('tab', { name: 'LWE' }));
     fireEvent.change(screen.getByLabelText('Ses'), { target: { value: '0' } });
     fireEvent.click(screen.getByText('Hüjüm: Gauss usuly bilen s-i tap'));

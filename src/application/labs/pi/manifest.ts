@@ -11,6 +11,7 @@ export const PI_LAB = defineLab({
   status: 'available',
   section: 'shapes',
   difficulty: 'core',
+  needs: [],
   msc: '51M25', // Length, area and volume in real or complex geometry
   checkpoints: PI_CHECKPOINTS,
   share: {
