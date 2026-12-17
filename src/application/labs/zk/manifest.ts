@@ -8,6 +8,7 @@ export const ZK_LAB = defineLab({
   status: 'available',
   section: 'cryptography',
   difficulty: 'deep',
+  needs: ['modular-arithmetic'],
   msc: '94A60', // Cryptography
   checkpoints: ZK_CHECKPOINTS,
   share: {

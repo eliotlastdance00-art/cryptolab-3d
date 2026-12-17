@@ -20,10 +20,15 @@
 
 1. `src/domain/<topic>/`: matematika + testler.
 2. `src/application/labs/<topic>/`: use case, `checkpoints.ts` we `manifest.ts` (`defineLab`).
+   `needs`: şu lab haýsy lablaryň düşünjesini ulanýar. `order`: olardan soň; test barlaýar.
 3. `src/application/labs/catalog.ts`: sanawa **bir setir**. Umumy kodda başga üýtgeşme gerek däl.
 4. `src/presentation/labs/<topic>/`: görnüş we `view.ts` (`defineView`). Ol öz-özünden tapylýar.
 5. `tk.json` we `en.json`: `lab.<id>.*` we `checkpoint.<id>.*` sözleri. Ýetmeseler, CI ýykylýar.
-6. `docs/presentations/NN-<topic>.md`: prezentasiýa (Marp).
+6. Bölümiň ilkinji laby bolsa: `section.<id>.goal` sözi we `labs/sectionGoals.ts` setiri.
+7. `docs/presentations/NN-<topic>.md`: prezentasiýa (Marp).
+
+Lab tekstinde beýleki laby belgisi bilen agzamaň («4-nji laboratoriýa»): tertip üýtgäp biler.
+`<LabLink id="…" />` ulanyň.
 
 Täze lab öz use case-ini `@application/labs/<topic>/…` ýolundan göni alyp biler. Labyň `id`-si
 ýoluň, paýlaşylan linkiň we ýatda saklanan ösüşiň bölegi: goýberilenden soň üýtgedilmeýär.

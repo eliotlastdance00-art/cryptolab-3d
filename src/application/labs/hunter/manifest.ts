@@ -9,6 +9,7 @@ export const HUNTER_LAB = defineLab({
   status: 'available',
   section: 'logic',
   difficulty: 'intro',
+  needs: [],
   msc: '97E50', // Reasoning and proving in the mathematics classroom
   checkpoints: HUNTER_CHECKPOINTS,
   share: {

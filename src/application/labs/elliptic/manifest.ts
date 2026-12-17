@@ -5,10 +5,11 @@ import { CURVE_PRESETS, MAX_SCALAR } from './exploreElliptic';
 
 export const ELLIPTIC_LAB = defineLab({
   id: 'elliptic-curves',
-  order: 4,
+  order: 6,
   status: 'available',
   section: 'cryptography',
   difficulty: 'deep',
+  needs: ['modular-arithmetic', 'hashing'],
   msc: '14H52', // Elliptic curves
   checkpoints: ELLIPTIC_CHECKPOINTS,
   share: {

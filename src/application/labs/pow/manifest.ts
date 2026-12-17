@@ -5,10 +5,11 @@ import { MAX_EXPERIMENT_BITS, MAX_MINING_BITS, MIN_BITS } from './explorePow';
 
 export const POW_LAB = defineLab({
   id: 'proof-of-work',
-  order: 5,
+  order: 4,
   status: 'available',
   section: 'cryptography',
   difficulty: 'core',
+  needs: ['hashing'],
   msc: '60E05', // Probability distributions: general theory
   checkpoints: POW_CHECKPOINTS,
   share: {

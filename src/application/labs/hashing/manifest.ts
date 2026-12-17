@@ -9,6 +9,7 @@ export const HASHING_LAB = defineLab({
   status: 'available',
   section: 'cryptography',
   difficulty: 'intro',
+  needs: [],
   msc: '94A60', // Cryptography
   checkpoints: HASHING_CHECKPOINTS,
   share: {

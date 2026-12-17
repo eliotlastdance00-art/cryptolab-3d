@@ -25,6 +25,7 @@ import { HistogramChart } from '../../components/HistogramChart';
 import ChainScene from '../../scenes/ChainScene';
 import HashPyramidScene from '../../scenes/HashPyramidScene';
 import HeaderScene from '../../scenes/HeaderScene';
+import { LabLink } from '../../components/LabLink';
 
 type Mode = 'mine' | 'chain' | 'stats' | 'header';
 const FRAME_BUDGET_MS = 12;
@@ -272,8 +273,8 @@ export default function PowLab() {
                 </div>
                 <p className="muted">
                   Hüjümçi diňe bir blogy däl, ondan soňky ähli bloklary hem gaýtadan mine etmeli.
-                  Mundan başga, tutuş ulgamdan has çalt işlemeli. Indiki laboratoriýa (51% hüjüm) şu
-                  barada.
+                  Mundan başga, tutuş ulgamdan has çalt işlemeli. Bu barada:{' '}
+                  <LabLink id="consensus" />.
                 </p>
               </>
             )}

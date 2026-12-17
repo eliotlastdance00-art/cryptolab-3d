@@ -1,9 +1,10 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   completeLab,
   decodeShareState,
   findLab,
+  getLessonContext,
   message,
   SHARE_PARAM,
   type Lab,
@@ -11,6 +12,7 @@ import {
   type Message,
 } from '@application/index';
 import { useDependencies } from '../app/dependencies';
+import { LessonNeeds, LessonNext } from '../components/LessonLinks';
 import { LAB_VIEWS } from '../labs/registry';
 import { CheckpointPanel } from '../checkpoints/CheckpointPanel';
 import { useI18n } from '../i18n';
@@ -54,7 +56,9 @@ function useLinkLanguage(lang: Language | undefined) {
 
 function LabArticle({ lab, shared }: { lab: Lab; shared: string | null }) {
   const { progress } = useDependencies();
-  const [done, setDone] = useState(() => progress.loadCompleted().has(lab.id));
+  const [completed, setCompleted] = useState(() => progress.loadCompleted());
+  const done = completed.has(lab.id);
+  const lesson = useMemo(() => getLessonContext(lab), [lab]);
   const { t, translate } = useI18n();
   const { initial, notice, lang } = useSharedLink(lab, shared);
   useLinkLanguage(lang);
@@ -78,16 +82,14 @@ function LabArticle({ lab, shared }: { lab: Lab; shared: string | null }) {
               <button
                 className="complete"
                 disabled={done}
-                onClick={() => {
-                  completeLab(progress, lab.id);
-                  setDone(true);
-                }}
+                onClick={() => setCompleted(completeLab(progress, lab.id))}
               >
                 {t(done ? 'labPage.completed' : 'labPage.complete')}
               </button>
             </div>
           )}
         </header>
+        <LessonNeeds needs={lesson.needs} completed={completed} />
         {notice && (
           <p className="notice" role="status">
             {translate(notice)}
@@ -106,6 +108,7 @@ function LabArticle({ lab, shared }: { lab: Lab; shared: string | null }) {
             <p className="notice">{t('labPage.planned')}</p>
           </>
         )}
+        <LessonNext lab={lab} context={lesson} completed={completed} />
       </article>
     </SharedStateProvider>
   );

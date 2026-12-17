@@ -9,6 +9,7 @@ export const MODULAR_LAB = defineLab({
   status: 'available',
   section: 'cryptography',
   difficulty: 'intro',
+  needs: [],
   msc: '11A07', // Congruences; primitive roots; residue systems
   checkpoints: MODULAR_CHECKPOINTS,
   share: {

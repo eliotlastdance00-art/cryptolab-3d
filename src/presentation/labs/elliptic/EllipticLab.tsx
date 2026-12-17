@@ -22,6 +22,7 @@ import { StepThrough } from '../../stepper/StepThrough';
 import { stepLabel } from '../../stepper/stepLabels';
 import { useStepper } from '../../stepper/useStepper';
 import { useI18n } from '../../i18n';
+import { LabLink } from '../../components/LabLink';
 
 type Mode = 'points' | 'add' | 'scalar' | 'ecdsa';
 
@@ -371,7 +372,8 @@ export default function EllipticLab() {
             Bitcoin we Ethereum geleşikleriniň goly secp256k1 egrisinde ECDSA (ýa-da Schnorr) bilen
             çekilýär. Gizlin açar bir san (d), açyk açar bolsa egriniň nokady (d·G). Q-dan d-ni
             tapmak üçin diskret logarifm meselesini çözmeli. Ony diňe ýeterlik uly kwant kompýuteri
-            çözüp biler (8-nji laboratoriýa).
+            çözüp biler (<LabLink id="post-quantum" />
+            ).
           </p>
         </details>
       </aside>
