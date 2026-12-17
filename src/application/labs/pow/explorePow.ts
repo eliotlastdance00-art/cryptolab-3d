@@ -206,7 +206,12 @@ export interface ExperimentView {
 }
 
 /** Use case: mine many independent blocks and compare attempt counts with the geometric law. */
-export function runExperiment(bits: number, trials: number, seed = 0): Result<ExperimentView> {
+export function runExperiment(
+  bits: number,
+  trials: number,
+  seed = 0,
+  report: (share: number) => void = () => undefined,
+): Result<ExperimentView> {
   if (!Number.isInteger(bits) || bits < MIN_BITS || bits > MAX_EXPERIMENT_BITS)
     return fail(`Synag üçin kynlyk ${MIN_BITS}–${MAX_EXPERIMENT_BITS} bit bolmaly.`);
   if (!Number.isInteger(trials) || trials < 10 || trials > MAX_TRIALS)
@@ -215,6 +220,7 @@ export function runExperiment(bits: number, trials: number, seed = 0): Result<Ex
   const attempts: number[] = [];
   for (let i = 0; i < trials; i++) {
     attempts.push(mine(encoder.encode(`synag ${seed}:${i}`), bits, 0, 10_000_000).attempts);
+    report((i + 1) / trials);
   }
   const theoreticalMean = expectedAttempts(bits);
   const BINS = 16;

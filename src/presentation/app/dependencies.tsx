@@ -1,5 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import type {
+  ComputeEngine,
   HashVerifier,
   MiningEngine,
   PreferencesRepository,
@@ -10,7 +11,8 @@ export interface Dependencies {
   readonly progress: ProgressRepository;
   readonly hashVerifier: HashVerifier;
   readonly preferences: PreferencesRepository;
-  /** Created on first use: Web Workers start only when a learner mines. */
+  /** Both are created on first use: Web Workers start only when a learner needs them. */
+  readonly compute: () => ComputeEngine;
   readonly mining: () => MiningEngine;
 }
 

@@ -1766,3 +1766,16 @@ main {
     width: min(100%, 320px);
   }
 }
+
+/* ── Long calculations ────────────────────────────────────────────────── */
+.compute-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.compute-status progress {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}

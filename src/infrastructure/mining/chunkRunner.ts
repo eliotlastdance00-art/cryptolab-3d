@@ -1,52 +1,31 @@
-import { bytesFromHex } from '@domain/bytes';
-import { toHex } from '@domain/hashing';
-import { createHeaderHasher, mineRange, targetBytes, targetFromCompact } from '@domain/pow';
-import type { MiningJob, MiningOutcome, MiningProgress, MiningRun } from '@application/index';
+import type {
+  ChunkResult,
+  MiningJob,
+  MiningOutcome,
+  MiningProgress,
+  MiningRun,
+} from '@application/index';
 
-/** What one executor reports for one chunk of nonces. */
-export interface ChunkResult {
-  readonly start: number;
-  readonly tried: number;
-  readonly found?: { readonly nonce: number; readonly hash: string };
-  readonly bestZeroBits: number;
-  readonly samples: readonly number[];
-}
-
-/** Hashes one chunk somewhere (a Web Worker, or this thread). */
-export type ChunkExecutor = (job: MiningJob, start: number, count: number) => Promise<ChunkResult>;
+/**
+ * Hashes one chunk somewhere (a Web Worker, or this thread). Resolves to
+ * undefined when the chunk was cancelled; rejects when it could not be hashed.
+ */
+export type ChunkExecutor = (
+  job: MiningJob,
+  start: number,
+  count: number,
+) => Promise<ChunkResult | undefined>;
 
 /** ~0.1 s of work per chunk on a laptop core: fine-grained enough to cancel and report. */
 export const CHUNK = 100_000;
-const SAMPLES_PER_CHUNK = 24;
 const PROGRESS_MS = 120;
-
-/** The pure hashing a chunk does, shared by the worker and the inline fallback. */
-export function runChunk(job: MiningJob, start: number, count: number): ChunkResult {
-  const hasher = createHeaderHasher(bytesFromHex(job.headerHex));
-  const target = targetBytes(targetFromCompact(job.bits));
-  const r = mineRange(
-    hasher,
-    target,
-    start,
-    count,
-    Math.max(1, Math.floor(count / SAMPLES_PER_CHUNK)),
-  );
-  return {
-    start,
-    tried: r.tried,
-    ...(r.found && {
-      found: { nonce: r.found.nonce, hash: toHex(r.found.digest.slice().reverse()) },
-    }),
-    bestZeroBits: r.best.zeroBits,
-    samples: r.samples.map((s) => s.zeroBits),
-  };
-}
 
 /**
  * Hands out chunks in ascending nonce order to several executors at once. When
  * one chunk finds a nonce, chunks above it are no longer issued, and the run
  * waits only for in-flight chunks below it, so the result is always the
  * lowest valid nonce, exactly as a single sequential search would report.
+ * A chunk that fails ends the whole run: skipping it could miss the lowest one.
  */
 export function runScheduled(
   job: MiningJob,
@@ -55,6 +34,7 @@ export function runScheduled(
   now: () => number = () => performance.now(),
 ): MiningRun {
   let cancelled = false;
+  let failed = false;
   let next = job.start;
   let tried = 0;
   let bestZeroBits = 0;
@@ -74,7 +54,7 @@ export function runScheduled(
 
   const take = (): { start: number; count: number } | undefined => {
     const limit = found ? found.nonce : job.end;
-    if (cancelled || next >= limit) return undefined;
+    if (cancelled || failed || next >= limit) return undefined;
     const start = next;
     const count = Math.min(CHUNK, limit - start);
     next += count;
@@ -84,7 +64,7 @@ export function runScheduled(
   async function lane(exec: ChunkExecutor) {
     for (let chunk = take(); chunk; chunk = take()) {
       const r = await exec(job, chunk.start, chunk.count);
-      if (cancelled) return;
+      if (cancelled || !r) return;
       tried += r.tried;
       bestZeroBits = Math.max(bestZeroBits, r.bestZeroBits);
       recent.push(...r.samples);
@@ -93,9 +73,19 @@ export function runScheduled(
     }
   }
 
-  const done = Promise.all(executors.map(lane)).then((): MiningOutcome => {
+  const guarded = (exec: ChunkExecutor) =>
+    lane(exec).catch(() => {
+      failed = true;
+    });
+
+  const done = Promise.all(executors.map(guarded)).then((): MiningOutcome => {
     report(true);
-    return { ...(found && !cancelled && { found }), tried, elapsedMs: now() - began };
+    return {
+      ...(found && !cancelled && !failed && { found }),
+      ...(failed && !cancelled && { failed }),
+      tried,
+      elapsedMs: now() - began,
+    };
   });
 
   return {

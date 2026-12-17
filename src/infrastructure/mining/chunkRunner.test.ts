@@ -1,6 +1,14 @@
-import { GENESIS, genesisMiningJob, type MiningJob } from '@application/index';
-import { CHUNK, runChunk, runScheduled, type ChunkExecutor, type ChunkResult } from './chunkRunner';
-import { InlineMiningEngine } from './WorkerMiningEngine';
+import {
+  GENESIS,
+  genesisMiningJob,
+  mineChunk,
+  type ChunkResult,
+  type MiningJob,
+} from '@application/index';
+import { FakeComputeEngine } from '../../../tests/fakes/fakeCompute';
+import { InlineComputeEngine } from '../compute/InlineComputeEngine';
+import { ChunkedMiningEngine } from './ChunkedMiningEngine';
+import { CHUNK, runScheduled, type ChunkExecutor } from './chunkRunner';
 
 const near = (before: number, after: number): MiningJob => ({
   headerHex: GENESIS.headerHex,
@@ -9,9 +17,9 @@ const near = (before: number, after: number): MiningJob => ({
   end: GENESIS.nonce + after,
 });
 
-describe('runChunk', () => {
+describe('mineChunk', () => {
   it('finds the genesis nonce and its hash', () => {
-    const r = runChunk(near(10, 10), GENESIS.nonce - 10, 20);
+    const r = mineChunk(near(10, 10), GENESIS.nonce - 10, 20);
     expect(r.found).toEqual({ nonce: GENESIS.nonce, hash: GENESIS.hash });
     expect(r.tried).toBe(11);
     expect(r.bestZeroBits).toBe(43);
@@ -22,7 +30,7 @@ describe('runScheduled', () => {
   /**
    * Knows where the genesis nonce is instead of hashing to it: these tests are
    * about which chunks run and which find wins. Real hashing is tested above
-   * and in InlineMiningEngine; some 200,000 hashes here timed out on slow CI runs.
+   * and in ChunkedMiningEngine; some 200,000 hashes here timed out on slow CI runs.
    */
   function pretendChunk(start: number, count: number): ChunkResult {
     const hit = GENESIS.nonce >= start && GENESIS.nonce < start + count;
@@ -101,10 +109,40 @@ describe('runScheduled', () => {
   });
 });
 
-describe('InlineMiningEngine', () => {
+describe('ChunkedMiningEngine', () => {
+  it('says the search failed instead of "not found" when a chunk cannot be hashed', async () => {
+    const run = new ChunkedMiningEngine(new FakeComputeEngine('fail')).start(
+      near(5, 5),
+      () => undefined,
+    );
+    expect(await run.done).toMatchObject({ failed: true, tried: 0 });
+  });
+
+  it('cancelling ends every chunk that is still being hashed', async () => {
+    const compute = new FakeComputeEngine('hold');
+    const run = new ChunkedMiningEngine(compute).start(near(5 * CHUNK, 1), () => undefined);
+    expect(compute.jobs).toHaveLength(compute.parallelism);
+    run.cancel();
+    expect(compute.jobs.every((job) => job.outcome?.kind === 'cancelled')).toBe(true);
+    const outcome = await run.done;
+    expect(outcome.found).toBeUndefined();
+    expect(outcome.failed).toBeUndefined();
+  });
+
+  it('one failed chunk stops the others', async () => {
+    const compute = new FakeComputeEngine('hold');
+    const run = new ChunkedMiningEngine(compute).start(near(5 * CHUNK, 1), () => undefined);
+    compute.jobs[0]?.settle({ kind: 'failed' });
+    expect((await run.done).failed).toBe(true);
+    expect(compute.jobs).toHaveLength(compute.parallelism);
+  });
+
   it('witnesses the genesis hash from the smallest story reach', async () => {
     const job = { ...genesisMiningJob(1_000_000), start: GENESIS.nonce - 3000 };
-    const outcome = await new InlineMiningEngine().start(job, () => undefined).done;
+    const outcome = await new ChunkedMiningEngine(new InlineComputeEngine()).start(
+      job,
+      () => undefined,
+    ).done;
     expect(outcome.found?.hash).toBe(GENESIS.hash);
   });
 });

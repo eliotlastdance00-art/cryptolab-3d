@@ -194,6 +194,11 @@ export function MinePanel({
           {t('story.genesis.mine.workers', { workers: parallelism })}
         </span>
       </div>
+      {status === 'failed' && (
+        <p className="error" role="alert">
+          {t('compute.failed')}
+        </p>
+      )}
 
       {progress && (
         <dl className="story-stats" aria-live="off">
