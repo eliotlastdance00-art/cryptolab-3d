@@ -12,20 +12,19 @@ import {
   MAX_MINING_BITS,
   MIN_BITS,
   remineBlock,
+  runExperiment,
   startMining,
   validateChain,
   type ChainBlock,
+  type ExperimentView,
   type MiningState,
 } from '@application/index';
-import { ComputeStatus } from '../../compute/ComputeStatus';
-import { useCompute } from '../../compute/useCompute';
 import { useSharedParams, useShareSnapshot } from '../../share/SharedState';
 import { ByteInspector } from '../../components/ByteInspector';
 import { HistogramChart } from '../../components/HistogramChart';
 import ChainScene from '../../scenes/ChainScene';
 import HashPyramidScene from '../../scenes/HashPyramidScene';
 import HeaderScene from '../../scenes/HeaderScene';
-import { LabLink } from '../../components/LabLink';
 
 type Mode = 'mine' | 'chain' | 'stats' | 'header';
 const FRAME_BUDGET_MS = 12;
@@ -104,8 +103,7 @@ export default function PowLab() {
   const validated = useMemo(() => validateChain(chain), [chain]);
 
   const [expBits, setExpBits] = useState(() => shared.get('expBits', 6));
-  const experimentJob = useCompute('pow-experiment');
-  const experiment = experimentJob.value?.ok ? experimentJob.value.value : undefined;
+  const [experiment, setExperiment] = useState<ExperimentView | null>(null);
   const [seed, setSeed] = useState(0);
 
   const restart = (nextData: string, nextBits: number) => {
@@ -273,8 +271,8 @@ export default function PowLab() {
                 </div>
                 <p className="muted">
                   Hüjümçi diňe bir blogy däl, ondan soňky ähli bloklary hem gaýtadan mine etmeli.
-                  Mundan başga, tutuş ulgamdan has çalt işlemeli. Bu barada:{' '}
-                  <LabLink id="consensus" />.
+                  Mundan başga, tutuş ulgamdan has çalt işlemeli. Indiki laboratoriýa (51% hüjüm) şu
+                  barada.
                 </p>
               </>
             )}
@@ -298,20 +296,14 @@ export default function PowLab() {
             </label>
             <button
               className="tab"
-              aria-disabled={experimentJob.status === 'running'}
               onClick={() => {
-                if (experimentJob.status === 'running') return;
-                experimentJob.start({ bits: expBits, trials: 300, seed });
+                const r = runExperiment(expBits, 300, seed);
                 setSeed(seed + 1);
+                if (r.ok) setExperiment(r.value);
               }}
             >
               300 blok mine et
             </button>
-            <ComputeStatus
-              status={experimentJob.status}
-              {...(experimentJob.share !== undefined && { share: experimentJob.share })}
-              onStop={experimentJob.stop}
-            />
             {experiment && (
               <>
                 <p className="formula" data-testid="result">

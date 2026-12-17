@@ -9,9 +9,7 @@ export interface Translator {
   /** A key built at run time (a use-case Message, a trace label); unknown keys show as-is. */
   readonly translate: (message: Message) => string;
   /** A number in the language's format (grouping, decimal mark). */
-  readonly formatNumber: (n: number | bigint) => string;
-  /** A measured number with a fixed count of decimals, so it does not jump while it changes. */
-  readonly formatDecimal: (n: number, digits: number) => string;
+  readonly formatNumber: (n: number) => string;
 }
 
 function createTranslator(language: Language): Translator {
@@ -21,13 +19,11 @@ function createTranslator(language: Language): Translator {
     return template === undefined ? key : formatMessage(language, template, params);
   };
   const { number } = localeFormats(language);
-  const decimalMark = number.format(1.5).replace(/\d/g, '');
   return {
     language,
     t: render,
     translate: (m) => render(m.key, m.params),
     formatNumber: (n) => number.format(n),
-    formatDecimal: (n, digits) => n.toFixed(digits).replace('.', decimalMark),
   };
 }
 

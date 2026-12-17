@@ -1,5 +1,5 @@
 import type { Answer } from '../checkpoints/Checkpoint';
-import type { LabId } from '../labs/catalog';
+import type { LabId } from '../labs/Lab';
 
 /** A locked checkpoint answer, or a met challenge (answer null). */
 export interface Attempt {

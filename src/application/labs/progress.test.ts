@@ -1,5 +1,6 @@
 import { MemoryProgressRepository } from '../../../tests/fakes/memoryProgress';
-import { labById, type LabId } from './catalog';
+import type { LabId } from './Lab';
+import { LABS } from './catalog';
 import { completeLab, summarizeProgress } from './progress';
 
 describe('completeLab', () => {
@@ -13,9 +14,8 @@ describe('completeLab', () => {
 
 describe('summarizeProgress', () => {
   it('computes completed count and percentage', () => {
-    const labs = (['hashing', 'merkle-tree', 'consensus'] as const).map(labById);
-    const s = summarizeProgress(new Set<LabId>(['hashing', 'zero-knowledge']), labs);
-    expect(s).toEqual({ completed: 1, total: 3, percent: 33 });
+    const s = summarizeProgress(new Set<LabId>(['hashing', 'merkle-tree']), LABS);
+    expect(s).toEqual({ completed: 2, total: 8, percent: 25 });
   });
 
   it('handles an empty catalog', () => {

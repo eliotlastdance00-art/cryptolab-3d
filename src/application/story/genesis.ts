@@ -3,8 +3,7 @@ import { toHex } from '@domain/hashing';
 import { createHeaderHasher, displayZeroBits, targetFromCompact, targetHex } from '@domain/pow';
 import { readPushes } from '@domain/script';
 import type { MiningJob } from '../ports/MiningEngine';
-import type { Source } from '../shared/Source';
-import { sceneAt, SOURCES, type ChapterScene } from './chapter';
+import { sceneAt, SOURCES, type ChapterScene, type Source } from './chapter';
 
 /**
  * Chapter 1 of the Bitcoin journey: the genesis block, 3 January 2009.

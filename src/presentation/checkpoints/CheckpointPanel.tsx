@@ -12,12 +12,9 @@ import {
 import { useDependencies } from '../app/dependencies';
 import { useI18n, type Translator } from '../i18n';
 
-const show = ({ t, translate, formatNumber }: Translator, cp: Checkpoint, a: Answer): string => {
+const show = ({ t, formatNumber }: Translator, cp: Checkpoint, a: Answer): string => {
   if (cp.kind === 'bool') return t(a ? 'checkpoint.yes' : 'checkpoint.no');
-  if (cp.kind === 'choice') {
-    const choice = cp.choices.find((c) => c.id === a);
-    return choice ? translate(choice.label) : String(a);
-  }
+  if (cp.kind === 'choice') return cp.choices.find((c) => c.id === a)?.label ?? String(a);
   return typeof a === 'number' ? formatNumber(a) : String(a);
 };
 
@@ -39,7 +36,7 @@ function AnswerInput({
   value: string;
   onChange: (v: string) => void;
 }) {
-  const { t, translate } = useI18n();
+  const { t } = useI18n();
   if (cp.kind === 'number')
     return (
       <input
@@ -57,7 +54,7 @@ function AnswerInput({
           { id: 'true', label: t('checkpoint.yes') },
           { id: 'false', label: t('checkpoint.no') },
         ]
-      : cp.choices.map((c) => ({ id: c.id, label: translate(c.label) }));
+      : cp.choices;
   return (
     <div className="checkpoint-options">
       {options.map((o) => (
@@ -85,7 +82,7 @@ function CheckpointItem({
 }) {
   const { checkpoint: cp, attempt } = view;
   const i18n = useI18n();
-  const { t, translate } = i18n;
+  const { t } = i18n;
   const [raw, setRaw] = useState('');
   const answer = parse(cp, raw);
 
@@ -102,7 +99,7 @@ function CheckpointItem({
     >
       <form onSubmit={submit}>
         <fieldset disabled={attempt !== undefined}>
-          <legend>{translate(cp.prompt)}</legend>
+          <legend>{cp.prompt}</legend>
           {!attempt && (
             <>
               <AnswerInput cp={cp} value={raw} onChange={setRaw} />
@@ -121,7 +118,7 @@ function CheckpointItem({
               {t('checkpoint.yourAnswer')} {show(i18n, cp, attempt.answer)} ·{' '}
               {t('checkpoint.truth')} <strong>{show(i18n, cp, attempt.truth)}</strong>
             </p>
-            <p className="muted">{translate(attempt.explanation)}</p>
+            <p className="muted">{attempt.explanation}</p>
           </div>
         )}
       </div>

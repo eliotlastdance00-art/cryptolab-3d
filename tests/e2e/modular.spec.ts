@@ -16,7 +16,5 @@ test('modular arithmetic lab: reduce, power stepping, inverse, completion', asyn
 
   await page.getByRole('button', { name: 'Tamamladym' }).click();
   await page.goto('/');
-  const cards = page.getByTestId('lab-card');
-  await expect(cards.first()).toBeVisible();
-  await expect(page.getByTestId('progress')).toContainText(`1/${await cards.count()} `);
+  await expect(page.getByTestId('progress')).toContainText('1/8');
 });

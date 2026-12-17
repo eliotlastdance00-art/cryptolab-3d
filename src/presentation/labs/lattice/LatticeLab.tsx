@@ -22,7 +22,6 @@ import {
 import { useSharedParams, useShareSnapshot } from '../../share/SharedState';
 import LatticeScene, { BASIS_COLORS } from '../../scenes/LatticeScene';
 import NoiseClockScene from '../../scenes/NoiseClockScene';
-import { LabLink } from '../../components/LabLink';
 
 type Mode = 'lattice' | 'lwe';
 const fmtVec = (v: readonly number[]) =>
@@ -257,11 +256,11 @@ export default function LatticeLab() {
               <summary>Shor näme üçin ECDSA-ny döwýär, LWE-ni däl?</summary>
               <p>
                 Shor algoritmi kwant kompýuterinde <strong>periody</strong> tapýar. Diskret logarifm
-                (ECDSA, <LabLink id="elliptic-curves" />) we faktorlara dagytmak (RSA) periody
-                tapmaga getirilýär, şonuň üçin olar polinomial wagtda döwülýär. LWE we gözenek
-                meseleleri üçin şeýle gurluş tapylmady. Belli kwant algoritmleri olara diňe kiçi
-                tizlenme berýär. NIST 2024-nji ýylda LWE esasly <strong>ML-KEM</strong> (Kyber, FIPS
-                203) we <strong>ML-DSA</strong> (Dilithium, FIPS 204) standartlaryny kabul etdi.
+                (ECDSA, 4-nji laboratoriýa) we faktorlara dagytmak (RSA) periody tapmaga getirilýär,
+                şonuň üçin olar polinomial wagtda döwülýär. LWE we gözenek meseleleri üçin şeýle
+                gurluş tapylmady. Belli kwant algoritmleri olara diňe kiçi tizlenme berýär. NIST
+                2024-nji ýylda LWE esasly <strong>ML-KEM</strong> (Kyber, FIPS 203) we{' '}
+                <strong>ML-DSA</strong> (Dilithium, FIPS 204) standartlaryny kabul etdi.
               </p>
             </details>
           </section>

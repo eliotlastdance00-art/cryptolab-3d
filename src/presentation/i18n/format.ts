@@ -135,7 +135,7 @@ export function messageArguments(template: string): ReadonlySet<string> {
 }
 
 interface NumberFormatter {
-  format(n: number | bigint): string;
+  format(n: number): string;
 }
 
 interface LocaleFormats {
@@ -195,10 +195,8 @@ export function formatMessage(locale: string, template: string, params: MessageP
         const value = params[n.name];
         if (value === undefined) return `{${n.name}}`;
         if (n.kind === 'arg') return String(value);
-        // A bigint stays exact: Number() would round past 2⁵³.
-        if (n.kind === 'number')
-          return number.format(typeof value === 'bigint' ? value : Number(value));
         const num = Number(value);
+        if (n.kind === 'number') return number.format(num);
         const branch = n.options[`=${num}`] ?? n.options[plural.select(num)] ?? n.options.other;
         return render(branch ?? [], num);
       })

@@ -1,5 +1,5 @@
 import type { ProgressRepository } from '../ports/ProgressRepository';
-import type { Lab, LabId } from './catalog';
+import type { Lab, LabId } from './Lab';
 
 export interface ProgressSummary {
   readonly completed: number;

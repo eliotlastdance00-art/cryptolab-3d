@@ -22,8 +22,6 @@ export interface MiningProgress {
 export interface MiningOutcome {
   /** The lowest nonce in the range whose hash meets the target, if any. */
   readonly found?: { readonly nonce: number; readonly hash: string };
-  /** The search broke off: "not found" would be a wrong conclusion. */
-  readonly failed?: boolean;
   readonly tried: number;
   readonly elapsedMs: number;
 }

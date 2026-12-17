@@ -1,28 +1,23 @@
-import { LABS, type Lab } from './catalog';
-import { SECTIONS, type Section } from './Lab';
-
-/** A section read as a short course: its labs are the lessons, in learning order. */
-export interface Course {
-  readonly id: Section;
-  readonly labs: readonly Lab[];
-}
+import type { Lab, LabId, Phase } from './Lab';
+import { LABS } from './catalog';
 
 export interface LabCatalog {
-  /** Every lab, in page order. */
   readonly labs: readonly Lab[];
-  /** Sections that have labs, in page order; an empty section is not shown. */
-  readonly sections: readonly Course[];
+  readonly byPhase: ReadonlyMap<Phase, readonly Lab[]>;
 }
 
-/** Use case: list the labs by section, each section in learning order. */
+/** Use case: list labs in learning order, grouped by delivery phase. */
 export function getLabCatalog(source: readonly Lab[] = LABS): LabCatalog {
-  const sections = SECTIONS.map((id) => ({
-    id,
-    labs: source.filter((lab) => lab.section === id).sort((a, b) => a.order - b.order),
-  })).filter((section) => section.labs.length > 0);
-  return { labs: sections.flatMap((section) => section.labs), sections };
+  const labs = [...source].sort((a, b) => a.order - b.order);
+  const byPhase = new Map<Phase, Lab[]>();
+  for (const lab of labs) {
+    const group = byPhase.get(lab.phase) ?? [];
+    group.push(lab);
+    byPhase.set(lab.phase, group);
+  }
+  return { labs, byPhase };
 }
 
 export function findLab(id: string, source: readonly Lab[] = LABS): Lab | undefined {
-  return source.find((lab) => lab.id === id);
+  return source.find((lab) => lab.id === (id as LabId));
 }

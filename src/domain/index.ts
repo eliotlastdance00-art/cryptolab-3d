@@ -12,7 +12,3 @@ export * from './lattice';
 export * from './bytes';
 export * from './script';
 export * from './network';
-export * from './logic';
-export * from './numbers';
-export * from './counting';
-export * from './geometry';

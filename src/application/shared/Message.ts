@@ -4,7 +4,7 @@
  * Values are passed through as-is (hex, identifiers) unless the message
  * itself asks for a number format.
  */
-export type MessageParams = Readonly<Record<string, string | number | bigint>>;
+export type MessageParams = Readonly<Record<string, string | number>>;
 
 export interface Message {
   readonly key: string;
