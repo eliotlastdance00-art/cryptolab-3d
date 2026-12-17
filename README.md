@@ -44,6 +44,14 @@ Most blockchain demos only show "blocks linking together". They never explain th
 
 Five claims that look true. Predict, try to break them, let the computer search, then decide: proved, or only checked? One of them survives every number below 12,055,735,790,331,359,447,442,538,767.
 
+### Shapes and space
+
+| Lab                                                                                                | Mathematics                                              | Status      |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------- |
+| [Why is π constant?](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/why-pi-is-constant) | similarity, length of a curve, proof, spherical geometry | ✅ **Live** |
+
+Measure circles of any size, find a shape that is not a circle but still gives π, put the steps of the proof in order, then draw the circle on a sphere and watch π disappear.
+
 ### Cryptography
 
 | #   | Lab                                                                                                     | Mathematics                             | Status      |

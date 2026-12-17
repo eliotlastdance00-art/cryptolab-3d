@@ -9,6 +9,7 @@ test('home page lists all labs and navigates to a lab', async ({ page }) => {
   await expect(page.getByTestId('progress')).toContainText(`0/${await cards.count()}`);
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([
     'Logika we subut',
+    'Şekil we giňişlik',
     'Kriptografiýa',
   ]);
   await cards.first().click();

@@ -130,7 +130,7 @@ function HuntSteps({ claim, attempt, onChange }: StepProps) {
 
   return (
     <>
-      <fieldset className="hunter-choices">
+      <fieldset className="choices">
         <legend>{t('hunter.predict.ask')}</legend>
         {PREDICTIONS.map((p) => (
           <label key={p}>
@@ -227,7 +227,7 @@ function Conclusion({ claim, attempt, onChange }: StepProps) {
   return (
     <>
       {(asksVerdict(hunt) || hunt.verdict) && (
-        <fieldset className="hunter-choices">
+        <fieldset className="choices">
           <legend>{t('hunter.verdict.ask')}</legend>
           {VERDICTS.map((v) => (
             <label key={v}>
