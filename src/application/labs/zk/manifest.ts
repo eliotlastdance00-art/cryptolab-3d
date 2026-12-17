@@ -5,7 +5,6 @@ import { ZK_CHECKPOINTS } from './checkpoints';
 export const ZK_LAB = defineLab({
   id: 'zero-knowledge',
   order: 7,
-  phase: 2,
   status: 'available',
   section: 'cryptography',
   difficulty: 'deep',

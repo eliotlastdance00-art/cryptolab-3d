@@ -6,7 +6,6 @@ import { MAX_MESSAGE_LENGTH } from './exploreHashing';
 export const HASHING_LAB = defineLab({
   id: 'hashing',
   order: 2,
-  phase: 1,
   status: 'available',
   section: 'cryptography',
   difficulty: 'intro',

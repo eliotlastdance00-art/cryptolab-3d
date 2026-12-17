@@ -6,7 +6,6 @@ import { CURVE_PRESETS, MAX_SCALAR } from './exploreElliptic';
 export const ELLIPTIC_LAB = defineLab({
   id: 'elliptic-curves',
   order: 4,
-  phase: 1,
   status: 'available',
   section: 'cryptography',
   difficulty: 'deep',

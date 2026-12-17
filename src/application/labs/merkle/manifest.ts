@@ -6,7 +6,6 @@ import { MAX_TRANSACTION_LENGTH, MAX_TRANSACTIONS } from './exploreMerkle';
 export const MERKLE_LAB = defineLab({
   id: 'merkle-tree',
   order: 3,
-  phase: 1,
   status: 'available',
   section: 'cryptography',
   difficulty: 'core',

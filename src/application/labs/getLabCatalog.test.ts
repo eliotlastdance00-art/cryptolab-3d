@@ -9,18 +9,21 @@ const lab = (over: Partial<Lab>): Lab => ({
 });
 
 describe('getLabCatalog', () => {
-  it('sorts labs by learning order', () => {
-    const { labs } = getLabCatalog([lab({ id: 'consensus', order: 2 }), lab({ order: 1 })]);
-    expect(labs.map((l) => l.order)).toEqual([1, 2]);
+  const second = lab({ id: 'consensus', order: 2 });
+  const first = lab({ order: 1 });
+  const logic = lab({ id: 'counterexample-hunter', section: 'logic', order: 1 });
+
+  it('groups labs by section in page order, and hides empty sections', () => {
+    const { sections, labs } = getLabCatalog([second, first, logic]);
+    expect(sections).toEqual([
+      { id: 'logic', labs: [logic] },
+      { id: 'cryptography', labs: [first, second] },
+    ]);
+    expect(labs).toEqual([logic, first, second]);
   });
 
-  it('groups labs by phase', () => {
-    const { byPhase } = getLabCatalog([
-      lab({ phase: 1, order: 1 }),
-      lab({ id: 'consensus', phase: 2, order: 2 }),
-    ]);
-    expect(byPhase.get(1)).toHaveLength(1);
-    expect(byPhase.get(2)?.[0]?.id).toBe('consensus');
+  it('loses no lab of the real catalog', () => {
+    expect(getLabCatalog().labs).toHaveLength(LABS.length);
   });
 
   it('gives every lab a well-formed MSC2020 code and unique question ids', () => {
@@ -30,9 +33,13 @@ describe('getLabCatalog', () => {
     }
   });
 
-  it('has a unique id and order for every lab in the real catalog', () => {
+  it('has unique ids, and numbers the labs of each section 1, 2, 3, …', () => {
     expect(new Set(LABS.map((l) => l.id)).size).toBe(LABS.length);
-    expect(new Set(LABS.map((l) => l.order)).size).toBe(LABS.length);
+    for (const { id, labs } of getLabCatalog().sections)
+      expect(
+        labs.map((l) => l.order),
+        id,
+      ).toEqual(labs.map((_, i) => i + 1));
   });
 });
 

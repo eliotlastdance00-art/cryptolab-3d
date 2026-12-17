@@ -4,6 +4,7 @@ import { MERKLE_LAB } from './merkle/manifest';
 import { ELLIPTIC_LAB } from './elliptic/manifest';
 import { POW_LAB } from './pow/manifest';
 import { CONSENSUS_LAB } from './consensus/manifest';
+import { HUNTER_LAB } from './hunter/manifest';
 import { ZK_LAB } from './zk/manifest';
 import { LATTICE_LAB } from './lattice/manifest';
 import type { LabManifest } from './Lab';
@@ -13,6 +14,7 @@ import type { LabManifest } from './Lab';
  * link, view, words) is looked up by its id, so no other shared file changes.
  */
 const REGISTRY = [
+  HUNTER_LAB,
   MODULAR_LAB,
   HASHING_LAB,
   MERKLE_LAB,

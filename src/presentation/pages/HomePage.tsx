@@ -49,9 +49,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {[...catalog.byPhase].map(([phase, labs]) => (
-        <section key={phase} className="phase">
-          <h2>{t(`home.phase.${phase}`)}</h2>
+      {catalog.sections.map(({ id, labs }) => (
+        <section key={id} className="lab-section" aria-labelledby={`section-${id}`}>
+          <h2 id={`section-${id}`}>{t(`section.${id}.title`)}</h2>
+          <p>{t(`section.${id}.question`)}</p>
           <div className="lab-grid">
             {labs.map((lab) => (
               <LabCard key={lab.id} lab={lab} done={completed.has(lab.id)} />

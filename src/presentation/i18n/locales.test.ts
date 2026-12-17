@@ -70,7 +70,7 @@ describe('locales', () => {
         `lab.${lab.id}.topic`,
         `lab.${lab.id}.summary`,
         `lab.status.${lab.status}`,
-        `home.phase.${lab.phase}`,
+        `section.${lab.section}.title`,
       ])
         expect(tk, key).toHaveProperty([key]);
   });

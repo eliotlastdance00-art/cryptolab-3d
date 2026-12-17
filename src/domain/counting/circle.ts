@@ -17,3 +17,16 @@ export function chordRegions(points: number): number {
     }
   return 1 + chords + crossings;
 }
+
+/**
+ * n points on the unit circle, unevenly spaced so that no three chords meet in
+ * one inner point. Evenly spaced ones would lie: a regular hexagon has 30
+ * regions, not 31. Good for drawing up to MAX_DRAWN_POINTS.
+ */
+export const MAX_DRAWN_POINTS = 10;
+export function spreadPoints(n: number): readonly (readonly [x: number, y: number])[] {
+  return Array.from({ length: n }, (_, i) => {
+    const angle = (2 * Math.PI * (i + 0.3 * Math.sin(3 * i + 1))) / n;
+    return [Math.cos(angle), Math.sin(angle)] as const;
+  });
+}
