@@ -1,5 +1,5 @@
-# Regenerates tests/fixtures/{euler-polynomial,circle-regions}.json: an independent
-# check of src/domain/{numbers,counting}. SymPy is never part of the app.
+# Regenerates tests/fixtures/{euler-polynomial,circle-regions,pi-ratios}.json: an
+# independent check of src/domain/{numbers,counting,geometry}. SymPy is never part of the app.
 # Usage, in a throwaway environment:
 #   python3 -m venv /tmp/v && /tmp/v/bin/pip install sympy==1.14.0
 #   /tmp/v/bin/python scripts/make_claim_fixtures.py tests/fixtures
@@ -7,7 +7,7 @@ import json, sys
 from itertools import combinations
 from pathlib import Path
 import sympy
-from sympy import Rational, factorint, isprime
+from sympy import N, Rational, elliptic_e, factorint, isprime, pi, sin, sqrt
 
 OUT = Path(sys.argv[1])
 
@@ -60,3 +60,17 @@ def regions(n):
 write("circle-regions", "https://oeis.org/A000127", [
     {"points": n, "regions": r, "verified": "spec"}
     for n in range(1, 11) if (r := int(regions(n))) == A000127[n-1] or sys.exit(f"mismatch at {n}: {r}")])
+
+# ---- Length around / greatest width. Exact values in SymPy, then 15 digits. ----
+def ratio_row(kind, at, exact): return {"kind": kind, "at": at, "ratio": float(N(exact, 17))}
+rows = [ratio_row("circle", 100, pi), ratio_row("square", 100, 2 * sqrt(2)), ratio_row("triangle", 100, 3),
+        # three arcs of 60 degrees and radius = width
+        ratio_row("reuleaux", 100, 3 * pi / 3)]
+# An ellipse with half-axes 1 and b is 4 E(1 - b^2) long and 2 wide.
+rows += [ratio_row("ellipse", p, 2 * elliptic_e(1 - Rational(p, 100)**2)) for p in (5, 25, 50, 75, 95)]
+rows += [ratio_row("polygon", n, n * sin(pi / n)) for n in (6, 12, 24, 48, 96, 6144)]
+rows += [ratio_row("sphere", d, 180 * sin(pi * d / 180) / d) for d in (1, 30, 60, 90, 120, 180)]
+A000796 = "3.14159265358979323846"
+assert str(N(pi, 30)).startswith(A000796)
+rows[0]["verified"] = "spec"
+write("pi-ratios", "https://oeis.org/A000796", rows)

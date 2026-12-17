@@ -1574,33 +1574,35 @@ main {
   grid-area: conclusion;
   align-self: start;
 }
-.hunter-statement {
+.hunter-statement,
+.pi-panel h2 {
   margin: 4px 0 0;
   font-size: 1.25rem;
   line-height: 1.4;
 }
-.hunter-choices {
+.choices {
   border: 0;
   margin: 0;
   padding: 0;
   display: grid;
   gap: 2px;
 }
-.hunter-choices legend,
-.hunter-try h3 {
+.choices legend,
+.hunter-try h3,
+.proof h3 {
   margin: 0 0 6px;
   padding: 0;
   font-size: 1rem;
   font-weight: 600;
 }
-.hunter-choices label {
+.choices label {
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 32px;
   cursor: pointer;
 }
-.hunter-choices input {
+.choices input {
   accent-color: var(--accent);
 }
 .hunter-try {
@@ -1659,7 +1661,8 @@ main {
 .hunter-trials button[aria-pressed='true'] {
   border-color: currentcolor;
 }
-.hunter .is-right {
+.hunter .is-right,
+.pi-panel .is-right {
   color: var(--accent);
 }
 .hunter-truth {
@@ -1682,6 +1685,9 @@ main {
 }
 .hunter-case {
   grid-area: case;
+}
+.hunter-case,
+.lab-figure {
   margin: 0;
   min-width: 0;
   min-height: 560px;
@@ -1698,7 +1704,8 @@ main {
   border-radius: 12px;
   background: var(--panel);
 }
-.hunter-case figcaption {
+.hunter-case figcaption,
+.lab-figure figcaption {
   max-width: 34rem;
   text-align: center;
   line-height: 1.5;
@@ -1758,7 +1765,8 @@ main {
   .hunter {
     grid-template: 'steps' 'case' 'conclusion' / minmax(0, 1fr);
   }
-  .hunter-case {
+  .hunter-case,
+  .lab-figure {
     position: static;
     min-height: 0;
   }
@@ -1778,4 +1786,122 @@ main {
   flex: 1;
   min-width: 0;
   accent-color: var(--accent);
+}
+
+/* ── Why is π constant? ───────────────────────────────────────────────── */
+.pic-edge {
+  stroke-width: 2.5;
+}
+.pic-span {
+  stroke: #fbbf24;
+  stroke-width: 2.5;
+}
+.pic-rope {
+  stroke: var(--accent);
+  stroke-width: 9;
+}
+.pic-rope.is-odd {
+  stroke: #2f8f86;
+}
+.pic-polygon {
+  fill: rgb(129 140 248 / 0.22);
+  stroke: var(--accent-2);
+  stroke-width: 2;
+}
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin: 0;
+  text-align: center;
+}
+.readout dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.readout dd {
+  margin: 0;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+.readout .is-main dd {
+  color: var(--accent);
+  font-weight: 700;
+}
+.surface-scene {
+  width: 100%;
+  height: 400px;
+}
+
+/* ── Proof builder ────────────────────────────────────────────────────── */
+.proof {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.proof-lines,
+.proof-pool {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.45;
+}
+.proof-lines {
+  counter-reset: line;
+}
+.proof-lines li {
+  counter-increment: line;
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+}
+.proof-lines li::before {
+  content: counter(line) '.';
+  color: var(--accent);
+  font-weight: 700;
+}
+.proof-lines li.is-broken {
+  color: #fca5a5;
+}
+.proof-reason {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.proof-moves {
+  display: flex;
+  gap: 4px;
+}
+.proof-moves button,
+.proof-pool button {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+.proof-moves button {
+  min-width: 30px;
+  min-height: 30px;
+}
+.proof-moves button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.proof-pool button {
+  width: 100%;
+  padding: 8px 10px;
+  text-align: left;
+}
+.proof-pool button:hover {
+  border-color: var(--accent);
+}
+.proof-verdict:empty {
+  display: none;
 }
