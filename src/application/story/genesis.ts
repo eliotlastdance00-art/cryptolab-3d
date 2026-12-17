@@ -3,38 +3,25 @@ import { toHex } from '@domain/hashing';
 import { createHeaderHasher, displayZeroBits, targetFromCompact, targetHex } from '@domain/pow';
 import { readPushes } from '@domain/script';
 import type { MiningJob } from '../ports/MiningEngine';
+import { sceneAt, SOURCES, type ChapterScene, type Source } from './chapter';
 
 /**
  * Chapter 1 of the Bitcoin journey: the genesis block, 3 January 2009.
  * Everything here is real and sourced; the words live in the locale files
  * under `story.genesis.<scene>.*`, so this module stays language-free.
  */
-export interface Source {
-  readonly label: string;
-  readonly url: string;
-}
-
 export type GenesisSceneId = 'letter' | 'headline' | 'assemble' | 'mine' | 'witness';
 
 /** What the learner does in a scene (the story waits for it, but never blocks Next). */
 export type SceneAction = 'open-letter' | 'decode' | 'assemble' | 'mine' | 'none';
 
-export interface StoryScene {
-  readonly id: GenesisSceneId;
-  /** The moment the scene shows, as ISO-8601 UTC. */
-  readonly at: string;
-  readonly action: SceneAction;
-  readonly sources: readonly Source[];
-}
+export type StoryScene = ChapterScene<GenesisSceneId, SceneAction> & { readonly at: string };
 
 const MEMPOOL_GENESIS: Source = {
   label: 'mempool.space · block 0',
   url: 'https://mempool.space/api/block/000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f',
 };
-const MEMPOOL_COINBASE: Source = {
-  label: 'mempool.space · genesis coinbase',
-  url: 'https://mempool.space/api/tx/4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b/hex',
-};
+const MEMPOOL_COINBASE: Source = SOURCES.genesisCoinbase;
 
 export const GENESIS_SCENES: readonly StoryScene[] = [
   {
@@ -78,8 +65,7 @@ export const GENESIS_SCENES: readonly StoryScene[] = [
 ];
 
 /** The scene at `index`, clamped to the chapter. */
-export const genesisScene = (index: number): StoryScene =>
-  GENESIS_SCENES[Math.max(0, Math.min(GENESIS_SCENES.length - 1, index))] as StoryScene;
+export const genesisScene = (index: number): StoryScene => sceneAt(GENESIS_SCENES, index);
 
 /** The real genesis block, byte for byte (Bitcoin Core chainparams; mempool.space). */
 export const GENESIS = {

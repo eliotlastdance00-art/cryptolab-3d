@@ -1,5 +1,3 @@
-import type { SceneAction } from '@application/index';
-
 /** How deep the explanation goes: the story, the reason, or the bytes and code. */
 export type Layer = 'story' | 'why' | 'code';
 export const LAYERS: readonly Layer[] = ['story', 'why', 'code'];
@@ -11,12 +9,12 @@ export const LAYERS: readonly Layer[] = ['story', 'why', 'code'];
  */
 export interface StoryState {
   /** Actions the learner has done; they stay done when moving back and forth. */
-  readonly done: ReadonlySet<SceneAction>;
+  readonly done: ReadonlySet<string>;
   readonly layer: Layer;
 }
 
 export type StoryEvent =
-  | { readonly type: 'complete'; readonly action: SceneAction }
+  | { readonly type: 'complete'; readonly action: string }
   | { readonly type: 'layer'; readonly layer: Layer };
 
 export const initialStory = (): StoryState => ({ done: new Set(), layer: 'story' });

@@ -32,4 +32,6 @@ export * from './share/shareState';
 export type { ShareValue } from './share/schema';
 export { SHARE_SCHEMAS } from './share/schemas';
 export type * from './ports/MiningEngine';
+export * from './story/chapter';
 export * from './story/genesis';
+export * from './story/newCoins';

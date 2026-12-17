@@ -20,10 +20,20 @@ export function HomePage() {
         <div className="hero-copy">
           <h1>{t('home.title')}</h1>
           <p>{t('home.intro')}</p>
-          <Link to="/story/genesis" className="story-cta">
-            <span className="story-cta-label">{t('home.story.cta')}</span>
-            <span className="story-cta-lead">{t('home.story.lead')}</span>
-          </Link>
+          <ol className="story-chapters" aria-label={t('home.story.label')}>
+            <li>
+              <Link to="/story/genesis" className="story-cta">
+                <span className="story-cta-label">{t('home.story.cta')}</span>
+                <span className="story-cta-lead">{t('home.story.lead')}</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/story/new-coins" className="story-cta">
+                <span className="story-cta-label">{t('home.story.coins.cta')}</span>
+                <span className="story-cta-lead">{t('home.story.coins.lead')}</span>
+              </Link>
+            </li>
+          </ol>
           <p className="progress" data-testid="progress">
             {t('home.progress', {
               done: summary.completed,
