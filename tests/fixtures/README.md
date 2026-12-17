@@ -11,5 +11,9 @@ official files (BIP340 `test-vectors.csv`, BIP341 `wallet-test-vectors.json`, Tr
 `vectors.json`, BIP173/BIP350 mediawiki). The script also checks both block hashes with Python's
 hashlib. Loaded by [`tests/vectors/fixtures.ts`](../vectors/fixtures.ts).
 
+`euler-polynomial.json` and `circle-regions.json` come from
+[`scripts/make_claim_fixtures.py`](../../scripts/make_claim_fixtures.py): `spec` rows quote OEIS,
+`computed` rows are SymPy's. SymPy runs in a throwaway environment and is not a project dependency.
+
 Still to come with their labs: BIP143 sighash and raw transactions (#40), EIP-155 (#52),
 BOLT 7/11 (#53).

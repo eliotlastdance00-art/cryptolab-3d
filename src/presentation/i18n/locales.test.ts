@@ -1,15 +1,18 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  describeStatus,
   ELLIPTIC_CHALLENGE,
   HASHING_CHALLENGE,
   LABS,
   LANGUAGES,
+  message,
   type Checkpoint,
   type Message,
 } from '@application/index';
 import { messageArguments } from './format';
 import { MESSAGES } from './messages';
+import { translatorFor } from './translator';
 
 /**
  * Locale fitness test: CI fails on a key missing from either locale, a
@@ -82,6 +85,20 @@ describe('locales', () => {
       expect(tk, key).toHaveProperty([key]);
       const needed = messageArguments(tk[key as keyof typeof tk]);
       expect(Object.keys(params ?? {}).sort(), key).toEqual([...needed].sort());
+    }
+  });
+
+  it('never lets a checked claim read like a proved one', () => {
+    const source = { label: 's', url: 'https://example.org' };
+    for (const lang of LANGUAGES) {
+      const { translate } = translatorFor(lang);
+      const checked = translate(describeStatus({ kind: 'checked', from: 0n, upTo: 39n }));
+      const proved = translate(
+        describeStatus({ kind: 'proved', proof: message('claim.status.proved'), source }),
+      );
+      expect(checked).toContain('39');
+      expect(checked).toMatch(/Bu subut däl|not a proof/);
+      expect(checked).not.toContain(proved);
     }
   });
 

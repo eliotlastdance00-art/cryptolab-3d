@@ -80,6 +80,7 @@ Täze domain modullary: `logic` (pikir aýtmalar, hakykat tablisasy, subut barla
 type ClaimStatus =
   | { kind: 'proved'; proof: ProofId; source: Source }
   | { kind: 'checked'; upTo: bigint } // subut DÄL
+  | { kind: 'refuted'; counterexample: bigint } // garşy mysal tapyldy (#71-de goşuldy)
   | { kind: 'conjecture'; source: Source } // meselem Collatz
   | { kind: 'myth'; source: Source };
 ```

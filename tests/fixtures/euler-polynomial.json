@@ -1,0 +1,777 @@
+{
+  "source": "https://oeis.org/A005846",
+  "verified": "computed",
+  "note": "spec rows: OEIS. computed rows: SymPy 1.14.0, scripts/make_claim_fixtures.py",
+  "vectors": [
+    {
+      "n": 0,
+      "value": 41,
+      "prime": true,
+      "smallestFactor": 41,
+      "verified": "spec"
+    },
+    {
+      "n": 1,
+      "value": 43,
+      "prime": true,
+      "smallestFactor": 43,
+      "verified": "spec"
+    },
+    {
+      "n": 2,
+      "value": 47,
+      "prime": true,
+      "smallestFactor": 47,
+      "verified": "spec"
+    },
+    {
+      "n": 3,
+      "value": 53,
+      "prime": true,
+      "smallestFactor": 53,
+      "verified": "spec"
+    },
+    {
+      "n": 4,
+      "value": 61,
+      "prime": true,
+      "smallestFactor": 61,
+      "verified": "spec"
+    },
+    {
+      "n": 5,
+      "value": 71,
+      "prime": true,
+      "smallestFactor": 71,
+      "verified": "spec"
+    },
+    {
+      "n": 6,
+      "value": 83,
+      "prime": true,
+      "smallestFactor": 83,
+      "verified": "spec"
+    },
+    {
+      "n": 7,
+      "value": 97,
+      "prime": true,
+      "smallestFactor": 97,
+      "verified": "spec"
+    },
+    {
+      "n": 8,
+      "value": 113,
+      "prime": true,
+      "smallestFactor": 113,
+      "verified": "spec"
+    },
+    {
+      "n": 9,
+      "value": 131,
+      "prime": true,
+      "smallestFactor": 131,
+      "verified": "spec"
+    },
+    {
+      "n": 10,
+      "value": 151,
+      "prime": true,
+      "smallestFactor": 151,
+      "verified": "spec"
+    },
+    {
+      "n": 11,
+      "value": 173,
+      "prime": true,
+      "smallestFactor": 173,
+      "verified": "spec"
+    },
+    {
+      "n": 12,
+      "value": 197,
+      "prime": true,
+      "smallestFactor": 197,
+      "verified": "spec"
+    },
+    {
+      "n": 13,
+      "value": 223,
+      "prime": true,
+      "smallestFactor": 223,
+      "verified": "spec"
+    },
+    {
+      "n": 14,
+      "value": 251,
+      "prime": true,
+      "smallestFactor": 251,
+      "verified": "spec"
+    },
+    {
+      "n": 15,
+      "value": 281,
+      "prime": true,
+      "smallestFactor": 281,
+      "verified": "spec"
+    },
+    {
+      "n": 16,
+      "value": 313,
+      "prime": true,
+      "smallestFactor": 313,
+      "verified": "spec"
+    },
+    {
+      "n": 17,
+      "value": 347,
+      "prime": true,
+      "smallestFactor": 347,
+      "verified": "spec"
+    },
+    {
+      "n": 18,
+      "value": 383,
+      "prime": true,
+      "smallestFactor": 383,
+      "verified": "spec"
+    },
+    {
+      "n": 19,
+      "value": 421,
+      "prime": true,
+      "smallestFactor": 421,
+      "verified": "spec"
+    },
+    {
+      "n": 20,
+      "value": 461,
+      "prime": true,
+      "smallestFactor": 461,
+      "verified": "spec"
+    },
+    {
+      "n": 21,
+      "value": 503,
+      "prime": true,
+      "smallestFactor": 503,
+      "verified": "spec"
+    },
+    {
+      "n": 22,
+      "value": 547,
+      "prime": true,
+      "smallestFactor": 547,
+      "verified": "spec"
+    },
+    {
+      "n": 23,
+      "value": 593,
+      "prime": true,
+      "smallestFactor": 593,
+      "verified": "spec"
+    },
+    {
+      "n": 24,
+      "value": 641,
+      "prime": true,
+      "smallestFactor": 641,
+      "verified": "spec"
+    },
+    {
+      "n": 25,
+      "value": 691,
+      "prime": true,
+      "smallestFactor": 691,
+      "verified": "spec"
+    },
+    {
+      "n": 26,
+      "value": 743,
+      "prime": true,
+      "smallestFactor": 743,
+      "verified": "spec"
+    },
+    {
+      "n": 27,
+      "value": 797,
+      "prime": true,
+      "smallestFactor": 797,
+      "verified": "spec"
+    },
+    {
+      "n": 28,
+      "value": 853,
+      "prime": true,
+      "smallestFactor": 853,
+      "verified": "spec"
+    },
+    {
+      "n": 29,
+      "value": 911,
+      "prime": true,
+      "smallestFactor": 911,
+      "verified": "spec"
+    },
+    {
+      "n": 30,
+      "value": 971,
+      "prime": true,
+      "smallestFactor": 971,
+      "verified": "spec"
+    },
+    {
+      "n": 31,
+      "value": 1033,
+      "prime": true,
+      "smallestFactor": 1033,
+      "verified": "spec"
+    },
+    {
+      "n": 32,
+      "value": 1097,
+      "prime": true,
+      "smallestFactor": 1097,
+      "verified": "spec"
+    },
+    {
+      "n": 33,
+      "value": 1163,
+      "prime": true,
+      "smallestFactor": 1163,
+      "verified": "spec"
+    },
+    {
+      "n": 34,
+      "value": 1231,
+      "prime": true,
+      "smallestFactor": 1231,
+      "verified": "spec"
+    },
+    {
+      "n": 35,
+      "value": 1301,
+      "prime": true,
+      "smallestFactor": 1301,
+      "verified": "spec"
+    },
+    {
+      "n": 36,
+      "value": 1373,
+      "prime": true,
+      "smallestFactor": 1373,
+      "verified": "spec"
+    },
+    {
+      "n": 37,
+      "value": 1447,
+      "prime": true,
+      "smallestFactor": 1447,
+      "verified": "spec"
+    },
+    {
+      "n": 38,
+      "value": 1523,
+      "prime": true,
+      "smallestFactor": 1523,
+      "verified": "spec"
+    },
+    {
+      "n": 39,
+      "value": 1601,
+      "prime": true,
+      "smallestFactor": 1601,
+      "verified": "spec"
+    },
+    {
+      "n": 40,
+      "value": 1681,
+      "prime": false,
+      "smallestFactor": 41,
+      "verified": "spec"
+    },
+    {
+      "n": 41,
+      "value": 1763,
+      "prime": false,
+      "smallestFactor": 41,
+      "verified": "spec"
+    },
+    {
+      "n": 42,
+      "value": 1847,
+      "prime": true,
+      "smallestFactor": 1847,
+      "verified": "spec"
+    },
+    {
+      "n": 43,
+      "value": 1933,
+      "prime": true,
+      "smallestFactor": 1933,
+      "verified": "spec"
+    },
+    {
+      "n": 44,
+      "value": 2021,
+      "prime": false,
+      "smallestFactor": 43
+    },
+    {
+      "n": 45,
+      "value": 2111,
+      "prime": true,
+      "smallestFactor": 2111
+    },
+    {
+      "n": 46,
+      "value": 2203,
+      "prime": true,
+      "smallestFactor": 2203
+    },
+    {
+      "n": 47,
+      "value": 2297,
+      "prime": true,
+      "smallestFactor": 2297
+    },
+    {
+      "n": 48,
+      "value": 2393,
+      "prime": true,
+      "smallestFactor": 2393
+    },
+    {
+      "n": 49,
+      "value": 2491,
+      "prime": false,
+      "smallestFactor": 47
+    },
+    {
+      "n": 50,
+      "value": 2591,
+      "prime": true,
+      "smallestFactor": 2591
+    },
+    {
+      "n": 51,
+      "value": 2693,
+      "prime": true,
+      "smallestFactor": 2693
+    },
+    {
+      "n": 52,
+      "value": 2797,
+      "prime": true,
+      "smallestFactor": 2797
+    },
+    {
+      "n": 53,
+      "value": 2903,
+      "prime": true,
+      "smallestFactor": 2903
+    },
+    {
+      "n": 54,
+      "value": 3011,
+      "prime": true,
+      "smallestFactor": 3011
+    },
+    {
+      "n": 55,
+      "value": 3121,
+      "prime": true,
+      "smallestFactor": 3121
+    },
+    {
+      "n": 56,
+      "value": 3233,
+      "prime": false,
+      "smallestFactor": 53
+    },
+    {
+      "n": 57,
+      "value": 3347,
+      "prime": true,
+      "smallestFactor": 3347
+    },
+    {
+      "n": 58,
+      "value": 3463,
+      "prime": true,
+      "smallestFactor": 3463
+    },
+    {
+      "n": 59,
+      "value": 3581,
+      "prime": true,
+      "smallestFactor": 3581
+    },
+    {
+      "n": 60,
+      "value": 3701,
+      "prime": true,
+      "smallestFactor": 3701
+    },
+    {
+      "n": 61,
+      "value": 3823,
+      "prime": true,
+      "smallestFactor": 3823
+    },
+    {
+      "n": 62,
+      "value": 3947,
+      "prime": true,
+      "smallestFactor": 3947
+    },
+    {
+      "n": 63,
+      "value": 4073,
+      "prime": true,
+      "smallestFactor": 4073
+    },
+    {
+      "n": 64,
+      "value": 4201,
+      "prime": true,
+      "smallestFactor": 4201
+    },
+    {
+      "n": 65,
+      "value": 4331,
+      "prime": false,
+      "smallestFactor": 61
+    },
+    {
+      "n": 66,
+      "value": 4463,
+      "prime": true,
+      "smallestFactor": 4463
+    },
+    {
+      "n": 67,
+      "value": 4597,
+      "prime": true,
+      "smallestFactor": 4597
+    },
+    {
+      "n": 68,
+      "value": 4733,
+      "prime": true,
+      "smallestFactor": 4733
+    },
+    {
+      "n": 69,
+      "value": 4871,
+      "prime": true,
+      "smallestFactor": 4871
+    },
+    {
+      "n": 70,
+      "value": 5011,
+      "prime": true,
+      "smallestFactor": 5011
+    },
+    {
+      "n": 71,
+      "value": 5153,
+      "prime": true,
+      "smallestFactor": 5153
+    },
+    {
+      "n": 72,
+      "value": 5297,
+      "prime": true,
+      "smallestFactor": 5297
+    },
+    {
+      "n": 73,
+      "value": 5443,
+      "prime": true,
+      "smallestFactor": 5443
+    },
+    {
+      "n": 74,
+      "value": 5591,
+      "prime": true,
+      "smallestFactor": 5591
+    },
+    {
+      "n": 75,
+      "value": 5741,
+      "prime": true,
+      "smallestFactor": 5741
+    },
+    {
+      "n": 76,
+      "value": 5893,
+      "prime": false,
+      "smallestFactor": 71
+    },
+    {
+      "n": 77,
+      "value": 6047,
+      "prime": true,
+      "smallestFactor": 6047
+    },
+    {
+      "n": 78,
+      "value": 6203,
+      "prime": true,
+      "smallestFactor": 6203
+    },
+    {
+      "n": 79,
+      "value": 6361,
+      "prime": true,
+      "smallestFactor": 6361
+    },
+    {
+      "n": 80,
+      "value": 6521,
+      "prime": true,
+      "smallestFactor": 6521
+    },
+    {
+      "n": 81,
+      "value": 6683,
+      "prime": false,
+      "smallestFactor": 41
+    },
+    {
+      "n": 82,
+      "value": 6847,
+      "prime": false,
+      "smallestFactor": 41
+    },
+    {
+      "n": 83,
+      "value": 7013,
+      "prime": true,
+      "smallestFactor": 7013
+    },
+    {
+      "n": 84,
+      "value": 7181,
+      "prime": false,
+      "smallestFactor": 43
+    },
+    {
+      "n": 85,
+      "value": 7351,
+      "prime": true,
+      "smallestFactor": 7351
+    },
+    {
+      "n": 86,
+      "value": 7523,
+      "prime": true,
+      "smallestFactor": 7523
+    },
+    {
+      "n": 87,
+      "value": 7697,
+      "prime": false,
+      "smallestFactor": 43
+    },
+    {
+      "n": 88,
+      "value": 7873,
+      "prime": true,
+      "smallestFactor": 7873
+    },
+    {
+      "n": 89,
+      "value": 8051,
+      "prime": false,
+      "smallestFactor": 83
+    },
+    {
+      "n": 90,
+      "value": 8231,
+      "prime": true,
+      "smallestFactor": 8231
+    },
+    {
+      "n": 91,
+      "value": 8413,
+      "prime": false,
+      "smallestFactor": 47
+    },
+    {
+      "n": 92,
+      "value": 8597,
+      "prime": true,
+      "smallestFactor": 8597
+    },
+    {
+      "n": 93,
+      "value": 8783,
+      "prime": true,
+      "smallestFactor": 8783
+    },
+    {
+      "n": 94,
+      "value": 8971,
+      "prime": true,
+      "smallestFactor": 8971
+    },
+    {
+      "n": 95,
+      "value": 9161,
+      "prime": true,
+      "smallestFactor": 9161
+    },
+    {
+      "n": 96,
+      "value": 9353,
+      "prime": false,
+      "smallestFactor": 47
+    },
+    {
+      "n": 97,
+      "value": 9547,
+      "prime": true,
+      "smallestFactor": 9547
+    },
+    {
+      "n": 98,
+      "value": 9743,
+      "prime": true,
+      "smallestFactor": 9743
+    },
+    {
+      "n": 99,
+      "value": 9941,
+      "prime": true,
+      "smallestFactor": 9941
+    },
+    {
+      "n": 100,
+      "value": 10141,
+      "prime": true,
+      "smallestFactor": 10141
+    },
+    {
+      "n": 101,
+      "value": 10343,
+      "prime": true,
+      "smallestFactor": 10343
+    },
+    {
+      "n": 102,
+      "value": 10547,
+      "prime": false,
+      "smallestFactor": 53
+    },
+    {
+      "n": 103,
+      "value": 10753,
+      "prime": true,
+      "smallestFactor": 10753
+    },
+    {
+      "n": 104,
+      "value": 10961,
+      "prime": false,
+      "smallestFactor": 97
+    },
+    {
+      "n": 105,
+      "value": 11171,
+      "prime": true,
+      "smallestFactor": 11171
+    },
+    {
+      "n": 106,
+      "value": 11383,
+      "prime": true,
+      "smallestFactor": 11383
+    },
+    {
+      "n": 107,
+      "value": 11597,
+      "prime": true,
+      "smallestFactor": 11597
+    },
+    {
+      "n": 108,
+      "value": 11813,
+      "prime": true,
+      "smallestFactor": 11813
+    },
+    {
+      "n": 109,
+      "value": 12031,
+      "prime": false,
+      "smallestFactor": 53
+    },
+    {
+      "n": 110,
+      "value": 12251,
+      "prime": true,
+      "smallestFactor": 12251
+    },
+    {
+      "n": 111,
+      "value": 12473,
+      "prime": true,
+      "smallestFactor": 12473
+    },
+    {
+      "n": 112,
+      "value": 12697,
+      "prime": true,
+      "smallestFactor": 12697
+    },
+    {
+      "n": 113,
+      "value": 12923,
+      "prime": true,
+      "smallestFactor": 12923
+    },
+    {
+      "n": 114,
+      "value": 13151,
+      "prime": true,
+      "smallestFactor": 13151
+    },
+    {
+      "n": 115,
+      "value": 13381,
+      "prime": true,
+      "smallestFactor": 13381
+    },
+    {
+      "n": 116,
+      "value": 13613,
+      "prime": true,
+      "smallestFactor": 13613
+    },
+    {
+      "n": 117,
+      "value": 13847,
+      "prime": false,
+      "smallestFactor": 61
+    },
+    {
+      "n": 118,
+      "value": 14083,
+      "prime": true,
+      "smallestFactor": 14083
+    },
+    {
+      "n": 119,
+      "value": 14321,
+      "prime": true,
+      "smallestFactor": 14321
+    },
+    {
+      "n": 120,
+      "value": 14561,
+      "prime": true,
+      "smallestFactor": 14561
+    }
+  ]
+}
