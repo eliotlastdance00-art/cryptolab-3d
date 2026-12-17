@@ -1134,7 +1134,8 @@ main {
     Menlo,
     monospace;
   white-space: pre-wrap;
-  word-break: break-all;
+  /* Break inside a word only when the word alone is wider than the box. */
+  overflow-wrap: anywhere;
 }
 .story-act {
   display: grid;
@@ -1255,6 +1256,11 @@ main {
   justify-content: start;
   gap: 4px 22px;
 }
+/* Four numbers: two rows of two, not three and an orphan. */
+.story--new-coins .story-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 22px;
+}
 .story-stats dt {
   color: var(--muted);
   font-size: 0.8rem;
@@ -1297,6 +1303,126 @@ main {
   font-size: 0.75rem;
   color: var(--story-genesis);
   white-space: nowrap;
+}
+.story-tag.is-structure {
+  color: #a5b4fc;
+}
+.story-tag.is-miss {
+  color: #f472b6;
+}
+/* A plain fact the learner must not miss (e.g. "this text is not money"). */
+.story-callout {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--story-genesis);
+  background: rgb(251 191 36 / 0.08);
+  line-height: 1.5;
+}
+.story-callout a,
+.story-note a {
+  color: var(--story-genesis);
+}
+.story-next-chapter {
+  justify-self: start;
+  color: var(--story-genesis);
+  font-weight: 600;
+}
+/* Byte map of a transaction: the note and the coin are marked. */
+.story-txmap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  font-size: 0.85rem;
+}
+.story-txmap li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 10px;
+  padding: 4px 8px;
+  border-left: 3px solid transparent;
+}
+.story-txmap .hex {
+  grid-column: 1 / -1;
+  font-size: 0.76rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.story-txmap li.is-note {
+  border-left-color: #a5b4fc;
+  background: rgb(129 140 248 / 0.1);
+}
+.story-txmap li.is-coin {
+  border-left-color: var(--story-genesis);
+  background: rgb(251 191 36 / 0.12);
+}
+.story-txmap li.is-coin .hex {
+  color: var(--story-genesis);
+}
+.story-slider {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+.story-slider input {
+  width: 100%;
+  accent-color: var(--story-genesis);
+}
+.story-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #fb7185;
+  overflow-wrap: anywhere;
+}
+.story-nodes {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.story-nodes legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.story-nodes label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 3.2rem;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.story-nodes label:has(input:not(:checked)) {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.story-link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--story-genesis);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+.story-chapters {
+  list-style: none;
+  margin: 8px 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  max-width: 30rem;
+}
+.story-chapters .story-cta {
+  margin: 0;
 }
 .story-timeline {
   grid-column: 1 / -1;

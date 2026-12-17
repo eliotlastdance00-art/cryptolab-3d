@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   decodeGenesisHeadline,
   GENESIS,
@@ -69,6 +70,12 @@ export function HeadlinePanel(props: ActionProps) {
           {language !== 'en' && (
             <p className="story-note">{t('story.genesis.headline.translation')}</p>
           )}
+          <p className="story-callout">
+            {t('story.genesis.headline.notMoney')}{' '}
+            <Link to="/story/new-coins?scene=coinbase">
+              {t('story.genesis.headline.notMoneyLink')}
+            </Link>
+          </p>
         </div>
       )}
     </>
@@ -243,7 +250,9 @@ export function WitnessPanel({ witness }: { witness: Witness | undefined }) {
       <button type="button" className="story-action" onClick={() => void copy()}>
         {copied ? `✓ ${t('story.genesis.witness.copied')}` : t('story.genesis.witness.copy')}
       </button>
-      <p className="story-note">{t('story.genesis.witness.next')}</p>
+      <Link className="story-next-chapter" to="/story/new-coins">
+        {t('story.genesis.witness.next')}
+      </Link>
     </article>
   );
 }

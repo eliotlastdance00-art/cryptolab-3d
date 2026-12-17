@@ -4,7 +4,7 @@ import { GENESIS } from '@application/index';
 import { FakeMiningEngine } from '../../../tests/fakes/fakeMining';
 import { DependenciesProvider } from '../app/dependencies';
 import { fakeDependencies } from '../app/testDependencies';
-import { StoryPage } from './StoryPage';
+import { GenesisStory } from './GenesisStory';
 
 vi.mock('./three/GenesisCanvas', () => ({ default: () => <div data-testid="canvas" /> }));
 
@@ -21,7 +21,7 @@ function renderStory(path = '/story/genesis', engine = new FakeMiningEngine()) {
             path="/story/genesis"
             element={
               <>
-                <StoryPage />
+                <GenesisStory />
                 <Where />
               </>
             }
@@ -35,7 +35,7 @@ function renderStory(path = '/story/genesis', engine = new FakeMiningEngine()) {
 
 const next = () => fireEvent.click(screen.getByRole('button', { name: 'Indiki sahna' }));
 
-describe('StoryPage', () => {
+describe('GenesisStory', () => {
   it('follows the URL when it changes while the page is open', () => {
     renderStory();
     fireEvent.click(screen.getByRole('button', { name: /4-nji sahna/ }));

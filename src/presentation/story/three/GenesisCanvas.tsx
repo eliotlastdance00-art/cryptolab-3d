@@ -3,7 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import type { GenesisField, GenesisSceneId } from '@application/index';
 import { SceneFrame } from '../../scenes/SceneFrame';
 import type { MiningFeed } from '../useGenesisMining';
-import { CameraRig } from './CameraRig';
+import { CameraRig, GENESIS_POSES } from './CameraRig';
 import { createGlyphAtlas, STORY_COLORS } from './glyphs';
 import { HeaderBlock } from './HeaderBlock';
 import { Letter } from './Letter';
@@ -44,7 +44,7 @@ export default function GenesisCanvas(props: GenesisCanvasProps) {
         >
           <color attach="background" args={[STORY_COLORS.void]} />
           <fog attach="fog" args={[STORY_COLORS.void, 9, 40]} />
-          <CameraRig scene={scene} motion={motion} />
+          <CameraRig pose={GENESIS_POSES[scene]} motion={motion} />
           <Starfield atlas={atlas} count={1400} motion={motion} />
           <Letter open={props.letterOpen} visible={scene === 'letter'} motion={motion} />
           <Workspace decoded={props.decoded} headline={props.headline} motion={motion} />

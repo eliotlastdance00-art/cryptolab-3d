@@ -11,3 +11,4 @@ export * from './zk';
 export * from './lattice';
 export * from './bytes';
 export * from './script';
+export * from './network';
