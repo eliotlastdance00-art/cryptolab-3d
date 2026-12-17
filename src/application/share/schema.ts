@@ -15,6 +15,8 @@ export type ParamSpec =
 export type ShareSchema = Readonly<Record<string, ParamSpec>>;
 
 export const int = (min: number, max: number): ParamSpec => ({ kind: 'int', min, max });
+/** A 31-bit seed: replays the same random run. */
+export const SEED = int(0, 2 ** 31 - 1);
 export const num = (min: number, max: number): ParamSpec => ({ kind: 'number', min, max });
 export const text = (maxLength: number): ParamSpec => ({ kind: 'text', maxLength });
 export const oneOf = (...values: string[]): ParamSpec => ({ kind: 'oneOf', values });

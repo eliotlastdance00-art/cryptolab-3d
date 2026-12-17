@@ -20,7 +20,6 @@ export type * from './ports/ReferenceCrypto';
 export type { IndexRange, Step, StepValue } from '@domain/shared/trace';
 export * from './checkpoints/Checkpoint';
 export * from './checkpoints/attempts';
-export { checkpointsFor } from './checkpoints/catalog';
 export {
   HASHING_CHALLENGE,
   differsByOneCharacter,
@@ -30,7 +29,6 @@ export { ELLIPTIC_CHALLENGE, type ScalarState } from './labs/elliptic/checkpoint
 export * from './labs/pow/inspectHeader';
 export * from './share/shareState';
 export type { ShareValue } from './share/schema';
-export { SHARE_SCHEMAS } from './share/schemas';
 export type * from './ports/MiningEngine';
 export * from './story/chapter';
 export * from './story/genesis';

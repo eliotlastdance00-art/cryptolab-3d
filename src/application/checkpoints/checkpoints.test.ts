@@ -1,5 +1,6 @@
 import { MemoryProgressRepository } from '../../../tests/fakes/memoryProgress';
-import { LABS } from '../labs/catalog';
+import { labById, LABS, type LabId } from '../labs/catalog';
+import { message } from '../shared/Message';
 import {
   answerCheckpoint,
   attemptKey,
@@ -8,12 +9,13 @@ import {
   meetChallenge,
   summarizeCheckpoints,
 } from './attempts';
-import { checkpointsFor } from './catalog';
 import { grade, within, type Checkpoint } from './Checkpoint';
 import { ELLIPTIC_CHALLENGE } from '../labs/elliptic/checkpoints';
 import { differsByOneCharacter, HASHING_CHALLENGE } from '../labs/hashing/checkpoints';
 
-const byId = (lab: Parameters<typeof checkpointsFor>[0], id: string): Checkpoint => {
+const checkpointsFor = (lab: LabId) => labById(lab).checkpoints;
+
+const byId = (lab: LabId, id: string): Checkpoint => {
   const cp = checkpointsFor(lab).find((c) => c.id === id);
   if (!cp) throw new Error(`missing ${id}`);
   return cp;
@@ -31,8 +33,7 @@ describe('checkpoint catalog', () => {
     (_key, cp) => {
       const graded = grade(cp, cp.truth() as never);
       expect(graded?.correct).toBe(true);
-      expect(graded?.explanation.length).toBeGreaterThan(20);
-      expect(cp.prompt.length).toBeGreaterThan(10);
+      expect(graded?.explanation.key).toBe(cp.prompt.key.replace(/prompt$/, 'explain'));
     },
   );
 
@@ -44,7 +45,7 @@ describe('checkpoint catalog', () => {
     expect(grade(cp, 200)?.correct).toBe(false);
     const truth = grade(cp, 128)?.truth as number;
     expect(truth).toBeGreaterThan(90);
-    expect(grade(cp, 128)?.explanation).toContain(`${truth} bit`);
+    expect(grade(cp, 128)?.explanation.params).toMatchObject({ truth });
   });
 
   it('Merkle: tampering invalidates the old root', () => {
@@ -108,7 +109,7 @@ describe('attempts', () => {
 
   it('records a challenge once its check passes', () => {
     const repo = new MemoryProgressRepository();
-    const challenge = { id: 'big', goal: 'x > 3', check: (x: number) => x > 3 };
+    const challenge = { id: 'big', goal: message('test.goal'), check: (x: number) => x > 3 };
     expect(meetChallenge(repo, 'hashing', challenge, 1)).toBe(false);
     expect(isChallengeMet(repo, 'hashing', 'big')).toBe(false);
     expect(meetChallenge(repo, 'hashing', challenge, 5)).toBe(true);

@@ -1,3 +1,5 @@
+import type { Message } from '../shared/Message';
+
 /**
  * Retrieval practice: the learner commits to a prediction, the answer locks,
  * then the computed truth is revealed with an explanation.
@@ -11,10 +13,10 @@ export type Answer = number | boolean | string;
 interface Base<T extends Answer> {
   /** Stable id, unique within its lab (stored in progress). */
   readonly id: string;
-  readonly prompt: string;
+  readonly prompt: Message;
   readonly truth: () => T;
   /** Shown after the answer locks; receives the computed truth. */
-  readonly explain: (truth: T) => string;
+  readonly explain: (truth: T) => Message;
 }
 
 export interface NumberCheckpoint extends Base<number> {
@@ -29,7 +31,7 @@ export interface BoolCheckpoint extends Base<boolean> {
 
 export interface ChoiceCheckpoint extends Base<string> {
   readonly kind: 'choice';
-  readonly choices: readonly { readonly id: string; readonly label: string }[];
+  readonly choices: readonly { readonly id: string; readonly label: Message }[];
 }
 
 export type Checkpoint = NumberCheckpoint | BoolCheckpoint | ChoiceCheckpoint;
@@ -37,14 +39,14 @@ export type Checkpoint = NumberCheckpoint | BoolCheckpoint | ChoiceCheckpoint;
 /** A goal checked live against the lab's own state ("enhanced simulation"). */
 export interface Challenge<S> {
   readonly id: string;
-  readonly goal: string;
+  readonly goal: Message;
   readonly check: (state: S) => boolean;
 }
 
 export interface Graded {
   readonly correct: boolean;
   readonly truth: Answer;
-  readonly explanation: string;
+  readonly explanation: Message;
 }
 
 /** Accepts |answer − target| ≤ margin (e.g. "about half of 256 bits"). */

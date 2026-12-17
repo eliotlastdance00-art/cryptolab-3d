@@ -1,6 +1,13 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { LABS, LANGUAGES } from '@application/index';
+import {
+  ELLIPTIC_CHALLENGE,
+  HASHING_CHALLENGE,
+  LABS,
+  LANGUAGES,
+  type Checkpoint,
+  type Message,
+} from '@application/index';
 import { messageArguments } from './format';
 import { MESSAGES } from './messages';
 
@@ -23,6 +30,13 @@ function files(dir: string): string[] {
 /** Tokens that must read the same in every language: hex, acronyms, standards. */
 const technical = (text: string) =>
   [...text.matchAll(/\b(?:0x[0-9a-fA-F]+|[A-Z]{2,}(?:-\d+)?)\b|𝒪|·G/g)].map((m) => m[0]).sort();
+
+/** Every message a checkpoint can show, with the values it computes. */
+const messagesOf = (cp: Checkpoint): readonly Message[] => [
+  cp.prompt,
+  cp.explain(cp.truth() as never),
+  ...(cp.kind === 'choice' ? cp.choices.map((c) => c.label) : []),
+];
 
 describe('locales', () => {
   const [, tk] = source!;
@@ -56,6 +70,19 @@ describe('locales', () => {
         `home.phase.${lab.phase}`,
       ])
         expect(tk, key).toHaveProperty([key]);
+  });
+
+  it('gives every question and challenge its words and exactly the values they need', () => {
+    const messages = [
+      ...LABS.flatMap((lab) => lab.checkpoints.flatMap(messagesOf)),
+      HASHING_CHALLENGE.goal,
+      ELLIPTIC_CHALLENGE.goal,
+    ];
+    for (const { key, params } of messages) {
+      expect(tk, key).toHaveProperty([key]);
+      const needed = messageArguments(tk[key as keyof typeof tk]);
+      expect(Object.keys(params ?? {}).sort(), key).toEqual([...needed].sort());
+    }
   });
 
   it('defines every message key the use cases emit', () => {

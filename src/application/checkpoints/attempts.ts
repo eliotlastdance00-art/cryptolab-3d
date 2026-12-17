@@ -1,12 +1,13 @@
-import type { LabId } from '../labs/Lab';
+import { labById, type LabId } from '../labs/catalog';
 import type { Attempt, ProgressRepository } from '../ports/ProgressRepository';
 import { message } from '../shared/Message';
 import { fail, ok, type MessageResult } from '../shared/Result';
-import { checkpointsFor } from './catalog';
 import { grade, type Answer, type Challenge, type Checkpoint, type Graded } from './Checkpoint';
 
 export const attemptKey = (lab: LabId, kind: 'checkpoint' | 'challenge', id: string) =>
   `${lab}/${kind}/${id}`;
+
+const checkpointsFor = (lab: LabId): readonly Checkpoint[] => labById(lab).checkpoints;
 
 export interface CheckpointView {
   readonly checkpoint: Checkpoint;

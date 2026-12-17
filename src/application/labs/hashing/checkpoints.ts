@@ -1,5 +1,6 @@
 import { pad, sha256, toHex } from '@domain/hashing';
 import { within, type Challenge, type Checkpoint } from '../../checkpoints/Checkpoint';
+import { message } from '../../shared/Message';
 import { exploreAvalanche, HASH_BITS } from './exploreHashing';
 
 const A = 'Salam, blokçeýn!';
@@ -9,32 +10,33 @@ export const HASHING_CHECKPOINTS: readonly Checkpoint[] = [
   {
     id: 'avalanche-bits',
     kind: 'number',
-    prompt: `"${A}" we "${B}" diňe soňky harpda tapawutlanýar. SHA-256 hash-larynyň 256 bitinden näçesi üýtgär? (±20 kabul edilýär)`,
+    prompt: message('checkpoint.hashing.avalanche-bits.prompt', { a: A, b: B }),
     truth: () => {
       const v = exploreAvalanche(A, B);
       return v.ok ? v.value.distance : 0;
     },
     accepts: within(HASH_BITS / 2, 20),
-    explain: (t) =>
-      `Hakykatda ${t} bit üýtgedi (${Math.round((t / HASH_BITS) * 100)}%). Gowy hash funksiýasynda her bit 50% ähtimallyk bilen üýtgeýär (lawina effekti), şonuň üçin 128 ± 20, ýagny 108–148 aralygy dogry hasaplanýar.`,
+    explain: (truth) =>
+      message('checkpoint.hashing.avalanche-bits.explain', {
+        truth,
+        percent: Math.round((truth / HASH_BITS) * 100),
+      }),
   },
   {
     id: 'padding-blocks',
     kind: 'number',
-    prompt: '56 baýtlyk habar padding-den soň näçe sany 64 baýtlyk blok bolýar?',
+    prompt: message('checkpoint.hashing.padding-blocks.prompt'),
     truth: () => pad(new Uint8Array(56)).length / 64,
-    explain: (t) =>
-      `${t} blok: 0x80 baýty we 8 baýtlyk uzynlyk goşulýar, 56 + 1 + 8 = 65 > 64. 55 baýta çenli habar bir bloga sygýar.`,
+    explain: (truth) => message('checkpoint.hashing.padding-blocks.explain', { truth }),
   },
   {
     id: 'deterministic',
     kind: 'bool',
-    prompt: 'Şol bir "abc" habaryň SHA-256-sy iki gezek hasaplananda dürli netije berip bilermi?',
+    prompt: message('checkpoint.hashing.deterministic.prompt'),
     truth: () =>
       toHex(sha256(new TextEncoder().encode('abc'))) !==
       toHex(sha256(new TextEncoder().encode('abc'))),
-    explain: () =>
-      'Ýok: hash kesgitli funksiýa, şol bir giriş hemişe şol bir netijäni berýär. Şonuň üçin her bir node bloky özbaşdak barlap bilýär.',
+    explain: () => message('checkpoint.hashing.deterministic.explain'),
   },
 ];
 
@@ -55,6 +57,6 @@ export const STRONG_AVALANCHE_BITS = 140;
 
 export const HASHING_CHALLENGE: Challenge<AvalancheState> = {
   id: 'strong-avalanche',
-  goal: `Diňe bir harpy tapawutly iki habar tapyň, hash-lary ${STRONG_AVALANCHE_BITS} ýa-da has köp bit tapawutlansyn.`,
+  goal: message('challenge.hashing.strong-avalanche.goal', { bits: STRONG_AVALANCHE_BITS }),
   check: ({ a, b, distance }) => differsByOneCharacter(a, b) && distance >= STRONG_AVALANCHE_BITS,
 };
