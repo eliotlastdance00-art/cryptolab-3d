@@ -1,8 +1,9 @@
-import { labById, type LabId } from '../labs/catalog';
+import type { LabId } from '../labs/Lab';
 import { isLanguage, type Language } from '../shared/Language';
 import { message } from '../shared/Message';
 import { fail, ok, type MessageResult } from '../shared/Result';
 import { conforms, type ShareValue } from './schema';
+import { SHARE_SCHEMAS } from './schemas';
 
 /**
  * Shareable lab state, carried in the URL as `#/lab/<id>?s=<base64url(JSON)>`.
@@ -63,7 +64,7 @@ export function decodeShareState(lab: LabId, encoded: string): MessageResult<Dec
   if (raw.v !== SHARE_VERSION) return fail(message('share.error.version'));
   if (raw.lab !== lab) return fail(message('share.error.otherLab'));
 
-  const schema = labById(lab).share;
+  const schema = SHARE_SCHEMAS[lab];
   const params: Record<string, ShareValue> = {};
   const ignored: string[] = [];
   for (const [name, value] of Object.entries(isRecord(raw.params) ? raw.params : {})) {

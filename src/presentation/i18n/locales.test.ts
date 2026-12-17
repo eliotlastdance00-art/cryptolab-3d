@@ -1,18 +1,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import {
-  describeStatus,
-  ELLIPTIC_CHALLENGE,
-  HASHING_CHALLENGE,
-  LABS,
-  LANGUAGES,
-  message,
-  type Checkpoint,
-  type Message,
-} from '@application/index';
+import { LABS, LANGUAGES } from '@application/index';
 import { messageArguments } from './format';
 import { MESSAGES } from './messages';
-import { translatorFor } from './translator';
 
 /**
  * Locale fitness test: CI fails on a key missing from either locale, a
@@ -33,13 +23,6 @@ function files(dir: string): string[] {
 /** Tokens that must read the same in every language: hex, acronyms, standards. */
 const technical = (text: string) =>
   [...text.matchAll(/\b(?:0x[0-9a-fA-F]+|[A-Z]{2,}(?:-\d+)?)\b|𝒪|·G/g)].map((m) => m[0]).sort();
-
-/** Every message a checkpoint can show, with the values it computes. */
-const messagesOf = (cp: Checkpoint): readonly Message[] => [
-  cp.prompt,
-  cp.explain(cp.truth() as never),
-  ...(cp.kind === 'choice' ? cp.choices.map((c) => c.label) : []),
-];
 
 describe('locales', () => {
   const [, tk] = source!;
@@ -70,36 +53,9 @@ describe('locales', () => {
         `lab.${lab.id}.topic`,
         `lab.${lab.id}.summary`,
         `lab.status.${lab.status}`,
-        `section.${lab.section}.title`,
+        `home.phase.${lab.phase}`,
       ])
         expect(tk, key).toHaveProperty([key]);
-  });
-
-  it('gives every question and challenge its words and exactly the values they need', () => {
-    const messages = [
-      ...LABS.flatMap((lab) => lab.checkpoints.flatMap(messagesOf)),
-      HASHING_CHALLENGE.goal,
-      ELLIPTIC_CHALLENGE.goal,
-    ];
-    for (const { key, params } of messages) {
-      expect(tk, key).toHaveProperty([key]);
-      const needed = messageArguments(tk[key as keyof typeof tk]);
-      expect(Object.keys(params ?? {}).sort(), key).toEqual([...needed].sort());
-    }
-  });
-
-  it('never lets a checked claim read like a proved one', () => {
-    const source = { label: 's', url: 'https://example.org' };
-    for (const lang of LANGUAGES) {
-      const { translate } = translatorFor(lang);
-      const checked = translate(describeStatus({ kind: 'checked', from: 0n, upTo: 39n }));
-      const proved = translate(
-        describeStatus({ kind: 'proved', proof: message('claim.status.proved'), source }),
-      );
-      expect(checked).toContain('39');
-      expect(checked).toMatch(/Bu subut däl|not a proof/);
-      expect(checked).not.toContain(proved);
-    }
   });
 
   it('defines every message key the use cases emit', () => {

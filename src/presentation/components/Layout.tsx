@@ -1,10 +1,8 @@
 import { Link, Outlet } from 'react-router-dom';
-import { useScrollToTop } from '../app/useScrollToTop';
 import { LanguageSwitcher, useI18n } from '../i18n';
 
 export function Layout() {
   const { t } = useI18n();
-  useScrollToTop();
   return (
     <div className="shell">
       <header className="topbar">

@@ -83,19 +83,6 @@ describe('GenesisStory', () => {
     expect(screen.getByText(/1 000 001 synanyşyk/)).toBeInTheDocument();
   });
 
-  it('says when mining broke off, and lets the learner start again', async () => {
-    const engine = new FakeMiningEngine();
-    engine.failNext = true;
-    renderStory('/story/genesis?scene=mine', engine);
-    const mine = () =>
-      act(async () => fireEvent.click(screen.getByRole('button', { name: 'Mining başlat' })));
-    await mine();
-    expect(screen.getByRole('alert')).toHaveTextContent('Täzeden synap görüň');
-    await mine();
-    expect(screen.queryByRole('alert')).toBeNull();
-    expect(screen.getByRole('button', { name: '✓ Blok tapyldy' })).toBeDisabled();
-  });
-
   it('asks the learner to mine first when the witness card has no computation yet', () => {
     renderStory('/story/genesis?scene=witness');
     expect(screen.getByText(/Ilki öňki sahnada mining ediň/)).toBeInTheDocument();

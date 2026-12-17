@@ -1,10 +1,13 @@
-import type { Source } from '../shared/Source';
-
 /**
  * What every story chapter shares. A chapter is a list of scenes; each scene
  * has one thing for the learner to do and its sources. The words live in the
  * locale files under `story.<chapter>.<scene>.*`, so chapters stay language-free.
  */
+export interface Source {
+  readonly label: string;
+  readonly url: string;
+}
+
 export interface ChapterScene<Id extends string = string, Action extends string = string> {
   readonly id: Id;
   /** The historical moment the scene shows, as ISO-8601 UTC, when it has one. */

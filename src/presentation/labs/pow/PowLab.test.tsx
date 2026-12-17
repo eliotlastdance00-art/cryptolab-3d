@@ -1,12 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
-import { MemoryRouter } from 'react-router-dom';
 import type ChainSceneType from '../../scenes/ChainScene';
 import type HashPyramidSceneType from '../../scenes/HashPyramidScene';
 import type HeaderSceneType from '../../scenes/HeaderScene';
-import { FakeComputeEngine } from '../../../../tests/fakes/fakeCompute';
-import { DependenciesProvider } from '../../app/dependencies';
-import { fakeDependencies } from '../../app/testDependencies';
 import PowLab from './PowLab';
 
 type ChainProps = ComponentProps<typeof ChainSceneType>;
@@ -35,16 +31,6 @@ vi.mock('../../scenes/HeaderScene', () => ({
   },
 }));
 
-function renderLab(compute = new FakeComputeEngine()) {
-  render(
-    <DependenciesProvider value={fakeDependencies({ compute: () => compute })}>
-      <PowLab />
-    </DependenciesProvider>,
-    { wrapper: MemoryRouter },
-  );
-  return compute;
-}
-
 const result = () => screen.getByTestId('result');
 
 describe('PowLab', () => {
@@ -52,7 +38,7 @@ describe('PowLab', () => {
 
   it('mines an easy block frame by frame until the target is met', () => {
     vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] });
-    renderLab();
+    render(<PowLab />);
     expect(result()).toHaveTextContent('Taýýar');
     fireEvent.change(screen.getByLabelText('Kynlyk'), { target: { value: '4' } });
     expect(pyramid?.bits).toBe(4);
@@ -68,7 +54,7 @@ describe('PowLab', () => {
 
   it('pauses mining and restarts when the data changes', () => {
     vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] });
-    renderLab();
+    render(<PowLab />);
     fireEvent.change(screen.getByLabelText('Kynlyk'), { target: { value: '24' } });
     fireEvent.click(screen.getByText('▶ Mining başlat'));
     act(() => vi.advanceTimersByTime(20));
@@ -83,7 +69,7 @@ describe('PowLab', () => {
   });
 
   it('breaks the chain when a block is edited and repairs it by re-mining', () => {
-    renderLab();
+    render(<PowLab />);
     fireEvent.click(screen.getByRole('tab', { name: 'Zynjyr' }));
     expect(result()).toHaveTextContent('✓ Zynjyr dogry');
     expect(chainScene?.blocks).toHaveLength(4);
@@ -99,60 +85,18 @@ describe('PowLab', () => {
     expect(result()).toHaveTextContent('✓ Zynjyr dogry');
   });
 
-  it('runs the probability experiment and draws a histogram', async () => {
-    renderLab();
+  it('runs the probability experiment and draws a histogram', () => {
+    render(<PowLab />);
     fireEvent.click(screen.getByRole('tab', { name: 'Ähtimallyk' }));
     fireEvent.change(screen.getByLabelText('Synagyň kynlygy'), { target: { value: '5' } });
-    await act(async () => fireEvent.click(screen.getByText('300 blok mine et')));
+    fireEvent.click(screen.getByText('300 blok mine et'));
     expect(result()).toHaveTextContent(/Ortaça [\d.]+ \(nazaryýet 32\)/);
     expect(screen.getByTestId('histogram-readout')).toHaveTextContent('Sütüniň üstünde saklaň');
     expect(pyramid?.darts).toEqual([]);
   });
 
-  it('shows progress for a slow experiment, and stops it on request', async () => {
-    const compute = renderLab(new FakeComputeEngine('hold'));
-    fireEvent.click(screen.getByRole('tab', { name: 'Ähtimallyk' }));
-    const run = screen.getByText('300 blok mine et');
-    fireEvent.click(run);
-    fireEvent.click(run); // a double click must not start a second one
-    expect(compute.jobs).toHaveLength(1);
-    expect(screen.queryByRole('progressbar')).toBeNull();
-    act(() => compute.jobs[0]!.report(0.4));
-    expect(screen.getByRole('progressbar')).toHaveAttribute('value', '0.4');
-    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Sakla' })));
-    expect(compute.jobs[0]!.outcome).toEqual({ kind: 'cancelled' });
-    expect(screen.queryByRole('progressbar')).toBeNull();
-    expect(screen.queryByRole('alert')).toBeNull();
-  });
-
-  it('says when the experiment broke off, and lets the learner try again', async () => {
-    const compute = renderLab(new FakeComputeEngine('fail'));
-    fireEvent.click(screen.getByRole('tab', { name: 'Ähtimallyk' }));
-    const run = screen.getByText('300 blok mine et');
-    await act(async () => fireEvent.click(run));
-    expect(screen.getByRole('alert')).toHaveTextContent('Täzeden synap görüň');
-    compute.behaviour = 'run';
-    await act(async () => fireEvent.click(run));
-    expect(screen.queryByRole('alert')).toBeNull();
-    expect(result()).toHaveTextContent('nazaryýet 64');
-  });
-
-  it('cancels the experiment when the learner leaves the lab', () => {
-    const compute = new FakeComputeEngine('hold');
-    const page = render(
-      <DependenciesProvider value={fakeDependencies({ compute: () => compute })}>
-        <PowLab />
-      </DependenciesProvider>,
-      { wrapper: MemoryRouter },
-    );
-    fireEvent.click(screen.getByRole('tab', { name: 'Ähtimallyk' }));
-    fireEvent.click(screen.getByText('300 blok mine et'));
-    page.unmount();
-    expect(compute.jobs[0]!.outcome).toEqual({ kind: 'cancelled' });
-  });
-
   it('inspects a real header and links bytes with the 3D scene', () => {
-    renderLab();
+    render(<PowLab />);
     fireEvent.click(screen.getByRole('tab', { name: 'Sözbaşy' }));
     expect(result()).toHaveTextContent('✓ hash ≤ target');
     expect(headerScene?.fields).toHaveLength(6);
@@ -167,7 +111,7 @@ describe('PowLab', () => {
   });
 
   it('shows the proof of work breaking when a header byte is edited', () => {
-    renderLab();
+    render(<PowLab />);
     fireEvent.click(screen.getByRole('tab', { name: 'Sözbaşy' }));
     const input = screen.getByLabelText('80 baýt (hex), üýtgedip görüň');
     const hex = (input as HTMLTextAreaElement).value;

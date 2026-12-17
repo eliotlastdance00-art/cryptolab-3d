@@ -1,5 +1,4 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
 import type { TorusSceneProps } from '../../scenes/TorusScene';
 import { DependenciesProvider } from '../../app/dependencies';
 import { fakeDependencies } from '../../app/testDependencies';
@@ -28,7 +27,7 @@ const tab = (name: string) => fireEvent.click(screen.getByRole('tab', { name }))
 
 describe('EllipticLab', () => {
   it('adds two points with the chord and draws the line', () => {
-    render(<EllipticLab />, { wrapper: MemoryRouter });
+    render(<EllipticLab />);
     expect(result()).toHaveTextContent('(5, 1) + (6, 3) = (10, 6)');
     expect(scene?.line).toEqual({ lambda: expect.any(Number), intercept: expect.any(Number) });
     expect(scene?.roles.get('10,6')).toBe('R');
@@ -36,7 +35,7 @@ describe('EllipticLab', () => {
   });
 
   it('doubles a point with the tangent, and P + (−P) = 𝒪 with a vertical line', () => {
-    render(<EllipticLab />, { wrapper: MemoryRouter });
+    render(<EllipticLab />);
     fireEvent.change(screen.getByLabelText('Q'), { target: { value: '4' } });
     expect(result()).toHaveTextContent('(5, 1) + (5, 1) = (6, 3)');
     expect(scene?.labels?.map((l) => l.text)).toContain('P = Q');
@@ -46,7 +45,7 @@ describe('EllipticLab', () => {
   });
 
   it('switches between flat and torus views', () => {
-    render(<EllipticLab />, { wrapper: MemoryRouter });
+    render(<EllipticLab />);
     expect(scene?.view).toBe('torus');
     fireEvent.click(screen.getByText('Tekiz 𝔽ₚ × 𝔽ₚ'));
     expect(scene?.view).toBe('flat');
@@ -55,7 +54,7 @@ describe('EllipticLab', () => {
   });
 
   it('shows the point count and changes curve', () => {
-    render(<EllipticLab />, { wrapper: MemoryRouter });
+    render(<EllipticLab />);
     tab('Nokatlar');
     expect(result()).toHaveTextContent('19 nokat');
     fireEvent.change(screen.getByLabelText('Egri'), { target: { value: 'mini-secp-97' } });
@@ -65,7 +64,7 @@ describe('EllipticLab', () => {
   });
 
   it('walks k·G and reaches 𝒪 at the group order', () => {
-    render(<EllipticLab />, { wrapper: MemoryRouter });
+    render(<EllipticLab />);
     tab('k·P');
     expect(result()).toHaveTextContent('5·G =');
     expect(scene?.orbit).toHaveLength(5);
@@ -74,7 +73,7 @@ describe('EllipticLab', () => {
   });
 
   it('steps through double-and-add, moving the current point on the curve', () => {
-    render(<EllipticLab />, { wrapper: MemoryRouter });
+    render(<EllipticLab />);
     tab('k·P');
     const current = () => scene?.labels?.find((l) => l.role === 'current')?.text;
     expect(current()).toBe('5·G'); // starts on the result
@@ -92,7 +91,7 @@ describe('EllipticLab', () => {
   });
 
   it('signs and verifies with toy ECDSA, rejecting a tampered message', () => {
-    render(<EllipticLab />, { wrapper: MemoryRouter });
+    render(<EllipticLab />);
     tab('ECDSA');
     expect(result()).toHaveTextContent('✓ dogry');
     expect(scene?.labels?.map((l) => l.text)).toEqual(
@@ -105,7 +104,7 @@ describe('EllipticLab', () => {
   });
 
   it('validates the private key', () => {
-    render(<EllipticLab />, { wrapper: MemoryRouter });
+    render(<EllipticLab />);
     tab('ECDSA');
     fireEvent.change(screen.getByLabelText('Gizlin açar d'), { target: { value: '0' } });
     expect(screen.getByRole('alert')).toHaveTextContent('Gizlin açar d');
@@ -114,7 +113,7 @@ describe('EllipticLab', () => {
 
 describe('EllipticLab challenge', () => {
   it('is met when k·G reaches 𝒪', () => {
-    render(<EllipticLab />, { wrapper: MemoryRouter });
+    render(<EllipticLab />);
     tab('k·P');
     expect(screen.getByTestId('challenge')).not.toHaveClass('is-met');
     fireEvent.change(screen.getByLabelText('k'), { target: { value: '19' } });

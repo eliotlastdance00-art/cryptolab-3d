@@ -2,7 +2,7 @@ import { lazy, Suspense, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { getLabCatalog, summarizeProgress } from '@application/index';
 import { useDependencies } from '../app/dependencies';
-import { CourseSection } from '../components/CourseSection';
+import { LabCard } from '../components/LabCard';
 import { useI18n } from '../i18n';
 
 const HeroScene = lazy(() => import('../scenes/HeroScene'));
@@ -49,8 +49,15 @@ export function HomePage() {
         </div>
       </section>
 
-      {catalog.sections.map((course) => (
-        <CourseSection key={course.id} course={course} completed={completed} />
+      {[...catalog.byPhase].map(([phase, labs]) => (
+        <section key={phase} className="phase">
+          <h2>{t(`home.phase.${phase}`)}</h2>
+          <div className="lab-grid">
+            {labs.map((lab) => (
+              <LabCard key={lab.id} lab={lab} done={completed.has(lab.id)} />
+            ))}
+          </div>
+        </section>
       ))}
     </>
   );
