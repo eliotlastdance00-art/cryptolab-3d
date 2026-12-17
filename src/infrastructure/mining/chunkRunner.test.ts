@@ -19,13 +19,29 @@ describe('runChunk', () => {
 });
 
 describe('runScheduled', () => {
+  /**
+   * Knows where the genesis nonce is instead of hashing to it: these tests are
+   * about which chunks run and which find wins. Real hashing is tested above
+   * and in InlineMiningEngine; 300,000 hashes here timed out on slow CI runs.
+   */
+  function pretendChunk(start: number, count: number): ChunkResult {
+    const hit = GENESIS.nonce >= start && GENESIS.nonce < start + count;
+    return {
+      start,
+      tried: hit ? GENESIS.nonce - start + 1 : count,
+      ...(hit && { found: { nonce: GENESIS.nonce, hash: GENESIS.hash } }),
+      bestZeroBits: hit ? 43 : 0,
+      samples: [],
+    };
+  }
+
   /** Executes chunks out of order: higher chunks finish first, as a fast worker might. */
   function shuffledExecutors(n: number): ChunkExecutor[] {
     return Array.from(
       { length: n },
-      (_, i) => (job, start, count) =>
+      (_, i) => (_job, start, count) =>
         new Promise<ChunkResult>((resolve) =>
-          setTimeout(() => resolve(runChunk(job, start, count)), (n - i) * 3),
+          setTimeout(() => resolve(pretendChunk(start, count)), (n - i) * 3),
         ),
     );
   }
@@ -34,8 +50,8 @@ describe('runScheduled', () => {
     // A fake executor that also reports a (pretend) higher find, to prove the minimum wins.
     const job = near(2 * CHUNK + 5, CHUNK);
     const lanes = shuffledExecutors(3);
-    const liar: ChunkExecutor = async (j, start, count) => ({
-      ...runChunk(j, start, count),
+    const liar: ChunkExecutor = async (_job, start, count) => ({
+      ...pretendChunk(start, count),
       ...(start > GENESIS.nonce && { found: { nonce: start, hash: 'f'.repeat(64) } }),
     });
     const outcome = await runScheduled(job, [...lanes, liar], () => undefined).done;
