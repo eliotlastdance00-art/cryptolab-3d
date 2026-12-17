@@ -27,7 +27,7 @@ export interface Witness {
   readonly verified: boolean;
 }
 
-export type MiningStatus = 'idle' | 'running' | 'found' | 'stopped';
+export type MiningStatus = 'idle' | 'running' | 'found' | 'stopped' | 'failed';
 
 /**
  * Runs the genesis nonce search through the MiningEngine port and keeps a
@@ -65,6 +65,7 @@ export function useGenesisMining() {
         if (run.current !== current) return;
         run.current = null;
         feed.current.running = false;
+        if (outcome.failed) setStatus('failed');
         if (!outcome.found) return;
         const check = verifyGenesisNonce(outcome.found.nonce);
         feed.current.foundAt = performance.now();

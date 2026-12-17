@@ -12,13 +12,13 @@ import {
   MAX_MINING_BITS,
   MIN_BITS,
   remineBlock,
-  runExperiment,
   startMining,
   validateChain,
   type ChainBlock,
-  type ExperimentView,
   type MiningState,
 } from '@application/index';
+import { ComputeStatus } from '../../compute/ComputeStatus';
+import { useCompute } from '../../compute/useCompute';
 import { useSharedParams, useShareSnapshot } from '../../share/SharedState';
 import { ByteInspector } from '../../components/ByteInspector';
 import { HistogramChart } from '../../components/HistogramChart';
@@ -103,7 +103,8 @@ export default function PowLab() {
   const validated = useMemo(() => validateChain(chain), [chain]);
 
   const [expBits, setExpBits] = useState(() => shared.get('expBits', 6));
-  const [experiment, setExperiment] = useState<ExperimentView | null>(null);
+  const experimentJob = useCompute('pow-experiment');
+  const experiment = experimentJob.value?.ok ? experimentJob.value.value : undefined;
   const [seed, setSeed] = useState(0);
 
   const restart = (nextData: string, nextBits: number) => {
@@ -296,14 +297,20 @@ export default function PowLab() {
             </label>
             <button
               className="tab"
+              aria-disabled={experimentJob.status === 'running'}
               onClick={() => {
-                const r = runExperiment(expBits, 300, seed);
+                if (experimentJob.status === 'running') return;
+                experimentJob.start({ bits: expBits, trials: 300, seed });
                 setSeed(seed + 1);
-                if (r.ok) setExperiment(r.value);
               }}
             >
               300 blok mine et
             </button>
+            <ComputeStatus
+              status={experimentJob.status}
+              {...(experimentJob.share !== undefined && { share: experimentJob.share })}
+              onStop={experimentJob.stop}
+            />
             {experiment && (
               <>
                 <p className="formula" data-testid="result">
