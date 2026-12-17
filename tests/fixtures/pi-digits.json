@@ -1,0 +1,36 @@
+{
+  "source": "https://oeis.org/A000796",
+  "verified": "computed",
+  "note": "spec rows: OEIS. computed rows: SymPy 1.14.0, scripts/make_claim_fixtures.py",
+  "vectors": [
+    {
+      "decimals": 20,
+      "digits": "3.14159265358979323846",
+      "verified": "spec"
+    },
+    {
+      "decimals": 100,
+      "digits": "3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679"
+    },
+    {
+      "decimals": 100,
+      "sha256": "aa6eee625a838a2af84f7d591e8c677bdd9c1b07c44380e2fee8fc738f9234f0",
+      "tail": "86280348253421170679"
+    },
+    {
+      "decimals": 1000,
+      "sha256": "823a2e34f63c5d5f30a27733976df5a1ab57feaab505f40d95d3dd3fefa425cc",
+      "tail": "66111959092164201989"
+    },
+    {
+      "decimals": 10000,
+      "sha256": "452304d0e15d9e9fd9b63024212bb571de54b9b9f0aa050481f90530ef0b5c5d",
+      "tail": "05600101655256375678"
+    },
+    {
+      "decimals": 100000,
+      "sha256": "6fba00bd4d732bf518635d1e28e5292c8db6ee4c26285fe43d5ae9d104655cd9",
+      "tail": "67420805655493624646"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Regenerates tests/fixtures/{euler-polynomial,circle-regions,pi-ratios}.json: an
+# Regenerates tests/fixtures/{euler-polynomial,circle-regions,pi-ratios,pi-digits}.json: an
 # independent check of src/domain/{numbers,counting,geometry}. SymPy is never part of the app.
 # Usage, in a throwaway environment:
 #   python3 -m venv /tmp/v && /tmp/v/bin/pip install sympy==1.14.0
@@ -74,3 +74,17 @@ A000796 = "3.14159265358979323846"
 assert str(N(pi, 30)).startswith(A000796)
 rows[0]["verified"] = "spec"
 write("pi-ratios", "https://oeis.org/A000796", rows)
+
+# ---- Digits of pi, cut after the last one. The 100,000 are kept as hashes of the text "3.1415...". ----
+import hashlib
+def digits_of_pi(places):
+    text = sympy.N(pi, places + 20, strict=True)
+    text = sympy.printing.sstr(text, full_prec=True)
+    assert text.startswith(A000796) and len(text) >= places + 10
+    return text[:places + 2]
+sizes = [100, 1000, 10000, 100000]
+PI = {n: digits_of_pi(n) for n in sizes}
+write("pi-digits", "https://oeis.org/A000796", [
+    {"decimals": 20, "digits": A000796, "verified": "spec"},
+    {"decimals": 100, "digits": PI[100]},
+] + [{"decimals": n, "sha256": hashlib.sha256(PI[n].encode()).hexdigest(), "tail": PI[n][-20:]} for n in sizes])

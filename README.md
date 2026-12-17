@@ -46,6 +46,14 @@ Each section is a short course: the home page says what you can do at the end an
 
 Five claims that look true. Predict, try to break them, let the computer search, then decide: proved, or only checked? One of them survives every number below 12,055,735,790,331,359,447,442,538,767.
 
+### Numbers
+
+| Lab                                                                                                          | Mathematics                       | Builds on          | Status      |
+| ------------------------------------------------------------------------------------------------------------ | --------------------------------- | ------------------ | ----------- |
+| [How do we compute the digits of π?](https://eliotlastdance00-art.github.io/cryptolab-3d/#/lab/digits-of-pi) | polygons, infinite sums, rounding | Why is π constant? | ✅ **Live** |
+
+Squeeze π between two polygons as Archimedes did, watch rounding turn a correct formula into 0, compute up to 100,000 decimals in a Web Worker, then check them with a second formula. Leave one term out and the digits go wrong at the 528th place, where William Shanks went wrong. The digits are tested against OEIS A000796 and SymPy.
+
 ### Shapes and space
 
 | Lab                                                                                                | Mathematics                                              | Status      |

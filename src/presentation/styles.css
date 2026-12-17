@@ -1635,7 +1635,7 @@ main {
   align-self: start;
 }
 .hunter-statement,
-.pi-panel h2 {
+.parts-panel h2 {
   margin: 4px 0 0;
   font-size: 1.25rem;
   line-height: 1.4;
@@ -1722,7 +1722,7 @@ main {
   border-color: currentcolor;
 }
 .hunter .is-right,
-.pi-panel .is-right {
+.parts-panel .is-right {
   color: var(--accent);
 }
 .hunter-truth {
@@ -1892,6 +1892,106 @@ main {
 .surface-scene {
   width: 100%;
   height: 400px;
+}
+
+/* ── Digits of π ──────────────────────────────────────────────────────── */
+.pic-outer {
+  fill: none;
+  stroke: #fbbf24;
+  stroke-width: 2;
+}
+.digit-text,
+.digit-block {
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.digit-text strong {
+  color: var(--accent);
+}
+.digit-text strong.is-wrong {
+  color: #fca5a5;
+  text-decoration: underline wavy;
+}
+.digit-block {
+  margin: 0;
+  width: 100%;
+  max-height: 260px;
+  overflow: auto;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+.digit-gap {
+  display: block;
+  color: var(--muted);
+  font-family: inherit;
+}
+.digit-rows {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 0;
+}
+.digit-rows dt {
+  color: var(--muted);
+}
+.digit-rows dd {
+  margin: 0;
+}
+.digit-methods {
+  border-collapse: collapse;
+}
+.digit-methods caption {
+  padding-bottom: 6px;
+  font-weight: 600;
+}
+.digit-methods th,
+.digit-methods td {
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-weight: 400;
+}
+.digit-methods td {
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.digit-methods thead th {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.digit-formula {
+  font-size: 1.05rem;
+}
+.digit-mistake {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.digit-mistake input {
+  accent-color: var(--accent);
+}
+.rounding-chart {
+  width: min(100%, 520px);
+}
+.chart-title {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+}
+.chart-name {
+  fill: var(--text);
+  font-size: 12px;
+  /* Keeps the cursor line from striking through the name. */
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 5px;
+}
+.rounding-chart .chart-tick {
+  font-size: 11px;
 }
 
 /* ── Proof builder ────────────────────────────────────────────────────── */

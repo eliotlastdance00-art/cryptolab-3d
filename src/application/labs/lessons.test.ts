@@ -73,7 +73,7 @@ describe('getLessonContext', () => {
   it('has no next lesson at the end of a section, only other sections', () => {
     const { next, otherCourses } = getLessonContext(labById('post-quantum'));
     expect(next).toBeUndefined();
-    expect(otherCourses.map(({ id }) => id)).toEqual(['logic', 'shapes']);
+    expect(otherCourses.map(({ id }) => id)).toEqual(['logic', 'numbers', 'shapes']);
   });
 
   it('skips a lab that cannot be opened yet', () => {

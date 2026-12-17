@@ -22,9 +22,10 @@ import {
   type PiPart,
   type RatioGuess,
   type Shape,
-  type Source,
   type Surface,
 } from '@application/index';
+import { Choices, Slider, SourceLink } from '../../components/LabControls';
+import { LabParts } from '../../components/LabParts';
 import { useI18n } from '../../i18n';
 import { NEW_PROOF, ProofBuilder } from '../../proof/ProofBuilder';
 import { useSharedParams, useShareSnapshot } from '../../share/SharedState';
@@ -39,72 +40,6 @@ const SurfaceCircleScene = lazy(() => import('../../scenes/SurfaceCircleScene'))
  */
 const MAX_DOUBLINGS = 8;
 const PROOF_DOUBLINGS = 1;
-
-function Slider({
-  label,
-  value,
-  min,
-  max,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  onChange: (value: number) => void;
-}) {
-  return (
-    <label className="field">
-      <span>{label}</span>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-      />
-    </label>
-  );
-}
-
-function Choices<T extends string>({
-  legend,
-  name,
-  options,
-  value,
-  labelOf,
-  onChange,
-}: {
-  legend: string;
-  name: string;
-  options: readonly T[];
-  value: T | undefined;
-  labelOf: (option: T) => string;
-  onChange: (option: T) => void;
-}) {
-  return (
-    <fieldset className="choices">
-      <legend>{legend}</legend>
-      {options.map((option) => (
-        <label key={option}>
-          <input
-            type="radio"
-            name={name}
-            checked={value === option}
-            onChange={() => onChange(option)}
-          />
-          {labelOf(option)}
-        </label>
-      ))}
-    </fieldset>
-  );
-}
-
-const SourceLink = ({ source }: { source: Source }) => (
-  <a href={source.url} target="_blank" rel="noreferrer">
-    {source.label}
-  </a>
-);
 
 /** The three numbers the whole lab is about, next to the picture they belong to. */
 function Readout({
@@ -392,34 +327,14 @@ export default function PiLab() {
     },
   };
 
-  const index = PI_PARTS.indexOf(part);
-  const next = PI_PARTS[index + 1];
   return (
-    <div className="lab-layout">
-      <div className="lab-panel pi-panel">
-        <nav className="tabs" aria-label={t('pi.parts')}>
-          {PI_PARTS.map((p, i) => (
-            <button
-              key={p}
-              type="button"
-              className={p === part ? 'tab is-active' : 'tab'}
-              aria-current={p === part ? 'step' : undefined}
-              onClick={() => setPart(p)}
-            >
-              {i + 1}. {t(`pi.part.${p}`)}
-            </button>
-          ))}
-        </nav>
-        {views[part].panel}
-        {next && (
-          <div className="stepper">
-            <button type="button" className="complete" onClick={() => setPart(next)}>
-              {t('pi.next')}
-            </button>
-          </div>
-        )}
-      </div>
-      <figure className="lab-figure">{views[part].figure}</figure>
-    </div>
+    <LabParts
+      parts={PI_PARTS}
+      part={part}
+      labelOf={(p) => t(`pi.part.${p}`)}
+      onChange={setPart}
+      panel={views[part].panel}
+      figure={views[part].figure}
+    />
   );
 }

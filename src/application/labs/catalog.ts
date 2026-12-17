@@ -5,6 +5,7 @@ import { ELLIPTIC_LAB } from './elliptic/manifest';
 import { POW_LAB } from './pow/manifest';
 import { CONSENSUS_LAB } from './consensus/manifest';
 import { HUNTER_LAB } from './hunter/manifest';
+import { DIGITS_LAB } from './digits/manifest';
 import { PI_LAB } from './pi/manifest';
 import { ZK_LAB } from './zk/manifest';
 import { LATTICE_LAB } from './lattice/manifest';
@@ -16,6 +17,7 @@ import type { LabManifest } from './Lab';
  */
 const REGISTRY = [
   HUNTER_LAB,
+  DIGITS_LAB,
   PI_LAB,
   MODULAR_LAB,
   HASHING_LAB,

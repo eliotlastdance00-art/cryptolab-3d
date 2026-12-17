@@ -1,4 +1,5 @@
 import { runExperiment } from '../labs/pow/explorePow';
+import { computeDigits, type PiFormula } from '../labs/digits/digits';
 import { mineChunk, type ChunkRequest } from './mineChunk';
 
 /** Tells the page how much of the job is done, from 0 to 1. */
@@ -15,6 +16,10 @@ export const COMPUTE_TASKS = {
     { bits, trials, seed }: { bits: number; trials: number; seed: number },
     report: ReportShare,
   ) => runExperiment(bits, trials, seed, report),
+  'pi-digits': (
+    { formula, decimals }: { formula: PiFormula; decimals: number },
+    report: ReportShare,
+  ) => computeDigits(formula, decimals, report),
 } satisfies Record<string, (input: never, report: ReportShare) => unknown>;
 
 export type ComputeTask = keyof typeof COMPUTE_TASKS;

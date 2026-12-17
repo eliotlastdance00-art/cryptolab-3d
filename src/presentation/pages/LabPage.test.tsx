@@ -95,6 +95,7 @@ describe('LabPage', () => {
     const others = within(end.getByRole('list', { name: 'Beýleki bölümler:' }));
     expect(others.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
       '/lab/counterexample-hunter',
+      '/lab/digits-of-pi',
       '/lab/why-pi-is-constant',
     ]);
   });

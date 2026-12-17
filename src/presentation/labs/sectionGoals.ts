@@ -7,6 +7,7 @@ import type { MessageKey } from '../i18n';
  */
 export const SECTION_GOALS: Partial<Readonly<Record<Section, MessageKey>>> = {
   logic: 'section.logic.goal',
+  numbers: 'section.numbers.goal',
   shapes: 'section.shapes.goal',
   cryptography: 'section.cryptography.goal',
 };
